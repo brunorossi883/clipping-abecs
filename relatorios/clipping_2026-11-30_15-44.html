@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clipping Executivo — Abecs</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f4f7f5;
+            color: #575756;
+            margin: 0;
+            padding: 28px 16px;
+            line-height: 1.65;
+        }
+        .layout-geral {
+            max-width: 1180px;
+            margin: 0 auto;
+            display: flex;
+            gap: 24px;
+            align-items: flex-start;
+        }
+        .sidebar {
+            width: 280px;
+            flex-shrink: 0;
+            background-color: #ffffff;
+            border: 1px solid #dfe6e2;
+            border-top: 4px solid #225334;
+            border-radius: 10px;
+            padding: 18px;
+        }
+        .sidebar-titulo {
+            margin: 0 0 12px 0;
+            font-size: 15px;
+            font-weight: 700;
+            color: #225334;
+            border-bottom: 1px solid #dfe6e2;
+            padding-bottom: 8px;
+        }
+        .grupo-ano > summary,
+        .grupo-mes > summary,
+        .grupo-dia > summary {
+            cursor: pointer;
+            list-style: none;
+            user-select: none;
+        }
+        .rotulo-ano {
+            font-weight: 700;
+            font-size: 14px;
+            color: #225334;
+            padding: 6px 4px;
+        }
+        .conteudo-ano {
+            padding-left: 10px;
+            border-left: 2px solid #dfe6e2;
+            margin-bottom: 8px;
+        }
+        .rotulo-mes {
+            font-weight: 700;
+            font-size: 13px;
+            color: #047c46;
+            padding: 5px 4px;
+        }
+        .conteudo-mes {
+            padding-left: 10px;
+            margin-bottom: 6px;
+        }
+        .rotulo-dia {
+            font-weight: 600;
+            font-size: 12.5px;
+            color: #575756;
+            padding: 4px 2px;
+        }
+        .lista-edicoes {
+            padding-left: 10px;
+            margin: 4px 0 8px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .link-edicao {
+            font-size: 12px;
+            color: #575756;
+            text-decoration: none;
+            padding: 4px 8px;
+            border-radius: 5px;
+            background-color: #f8faf9;
+        }
+        .link-edicao:hover,
+        .link-edicao.ativo {
+            background-color: #ffde0c;
+            color: #225334;
+            font-weight: 700;
+        }
+        .qtd-mini {
+            opacity: 0.8;
+        }
+        .conteudo-principal {
+            flex: 1;
+            min-width: 0;
+        }
+        .cabecalho {
+            background-color: #ffffff;
+            border: 1px solid #dfe6e2;
+            border-top: 5px solid #047c46;
+            border-radius: 10px;
+            padding: 24px 28px;
+            margin-bottom: 18px;
+        }
+        .barra-logo {
+            margin-bottom: 14px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #ffde0c;
+        }
+        .cabecalho h1 {
+            margin: 0 0 6px 0;
+            font-size: 21px;
+            font-weight: 700;
+            line-height: 1.35;
+            color: #225334;
+        }
+        .subtitulo {
+            margin: 0;
+            font-size: 13px;
+            color: #575756;
+        }
+        .aviso-topo {
+            font-size: 12.5px;
+            background-color: #ffffff;
+            border: 1px solid #dfe6e2;
+            border-left: 4px solid #9c9b52;
+            border-radius: 8px;
+            padding: 10px 16px;
+            margin-bottom: 24px;
+        }
+        .aviso-topo a {
+            color: #047c46;
+            font-weight: 700;
+            text-decoration: none;
+        }
+        .bloco-tema {
+            margin-bottom: 32px;
+        }
+        .bloco-cabecalho {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 2px solid #047c46;
+            padding-bottom: 8px;
+            margin-bottom: 18px;
+        }
+        .bloco-cabecalho h2 {
+            margin: 0;
+            font-size: 18px;
+            color: #225334;
+        }
+        .card {
+            background-color: #ffffff;
+            border: 1px solid #dfe6e2;
+            border-left: 5px solid #047c46;
+            border-radius: 8px;
+            padding: 20px 24px;
+            margin-bottom: 18px;
+        }
+        .manchete {
+            margin: 0 0 8px 0;
+            font-size: 17px;
+            font-weight: 700;
+            line-height: 1.42;
+        }
+        .manchete a {
+            color: #225334;
+            text-decoration: none;
+        }
+        .meta-linha {
+            font-size: 12.5px;
+            color: #575756;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+        .veiculo {
+            font-weight: 700;
+            color: #047c46;
+        }
+        .separador {
+            color: #9c9b52;
+            margin: 0 6px;
+        }
+        .resumo {
+            margin: 0 0 14px 0;
+            font-size: 14px;
+            line-height: 1.68;
+            color: #575756;
+        }
+        .card-rodape {
+            padding-top: 10px;
+            border-top: 1px solid #dfe6e2;
+        }
+        .link-materia {
+            font-size: 13px;
+            font-weight: 700;
+            color: #047c46;
+            text-decoration: none;
+        }
+        .vazio {
+            background-color: #ffffff;
+            border: 1px solid #dfe6e2;
+            border-radius: 8px;
+            padding: 28px;
+            text-align: center;
+            color: #575756;
+        }
+        .rodape-pagina {
+            margin-top: 28px;
+            padding-top: 14px;
+            border-top: 1px solid #dfe6e2;
+            text-align: center;
+            font-size: 12px;
+            color: #575756;
+        }
+        @media (max-width: 900px) {
+            .layout-geral {
+                flex-direction: column;
+            }
+            .sidebar {
+                width: 100%;
+                box-sizing: border-box;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="layout-geral">
+        <aside class="sidebar">
+            <h2 class="sidebar-titulo">Histórico de Edições</h2>
+            
+        <details class="grupo-ano" open>
+            <summary class="rotulo-ano">2026</summary>
+            <div class="conteudo-ano">
+                
+            <details class="grupo-mes" open>
+                <summary class="rotulo-mes">11 - Novembro</summary>
+                <div class="conteudo-mes">
+                    
+                <details class="grupo-dia" open>
+                    <summary class="rotulo-dia">30/11/2026</summary>
+                    <div class="lista-edicoes">
+                        <a class="link-edicao ativo" href="clipping_2026-11-30_15-44.html">Edição 15:44 <span class="qtd-mini">(7)</span></a><a class="link-edicao" href="clipping_2026-11-30_15-28.html">Edição 15:28 <span class="qtd-mini">(21)</span></a><a class="link-edicao" href="clipping_2026-11-30_15-05.html">Edição 15:05 <span class="qtd-mini">(80)</span></a><a class="link-edicao" href="clipping_2026-11-30_14-40.html">Edição 14:40 <span class="qtd-mini">(2)</span></a><a class="link-edicao" href="clipping_2026-11-30_13-15.html">Edição 13:15 <span class="qtd-mini">(10)</span></a><a class="link-edicao" href="clipping_2026-11-30_11-13.html">Edição 11:13 <span class="qtd-mini">(40)</span></a>
+                    </div>
+                </details>
+                
+                </div>
+            </details>
+            
+            </div>
+        </details>
+        
+        </aside>
+
+        <div class="conteudo-principal">
+            <header class="cabecalho">
+                <div class="barra-logo"><img src="assets/logo_abecs.png" alt="Logo Abecs" style="height: 42px; width: auto; display: block;" /></div>
+                <h1>Clipping Abecs</h1>
+                <p class="subtitulo">Gerado em 30/11/2026 às 15:44</p>            </header>
+
+            <div class="aviso-topo"><a href="index.html">Ir para a edição mais recente</a></div>
+
+            <main>
+        <section class="bloco-tema">
+            <div class="bloco-cabecalho">
+                <h2>Meios de pagamento</h2>
+            </div>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://www.cnnbrasil.com.br/economia/money/tecnologia/app-da-caixa-apresenta-instabilidade-nesta-segunda-feira-30/" target="_blank" rel="noopener noreferrer">Caixa Econômica Federal confirma instabilidade no aplicativo</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">CNN Brasil</span>
+                    <span class="separador">•</span>
+                    <span class="data">Seg, 30 Nov 2026 15:07:20 +0000</span>
+                </div>
+                <p class="resumo">A Caixa Econômica Federal registrou instabilidade em seu aplicativo nesta segunda-feira, afetando o acesso dos usuários aos serviços bancários.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://www.cnnbrasil.com.br/economia/money/tecnologia/app-da-caixa-apresenta-instabilidade-nesta-segunda-feira-30/" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMiswFBVV95cUxOT0llVXExeU80ZDRIT3dTY3FOZ0pvQmcza1RYam5MWDhKdmh1b2I5U2RSYmhPSjVIbmYwYTUzTEhySDdoQUJLaWVESloxZ2pfaEpVcEdidHRWaVdSRHhBTkJpUVZHTTVJbzFDLWVtUlZ0QWpua1liZHhxR2RmQ1oxcnM3ckFQeEJhdEpuS0lBZ3pKTm41cld6QzhuRWxGYU1jZFplTmNyNjA5YjdLSHdVaXN2Zw?oc=5" target="_blank" rel="noopener noreferrer">Pix terá novas regras de segurança e melhorias em 2027 - Cultura FM 96.9 - A nossa rádio!</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">radioculturaxaxim.com.br</span>
+                    <span class="separador">•</span>
+                    <span class="data">Seg, 30 Nov 2026 08:03:37 GMT</span>
+                </div>
+                <p class="resumo">O Banco Central planeja implementar novas regras de segurança e melhorias técnicas para o Pix até o ano de 2027. As medidas buscam mitigar riscos e otimizar a experiência dos usuários no uso do sistema de pagamentos instantâneos.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMiswFBVV95cUxOT0llVXExeU80ZDRIT3dTY3FOZ0pvQmcza1RYam5MWDhKdmh1b2I5U2RSYmhPSjVIbmYwYTUzTEhySDdoQUJLaWVESloxZ2pfaEpVcEdidHRWaVdSRHhBTkJpUVZHTTVJbzFDLWVtUlZ0QWpua1liZHhxR2RmQ1oxcnM3ckFQeEJhdEpuS0lBZ3pKTm41cld6QzhuRWxGYU1jZFplTmNyNjA5YjdLSHdVaXN2Zw?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+        </section>
+        
+
+        <section class="bloco-tema">
+            <div class="bloco-cabecalho">
+                <h2>Segurança</h2>
+            </div>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMipwFBVV95cUxQMWJaMUF6dTR3MHp6MERzeXY1M1YzX3RHT2tWT1MzSXFmYjJRemdnaktfWGdaWFhQT2dxNTJKME1hNEFxSlNnQjhib0d1N0Y4LThOODBqNk9LZVZJUFloQ1FpMXppYl9UQUwyMHpENHdFU2NuU2hXWU9RbEMwZFZFWUY5dTJHeUU0NER6SHlKcjhLY2ppVW15MlZ1X2o2elFkUUZBNmVHdw?oc=5" target="_blank" rel="noopener noreferrer">Caminhoneiro usa pistola para ameaçar motorista e exigir Pix</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">FOLHAMAX</span>
+                    <span class="separador">•</span>
+                    <span class="data">Dom, 29 Nov 2026 17:42:40 GMT</span>
+                </div>
+                <p class="resumo">Um motorista foi ameaçado com arma de fogo por um caminhoneiro que exigiu a realização de uma transferência via Pix durante uma ocorrência de violência urbana. O caso ilustra o uso coercitivo de ferramentas de pagamento instantâneo em crimes.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMipwFBVV95cUxQMWJaMUF6dTR3MHp6MERzeXY1M1YzX3RHT2tWT1MzSXFmYjJRemdnaktfWGdaWFhQT2dxNTJKME1hNEFxSlNnQjhib0d1N0Y4LThOODBqNk9LZVZJUFloQ1FpMXppYl9UQUwyMHpENHdFU2NuU2hXWU9RbEMwZFZFWUY5dTJHeUU0NER6SHlKcjhLY2ppVW15MlZ1X2o2elFkUUZBNmVHdw?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+        </section>
+        
+
+        <section class="bloco-tema">
+            <div class="bloco-cabecalho">
+                <h2>Cenário econômico</h2>
+            </div>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://g1.globo.com/politica/noticia/2026/11/26/governo-lula-anuncia-luiz-trabuco-para-ministerio-da-fazenda.ghtml" target="_blank" rel="noopener noreferrer">Governo Lula anuncia Luiz Trabuco para Ministério da Fazenda</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">G1 Economia</span>
+                    <span class="separador">•</span>
+                    <span class="data">Qui, 26 Nov 2026 23:05:51 -0000</span>
+                </div>
+                <p class="resumo">O governo anunciou Luiz Trabuco, ligado ao Bradesco, como o novo titular do Ministério da Fazenda. A nomeação repercutiu fortemente nos mercados financeiros.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://g1.globo.com/politica/noticia/2026/11/26/governo-lula-anuncia-luiz-trabuco-para-ministerio-da-fazenda.ghtml" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://g1.globo.com/politica/noticia/2026/11/26/quem-e-luiz-trabuco-escolhido-como-ministro-da-fazenda-do-governo-lula-4.ghtml" target="_blank" rel="noopener noreferrer">Quem é Luiz Trabuco, escolhido como ministro da Fazenda do governo Lula 4</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">G1 Economia</span>
+                    <span class="separador">•</span>
+                    <span class="data">Qui, 26 Nov 2026 22:11:05 -0000</span>
+                </div>
+                <p class="resumo">Perfil detalha a trajetória de Luiz Trabuco, executivo com passagem de destaque pelo Bradesco, escolhido para comandar a economia brasileira.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://g1.globo.com/politica/noticia/2026/11/26/quem-e-luiz-trabuco-escolhido-como-ministro-da-fazenda-do-governo-lula-4.ghtml" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://g1.globo.com/politica/noticia/2026/11/26/trabuco-aceita-convite-de-lula-para-assumir-ministerio-da-fazenda.ghtml" target="_blank" rel="noopener noreferrer">Trabuco aceita convite de Lula para assumir Ministério da Fazenda</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">G1 Economia</span>
+                    <span class="separador">•</span>
+                    <span class="data">Qui, 26 Nov 2026 22:09:01 -0000</span>
+                </div>
+                <p class="resumo">O executivo do Bradesco confirmou que aceitou o convite para liderar a pasta da Fazenda na nova gestão do governo federal.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://g1.globo.com/politica/noticia/2026/11/26/trabuco-aceita-convite-de-lula-para-assumir-ministerio-da-fazenda.ghtml" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://g1.globo.com/economia/noticia/2026/11/26/trabuco-ibovespa-fazenda-dolar.ghtml" target="_blank" rel="noopener noreferrer">Ibovespa dispara 6% com convite a Trabuco para a Fazenda e tem segunda maior alta desde 2021</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">G1 Economia</span>
+                    <span class="separador">•</span>
+                    <span class="data">Qui, 26 Nov 2026 21:48:09 -0000</span>
+                </div>
+                <p class="resumo">A indicação de Luiz Trabuco para a Fazenda gerou forte otimismo no mercado, impulsionando o Ibovespa a uma alta expressiva de 6%.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://g1.globo.com/economia/noticia/2026/11/26/trabuco-ibovespa-fazenda-dolar.ghtml" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+        </section>
+        </main>
+
+            <footer class="rodape-pagina">Monitoramento automatizado de imprensa • Abecs</footer>
+        </div>
+    </div>
+</body>
+</html>

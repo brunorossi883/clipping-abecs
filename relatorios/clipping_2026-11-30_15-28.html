@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clipping Executivo — Abecs</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f4f7f5;
+            color: #575756;
+            margin: 0;
+            padding: 28px 16px;
+            line-height: 1.65;
+        }
+        .layout-geral {
+            max-width: 1180px;
+            margin: 0 auto;
+            display: flex;
+            gap: 24px;
+            align-items: flex-start;
+        }
+        .sidebar {
+            width: 280px;
+            flex-shrink: 0;
+            background-color: #ffffff;
+            border: 1px solid #dfe6e2;
+            border-top: 4px solid #225334;
+            border-radius: 10px;
+            padding: 18px;
+        }
+        .sidebar-titulo {
+            margin: 0 0 12px 0;
+            font-size: 15px;
+            font-weight: 700;
+            color: #225334;
+            border-bottom: 1px solid #dfe6e2;
+            padding-bottom: 8px;
+        }
+        .grupo-ano > summary,
+        .grupo-mes > summary,
+        .grupo-dia > summary {
+            cursor: pointer;
+            list-style: none;
+            user-select: none;
+        }
+        .rotulo-ano {
+            font-weight: 700;
+            font-size: 14px;
+            color: #225334;
+            padding: 6px 4px;
+        }
+        .conteudo-ano {
+            padding-left: 10px;
+            border-left: 2px solid #dfe6e2;
+            margin-bottom: 8px;
+        }
+        .rotulo-mes {
+            font-weight: 700;
+            font-size: 13px;
+            color: #047c46;
+            padding: 5px 4px;
+        }
+        .conteudo-mes {
+            padding-left: 10px;
+            margin-bottom: 6px;
+        }
+        .rotulo-dia {
+            font-weight: 600;
+            font-size: 12.5px;
+            color: #575756;
+            padding: 4px 2px;
+        }
+        .lista-edicoes {
+            padding-left: 10px;
+            margin: 4px 0 8px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .link-edicao {
+            font-size: 12px;
+            color: #575756;
+            text-decoration: none;
+            padding: 4px 8px;
+            border-radius: 5px;
+            background-color: #f8faf9;
+        }
+        .link-edicao:hover,
+        .link-edicao.ativo {
+            background-color: #ffde0c;
+            color: #225334;
+            font-weight: 700;
+        }
+        .qtd-mini {
+            opacity: 0.8;
+        }
+        .conteudo-principal {
+            flex: 1;
+            min-width: 0;
+        }
+        .cabecalho {
+            background-color: #ffffff;
+            border: 1px solid #dfe6e2;
+            border-top: 5px solid #047c46;
+            border-radius: 10px;
+            padding: 24px 28px;
+            margin-bottom: 18px;
+        }
+        .barra-logo {
+            margin-bottom: 14px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #ffde0c;
+        }
+        .cabecalho h1 {
+            margin: 0 0 6px 0;
+            font-size: 21px;
+            font-weight: 700;
+            line-height: 1.35;
+            color: #225334;
+        }
+        .subtitulo {
+            margin: 0;
+            font-size: 13px;
+            color: #575756;
+        }
+        .aviso-topo {
+            font-size: 12.5px;
+            background-color: #ffffff;
+            border: 1px solid #dfe6e2;
+            border-left: 4px solid #9c9b52;
+            border-radius: 8px;
+            padding: 10px 16px;
+            margin-bottom: 24px;
+        }
+        .aviso-topo a {
+            color: #047c46;
+            font-weight: 700;
+            text-decoration: none;
+        }
+        .bloco-tema {
+            margin-bottom: 32px;
+        }
+        .bloco-cabecalho {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 2px solid #047c46;
+            padding-bottom: 8px;
+            margin-bottom: 18px;
+        }
+        .bloco-cabecalho h2 {
+            margin: 0;
+            font-size: 18px;
+            color: #225334;
+        }
+        .card {
+            background-color: #ffffff;
+            border: 1px solid #dfe6e2;
+            border-left: 5px solid #047c46;
+            border-radius: 8px;
+            padding: 20px 24px;
+            margin-bottom: 18px;
+        }
+        .manchete {
+            margin: 0 0 8px 0;
+            font-size: 17px;
+            font-weight: 700;
+            line-height: 1.42;
+        }
+        .manchete a {
+            color: #225334;
+            text-decoration: none;
+        }
+        .meta-linha {
+            font-size: 12.5px;
+            color: #575756;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+        .veiculo {
+            font-weight: 700;
+            color: #047c46;
+        }
+        .separador {
+            color: #9c9b52;
+            margin: 0 6px;
+        }
+        .resumo {
+            margin: 0 0 14px 0;
+            font-size: 14px;
+            line-height: 1.68;
+            color: #575756;
+        }
+        .card-rodape {
+            padding-top: 10px;
+            border-top: 1px solid #dfe6e2;
+        }
+        .link-materia {
+            font-size: 13px;
+            font-weight: 700;
+            color: #047c46;
+            text-decoration: none;
+        }
+        .vazio {
+            background-color: #ffffff;
+            border: 1px solid #dfe6e2;
+            border-radius: 8px;
+            padding: 28px;
+            text-align: center;
+            color: #575756;
+        }
+        .rodape-pagina {
+            margin-top: 28px;
+            padding-top: 14px;
+            border-top: 1px solid #dfe6e2;
+            text-align: center;
+            font-size: 12px;
+            color: #575756;
+        }
+        @media (max-width: 900px) {
+            .layout-geral {
+                flex-direction: column;
+            }
+            .sidebar {
+                width: 100%;
+                box-sizing: border-box;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="layout-geral">
+        <aside class="sidebar">
+            <h2 class="sidebar-titulo">Histórico de Edições</h2>
+            
+        <details class="grupo-ano" open>
+            <summary class="rotulo-ano">2026</summary>
+            <div class="conteudo-ano">
+                
+            <details class="grupo-mes" open>
+                <summary class="rotulo-mes">11 - Novembro</summary>
+                <div class="conteudo-mes">
+                    
+                <details class="grupo-dia" open>
+                    <summary class="rotulo-dia">30/11/2026</summary>
+                    <div class="lista-edicoes">
+                        <a class="link-edicao ativo" href="clipping_2026-11-30_15-28.html">Edição 15:28 <span class="qtd-mini">(21)</span></a><a class="link-edicao" href="clipping_2026-11-30_15-05.html">Edição 15:05 <span class="qtd-mini">(80)</span></a><a class="link-edicao" href="clipping_2026-11-30_14-40.html">Edição 14:40 <span class="qtd-mini">(2)</span></a><a class="link-edicao" href="clipping_2026-11-30_13-15.html">Edição 13:15 <span class="qtd-mini">(10)</span></a><a class="link-edicao" href="clipping_2026-11-30_11-13.html">Edição 11:13 <span class="qtd-mini">(40)</span></a>
+                    </div>
+                </details>
+                
+                </div>
+            </details>
+            
+            </div>
+        </details>
+        
+        </aside>
+
+        <div class="conteudo-principal">
+            <header class="cabecalho">
+                <div class="barra-logo"><img src="assets/logo_abecs.png" alt="Logo Abecs" style="height: 42px; width: auto; display: block;" /></div>
+                <h1>Clipping Abecs</h1>
+                <p class="subtitulo">Gerado em 30/11/2026 às 15:28</p>            </header>
+
+            <div class="aviso-topo"><a href="index.html">Ir para a edição mais recente</a></div>
+
+            <main>
+        <section class="bloco-tema">
+            <div class="bloco-cabecalho">
+                <h2>Meios de pagamento</h2>
+            </div>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/colunas/painelsa/2026/11/bradesco-sob-trabuco-levou-banco-privado-a-favela-lembra-fundador-do-g10-favelas.shtml" target="_blank" rel="noopener noreferrer">Bradesco, sob Trabuco, levou banco privado à favela, lembra fundador do G10 Favelas</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Folha de S.Paulo</span>
+                    <span class="separador">•</span>
+                    <span class="data">28 Nov 2026 07:00:00 -0300</span>
+                </div>
+                <p class="resumo">Fundador do G10 Favelas relembra a atuação do Bradesco na expansão de serviços financeiros e bancários para comunidades periféricas. A matéria menciona o Bradesco, instituição monitorada.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/colunas/painelsa/2026/11/bradesco-sob-trabuco-levou-banco-privado-a-favela-lembra-fundador-do-g10-favelas.shtml" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://www.moneytimes.com.br/natura-natu3-lidera-perdas-do-ibovespa-apos-corte-duplo-do-santander-o-que-fazer-agora/" target="_blank" rel="noopener noreferrer">Natura (NATU3) lidera perdas do Ibovespa após corte duplo do Santander; o que fazer agora?</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Money Times</span>
+                    <span class="separador">•</span>
+                    <span class="data">Seg, 30 Nov 2026 18:15:06 +0000</span>
+                </div>
+                <p class="resumo">As ações da Natura lideraram as perdas no Ibovespa na sessão após um rebaixamento duplo de recomendação por parte do Santander.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://www.moneytimes.com.br/natura-natu3-lidera-perdas-do-ibovespa-apos-corte-duplo-do-santander-o-que-fazer-agora/" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://www.seudinheiro.com/2026/economia/acoes-da-rd-saude-radl3-sobem-apos-itau-bba-elevar-recomendacao-para-compra-e-enxergar-potencial-de-alta-de-quase-30-mlem/" target="_blank" rel="noopener noreferrer">Ações da RD Saúde (RADL3) sobem após Itaú BBA elevar recomendação para compra e enxergar potencial de alta de quase 30%</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Seu Dinheiro</span>
+                    <span class="separador">•</span>
+                    <span class="data">Seg, 30 Nov 2026 15:31:00 +0000</span>
+                </div>
+                <p class="resumo">Os papéis da RD Saúde registraram alta na bolsa após o Itaú BBA elevar a recomendação para compra, destacando espaço de valorização.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://www.seudinheiro.com/2026/economia/acoes-da-rd-saude-radl3-sobem-apos-itau-bba-elevar-recomendacao-para-compra-e-enxergar-potencial-de-alta-de-quase-30-mlem/" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMidEFVX3lxTE8xOWFJTk1tRE5jNDJ6cXhnVFMzdjJoejhMN016bWV2MG8xLTJPUHhfeEtGLV9VWVJNVzF2ZkJUcGFGSEVndVJ3Wng4NUllLUdOWHRTSS1mdkdxclB6RThoMkpNV21YbVlVTGlkM0prMHFYZzBH?oc=5" target="_blank" rel="noopener noreferrer">Rotativo do cartão de crédito: o que muda em 2027</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">ES Brasil</span>
+                    <span class="separador">•</span>
+                    <span class="data">Dom, 29 Nov 2026 15:01:59 GMT</span>
+                </div>
+                <p class="resumo">A matéria aborda as novas regras e alterações previstas para o crédito rotativo do cartão de crédito a partir de 2027. O tema impacta diretamente o setor de cartões e o planejamento financeiro dos consumidores.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMidEFVX3lxTE8xOWFJTk1tRE5jNDJ6cXhnVFMzdjJoejhMN016bWV2MG8xLTJPUHhfeEtGLV9VWVJNVzF2ZkJUcGFGSEVndVJ3Wng4NUllLUdOWHRTSS1mdkdxclB6RThoMkpNV21YbVlVTGlkM0prMHFYZzBH?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMiiAFBVV95cUxOYkg4c0NHMXBxTHpPM1lEZ0NkQVY2WDZib1VvLTlYT084Vk5hUWZKQ090UV9mb3NYdmMyVGFITUU5ZUs1N1ZnUnJwS2xwNzlXN3hfNnZieDdSQnBUek0wNmZ0YkozcmZxVVVUaVB2YVZMcExhR0haVDI1b2hVbVlpZUhPYkJHbTNL?oc=5" target="_blank" rel="noopener noreferrer">Entenda as mudanças no rotativo do cartão de crédito</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">O Potiguar</span>
+                    <span class="separador">•</span>
+                    <span class="data">Dom, 29 Nov 2026 15:18:05 GMT</span>
+                </div>
+                <p class="resumo">Explicação detalhada sobre as novidades e impactos regulatórios e operacionais nas regras do rotativo do cartão de crédito. A mudança afeta emissores e usuários do meio de pagamento.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMiiAFBVV95cUxOYkg4c0NHMXBxTHpPM1lEZ0NkQVY2WDZib1VvLTlYT084Vk5hUWZKQ090UV9mb3NYdmMyVGFITUU5ZUs1N1ZnUnJwS2xwNzlXN3hfNnZieDdSQnBUek0wNmZ0YkozcmZxVVVUaVB2YVZMcExhR0haVDI1b2hVbVlpZUhPYkJHbTNL?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMihAFBVV95cUxPdGpkeGoxOHRJaDJDSGVvN1RsU2wwcXA2VFNVUTVlaUVvdjZSV3BjR2EwUWxnTlVqSy11el9HU1c3aklQS2JjbFVNUXc4dEh5SVl3SExsOWloN0VRY1hUaGtLY0RYYXhqLWNOV0xSLTEySXoyeF9Jb0VaMzBLRFNNNG5JaEY?oc=5" target="_blank" rel="noopener noreferrer">Entenda as mudanças no rotativo do cartão de crédito</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Sinal News</span>
+                    <span class="separador">•</span>
+                    <span class="data">Dom, 29 Nov 2026 13:27:49 GMT</span>
+                </div>
+                <p class="resumo">A notícia traz esclarecimentos sobre as novas diretrizes e o funcionamento do crédito rotativo no cartão de crédito. O assunto é de relevância para o mercado de meios eletrônicos de pagamento.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMihAFBVV95cUxPdGpkeGoxOHRJaDJDSGVvN1RsU2wwcXA2VFNVUTVlaUVvdjZSV3BjR2EwUWxnTlVqSy11el9HU1c3aklQS2JjbFVNUXc4dEh5SVl3SExsOWloN0VRY1hUaGtLY0RYYXhqLWNOV0xSLTEySXoyeF9Jb0VaMzBLRFNNNG5JaEY?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMisAFBVV95cUxPYzg1VWRIWHMwWi1KX0UwZVoydjNwM1NfMklXb0NNblhucmtYT2pTdDRia1hwYzZvNVVBMkoyaFpmRXN0Q1RlbDJkZ0FKbFMzdm1OR2UzVFRJOTE0RWxOU3RMR1d5aUhldHR0ZHhfWU82Vk9jS1ZYOTRuMXhnRlgyV2lrbGU4NzBMZlFhNTNkTzI2ZTNBM0ZFRVM2UUstOHpDT0c3WWJTRmJOdm41Nkhpcw?oc=5" target="_blank" rel="noopener noreferrer">Sob pressão do STF, Congresso pede R$ 7,3 bi em emendas Pix</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Congresso em Foco</span>
+                    <span class="separador">•</span>
+                    <span class="data">Seg, 30 Nov 2026 17:14:27 GMT</span>
+                </div>
+                <p class="resumo">O Congresso solicitou bilhões em emendas relacionadas ao Pix sob pressão do Supremo Tribunal Federal. A discussão envolve o rastreio e a transparência dessas transferências.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMisAFBVV95cUxPYzg1VWRIWHMwWi1KX0UwZVoydjNwM1NfMklXb0NNblhucmtYT2pTdDRia1hwYzZvNVVBMkoyaFpmRXN0Q1RlbDJkZ0FKbFMzdm1OR2UzVFRJOTE0RWxOU3RMR1d5aUhldHR0ZHhfWU82Vk9jS1ZYOTRuMXhnRlgyV2lrbGU4NzBMZlFhNTNkTzI2ZTNBM0ZFRVM2UUstOHpDT0c3WWJTRmJOdm41Nkhpcw?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMi1wFBVV95cUxPUXVOTmRPRHRjTVFoR2JldUtTY1lHa3NyVldpZ0tsQURsTnQwWm95UHNyNm1MZTcyaHdZTkF2ek1MWjdMaXJSZkxlaFhMVjJ3d3lxcWZ0UWZkOVRHUEVYLVA1NS1hLTV6ZnBUblpSLXdyVnNvcnQ2MHRXOEZKMF9zNDZtNHFMcHZMRDZBbHFCWlZrb1dYeTZzbEZBY1o0dGZfZ1FKSGZwYk5uMWpxTTZpRXAwbFR5THh4TkRnMXpISXZ3UzJoZ3pTTkFSQ1FqaHZUdWJTd0w5Zw?oc=5" target="_blank" rel="noopener noreferrer">Governo diz que novas tarifas dos EUA são ‘ação inaceitável’, buscam pressionar País e atingir Pix</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Estadão</span>
+                    <span class="separador">•</span>
+                    <span class="data">Dom, 29 Nov 2026 11:05:27 GMT</span>
+                </div>
+                <p class="resumo">O governo brasileiro classificou as novas tarifas impostas pelos Estados Unidos como inaceitáveis e afirmou que a medida busca pressionar o país e impactar o sistema de pagamentos instantâneos Pix.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMi1wFBVV95cUxPUXVOTmRPRHRjTVFoR2JldUtTY1lHa3NyVldpZ0tsQURsTnQwWm95UHNyNm1MZTcyaHdZTkF2ek1MWjdMaXJSZkxlaFhMVjJ3d3lxcWZ0UWZkOVRHUEVYLVA1NS1hLTV6ZnBUblpSLXdyVnNvcnQ2MHRXOEZKMF9zNDZtNHFMcHZMRDZBbHFCWlZrb1dYeTZzbEZBY1o0dGZfZ1FKSGZwYk5uMWpxTTZpRXAwbFR5THh4TkRnMXpISXZ3UzJoZ3pTTkFSQ1FqaHZUdWJTd0w5Zw?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMidkFVX3lxTE9KOTNRU2F1R0FJMkhHVmhiX1JyanZ2WHF1enNSNVAzbUJkb1h6NHBMeTNvNE5sUG5QdVpTRmswNDlJUlVRQzdpUjVTVTB0Z2o5M2tEeTF6RGg4SUo2aHJSQVJ3YnY2bF9BNUR5Z2tsN0xhcGFoTWc?oc=5" target="_blank" rel="noopener noreferrer">Ecograna, no Guará, paga Pix na hora por reciclável: R$ 0,30 por quilo, em média</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">soubrasilia.com</span>
+                    <span class="separador">•</span>
+                    <span class="data">Dom, 29 Nov 2026 18:03:25 GMT</span>
+                </div>
+                <p class="resumo">Uma iniciativa no Guará premia cidadãos com pagamentos instantâneos via Pix em troca de materiais recicláveis entregues. A ação fomenta a sustentabilidade aliada aos meios eletrônicos de pagamento.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMidkFVX3lxTE9KOTNRU2F1R0FJMkhHVmhiX1JyanZ2WHF1enNSNVAzbUJkb1h6NHBMeTNvNE5sUG5QdVpTRmswNDlJUlVRQzdpUjVTVTB0Z2o5M2tEeTF6RGg4SUo2aHJSQVJ3YnY2bF9BNUR5Z2tsN0xhcGFoTWc?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMiwwFBVV95cUxPMDZBM3lIa3dodXF4bExuWDJ6UjlLaTEyTkdON3pRUmdGRzdLMTlPa2VFTDVSSjIzTENFNFRfelpUczQ0N3pMaENHUWItUnBiQzB3QnYyZ2RMNlpKNXdtNVpfUXN0MDJRWHg5Y0hpMnljcmxFdDBRelkydmxCZXhMVEkwSVVtZllWUFVDOUVnSUZQWndhN2FPSUtmd21lMlFPdnU1NDBqZWZ2RHNLc1hRcmxyejhMWkk1cUdJUnZLenlUZTA?oc=5" target="_blank" rel="noopener noreferrer">Desconto de 12% à vista na Daikin em ar-condicionados com Pix</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Fashion Bubbles</span>
+                    <span class="separador">•</span>
+                    <span class="data">Seg, 30 Nov 2026 10:34:00 GMT</span>
+                </div>
+                <p class="resumo">A marca Daikin passou a oferecer desconto de 12% para compras à vista pagas utilizando o Pix. A estratégia incentiva o uso de pagamentos instantâneos no comércio eletrônico.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMiwwFBVV95cUxPMDZBM3lIa3dodXF4bExuWDJ6UjlLaTEyTkdON3pRUmdGRzdLMTlPa2VFTDVSSjIzTENFNFRfelpUczQ0N3pMaENHUWItUnBiQzB3QnYyZ2RMNlpKNXdtNVpfUXN0MDJRWHg5Y0hpMnljcmxFdDBRelkydmxCZXhMVEkwSVVtZllWUFVDOUVnSUZQWndhN2FPSUtmd21lMlFPdnU1NDBqZWZ2RHNLc1hRcmxyejhMWkk1cUdJUnZLenlUZTA?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMiwAFBVV95cUxQZ0w0Yl9JcXY4OFNEMXJHN3lwTU9ydFJJZ281Mkp6Z3VMUnBkZmVRd2VuT0J4c1pyTWc1ekJ2UGp5cEhibHB2eWJtTDF4SVVBQi1hV2NlRENXVFpRQ1Nwc2xxTEFEanNZREM2NHFqeklBcFRVTk5wWXBaQXFSMmZ2WTA2ZktMckR2d3Q0NGpyWHBwaTAxU3VZUGFxM0pnS2F5WXJTVFloWmE2OXQ5TzRGQ3lYUDRQZTBRLV9lYkU5NGc?oc=5" target="_blank" rel="noopener noreferrer">Brastemp 5% OFF no PIX en produtos selecionados veja código</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Fashion Bubbles</span>
+                    <span class="separador">•</span>
+                    <span class="data">Dom, 29 Nov 2026 19:44:00 GMT</span>
+                </div>
+                <p class="resumo">A fabricante Brastemp oferece desconto de 5% para pagamentos realizados via Pix em produtos selecionados.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMiwAFBVV95cUxQZ0w0Yl9JcXY4OFNEMXJHN3lwTU9ydFJJZ281Mkp6Z3VMUnBkZmVRd2VuT0J4c1pyTWc1ekJ2UGp5cEhibHB2eWJtTDF4SVVBQi1hV2NlRENXVFpRQ1Nwc2xxTEFEanNZREM2NHFqeklBcFRVTk5wWXBaQXFSMmZ2WTA2ZktMckR2d3Q0NGpyWHBwaTAxU3VZUGFxM0pnS2F5WXJTVFloWmE2OXQ5TzRGQ3lYUDRQZTBRLV9lYkU5NGc?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMiygFBVV95cUxQVFpRV1VMU3FTTGthd0RBcXA3QkZWcGsxSFZOR0k4Yms1ajB2MkFIaEZjSVU1WTVRdlc1cENOR1BsUXgtd29QVzJGVWczWmhscllJZnV1ZEl1T2lXd2NTZHdzWWQycndOb1dwTGcxR2MyQXd0LUhzaEVvYnpzT09zb3ZpTW5iU2YzRWJXbl9GQVRBMkpiVFB0YlhiSUhBTkw3SV9LdlJ1bHpkT2V1NDB1LXFKbEFLbU5YLWxFMUx4WE1yUkZLZlBzd093?oc=5" target="_blank" rel="noopener noreferrer">Daikin 12% desconto Pix ar-condicionado</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Fashion Bubbles</span>
+                    <span class="separador">•</span>
+                    <span class="data">Sáb, 28 Nov 2026 21:44:00 GMT</span>
+                </div>
+                <p class="resumo">A marca Daikin disponibiliza 12% de desconto na compra de ares-condicionados utilizando o Pix como forma de pagamento.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMiygFBVV95cUxQVFpRV1VMU3FTTGthd0RBcXA3QkZWcGsxSFZOR0k4Yms1ajB2MkFIaEZjSVU1WTVRdlc1cENOR1BsUXgtd29QVzJGVWczWmhscllJZnV1ZEl1T2lXd2NTZHdzWWQycndOb1dwTGcxR2MyQXd0LUhzaEVvYnpzT09zb3ZpTW5iU2YzRWJXbl9GQVRBMkpiVFB0YlhiSUhBTkw3SV9LdlJ1bHpkT2V1NDB1LXFKbEFLbU5YLWxFMUx4WE1yUkZLZlBzd093?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMivAFBVV95cUxNVzB6NDNyaTQ5X25tb1dpOEJZcDV4WUNSU2E0UkFKSXhDZ1FUYm1TbmpmbldoNFVITFc0N0JOYVc4QXhKWDFkdnlMTzFpLURKX2Y2aTFFcW9qVjVvb2trSV9pU0cyRmV6amdITERxZFVnWEpDNHN1bkMyWG5ySndPekRkbFNtRVQ2ZFBFTkFjbWJhWXJUc0phemRUM2JkRzNhRUw2Qm5LRXlvMlEzT3kwb3cwY09MQ0h2YUM4Yw?oc=5" target="_blank" rel="noopener noreferrer">Brastemp 5% de desconto pagando com PIX</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Fashion Bubbles</span>
+                    <span class="separador">•</span>
+                    <span class="data">Dom, 29 Nov 2026 17:54:00 GMT</span>
+                </div>
+                <p class="resumo">Campanha promocional da Brastemp concede 50% de desconto para transações efetuadas com o Pix.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMivAFBVV95cUxNVzB6NDNyaTQ5X25tb1dpOEJZcDV4WUNSU2E0UkFKSXhDZ1FUYm1TbmpmbldoNFVITFc0N0JOYVc4QXhKWDFkdnlMTzFpLURKX2Y2aTFFcW9qVjVvb2trSV9pU0cyRmV6amdITERxZFVnWEpDNHN1bkMyWG5ySndPekRkbFNtRVQ2ZFBFTkFjbWJhWXJUc0phemRUM2JkRzNhRUw2Qm5LRXlvMlEzT3kwb3cwY09MQ0h2YUM4Yw?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMiwwFBVV95cUxPckxmYkFIcE0xTTlIVU5nZVR3ZzhrakVhWURaRWlLLVJBY2d1dXRnMkJoOHZfQXBzcHctSl9rUUlNVFFiTTM1c1BfOUhjakZ4c1ZNQzBlcXRZc2txU2RabWJWMC1qTnBidVh5SnBUcHA5SFQwTVZNU0FmR0hPUVYyemFIbjNxaWQ4WlQ5NlR1U3k0Rk93WHFfTGZldFQyeEdQZm83RUN5UlhWUjlIcHVlWFBFMndZWU1sd0VnYllaWkZxSU0?oc=5" target="_blank" rel="noopener noreferrer">Compra Direta Empresas oferece 15% off no Pix na Black Friday</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Fashion Bubbles</span>
+                    <span class="separador">•</span>
+                    <span class="data">Dom, 29 Nov 2026 13:56:00 GMT</span>
+                </div>
+                <p class="resumo">A Compra Direta Empresas anunciou desconto de 15% para pagamentos via Pix durante as promoções de Black Friday.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMiwwFBVV95cUxPckxmYkFIcE0xTTlIVU5nZVR3ZzhrakVhWURaRWlLLVJBY2d1dXRnMkJoOHZfQXBzcHctSl9rUUlNVFFiTTM1c1BfOUhjakZ4c1ZNQzBlcXRZc2txU2RabWJWMC1qTnBidVh5SnBUcHA5SFQwTVZNU0FmR0hPUVYyemFIbjNxaWQ4WlQ5NlR1U3k0Rk93WHFfTGZldFQyeEdQZm83RUN5UlhWUjlIcHVlWFBFMndZWU1sd0VnYllaWkZxSU0?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+        </section>
+        
+
+        <section class="bloco-tema">
+            <div class="bloco-cabecalho">
+                <h2>Segurança</h2>
+            </div>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMizwFBVV95cUxPbGwwMEJheGd1NXBzbE1WZl9temlaUEVHMXBwMXgzb0lFYVlvZUV0emRtSVN3SFpOelZxbFZtOVBTblI5Q0RGMll1WmlIQ1lCX01kVXpHa3hkQy1nTEtQM2V6bENWaXR4R19jS2o2SThEd1lkdElzS28xSmRSNU5KNjBLQjE5VU1HMG0wbE83dUtXM2o2YXZZbXc2MWtlUFdSdzBEUC03OHJWUi1RWmM4RExZSmVaNGUxQUhOZ2pmNlNhVzJVUm84d2tPWmpaU1U?oc=5" target="_blank" rel="noopener noreferrer">SP: advogada é vítima de golpe ao tentar pagar refeição em restaurante utilizando Pix</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">R7</span>
+                    <span class="separador">•</span>
+                    <span class="data">Seg, 30 Nov 2026 13:43:36 GMT</span>
+                </div>
+                <p class="resumo">Uma advogada em São Paulo sofreu prejuízos financeiros após cair em um golpe durante o pagamento de uma refeição via Pix. O caso ilustra fraudes comuns associadas a transações instantâneas em estabelecimentos.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMizwFBVV95cUxPbGwwMEJheGd1NXBzbE1WZl9temlaUEVHMXBwMXgzb0lFYVlvZUV0emRtSVN3SFpOelZxbFZtOVBTblI5Q0RGMll1WmlIQ1lCX01kVXpHa3hkQy1nTEtQM2V6bENWaXR4R19jS2o2SThEd1lkdElzS28xSmRSNU5KNjBLQjE5VU1HMG0wbE83dUtXM2o2YXZZbXc2MWtlUFdSdzBEUC03OHJWUi1RWmM4RExZSmVaNGUxQUhOZ2pmNlNhVzJVUm84d2tPWmpaU1U?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMi5wFBVV95cUxOc09XNlVMb1pzNHNSVzkyY1ZxMGxpeTY3QnUweEJCekNOWWtYaDF6SjJtcVR5QjM4Y3MtR0J3SE5tYVhwLXVTdWthRkE0MkpYVlBFaldFN2JFR2Q1eVE5TENjaGRHanJfSWRzMWsyN1VMMFhzZVlwMmZDbVVfb2RNMndfY3YwX3V1cEpVQUZhYzN0QXN0MjdWM0duTy1sVm5pQXQ5SEdCOWctaE0wb3dackpRcmVmREJtbmFHaXBZeXUydWZILXdTcmxGQXJpTG1xZ3VHbGpTQm5fTHdNZlhucC1pbkxTbWs?oc=5" target="_blank" rel="noopener noreferrer">Polícia prende homem durante golpe do &#x27;falso Pix&#x27; em depósito de bebidas em Nova Iguaçu (RJ)</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">R7</span>
+                    <span class="separador">•</span>
+                    <span class="data">Seg, 30 Nov 2026 11:18:38 GMT</span>
+                </div>
+                <p class="resumo">A polícia do Rio de Janeiro efetuou a prisão de um homem suspeito de aplicar o golpe do comprovante falso de Pix em um comércio local. A ocorrência destaca os riscos operacionais enfrentados por lojistas com meios de pagamento.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMi5wFBVV95cUxOc09XNlVMb1pzNHNSVzkyY1ZxMGxpeTY3QnUweEJCekNOWWtYaDF6SjJtcVR5QjM4Y3MtR0J3SE5tYVhwLXVTdWthRkE0MkpYVlBFaldFN2JFR2Q1eVE5TENjaGRHanJfSWRzMWsyN1VMMFhzZVlwMmZDbVVfb2RNMndfY3YwX3V1cEpVQUZhYzN0QXN0MjdWM0duTy1sVm5pQXQ5SEdCOWctaE0wb3dackpRcmVmREJtbmFHaXBZeXUydWZILXdTcmxGQXJpTG1xZ3VHbGpTQm5fTHdNZlhucC1pbkxTbWs?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMimwFBVV95cUxPbWplcXh0NnluQkZfV1ZPdzdySXdYZ1ZwX0o1eVJOcGJqalNaejlON1ZvXzdaQ245c2pWN1ZwVjRRRlNXZnVMLVB2dFF1S3JxNlhDY0JFNEE1MUhieURmdWFRbTVrd3hZZlc4WldSU2dreFA0RnprNWliWDFGNTRoTHZRSWJCWUhUZzlySUxxYmp4MjZ2TkFmZ0tVNA?oc=5" target="_blank" rel="noopener noreferrer">Banco Central projeta novos mecanismos de segurança para o Pix em 2027</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">SeLigaPB</span>
+                    <span class="separador">•</span>
+                    <span class="data">Sáb, 28 Nov 2026 21:37:11 GMT</span>
+                </div>
+                <p class="resumo">O Banco Central anunciou planos para implementar novos mecanismos de segurança voltados para o Pix até o ano de 2027. As medidas visam aumentar a proteção contra fraudes e garantir maior segurança aos usuários.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMimwFBVV95cUxPbWplcXh0NnluQkZfV1ZPdzdySXdYZ1ZwX0o1eVJOcGJqalNaejlON1ZvXzdaQ245c2pWN1ZwVjRRRlNXZnVMLVB2dFF1S3JxNlhDY0JFNEE1MUhieURmdWFRbTVrd3hZZlc4WldSU2dreFA0RnprNWliWDFGNTRoTHZRSWJCWUhUZzlySUxxYmp4MjZ2TkFmZ0tVNA?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+        </section>
+        
+
+        <section class="bloco-tema">
+            <div class="bloco-cabecalho">
+                <h2>Varejo</h2>
+            </div>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://g1.globo.com/guia/guia-de-compras/ofertas-black-friday-precos-sobem-em-12-horas-60porcento-seguem-com-desconto.ghtml" target="_blank" rel="noopener noreferrer">No dia da Black Friday, 20% dos produtos ficam mais caros em apenas 12 horas; 60% dos itens seguem com desconto</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">G1 Economia</span>
+                    <span class="separador">•</span>
+                    <span class="data">Sex, 27 Nov 2026 17:14:10 -0000</span>
+                </div>
+                <p class="resumo">Levantamento sobre a movimentação de preços durante a Black Friday mostra oscilações em produtos no comércio eletrônico. A maioria dos itens manteve descontos ao longo das 12 horas analisadas.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://g1.globo.com/guia/guia-de-compras/ofertas-black-friday-precos-sobem-em-12-horas-60porcento-seguem-com-desconto.ghtml" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://g1.globo.com/guia/guia-de-compras/no-dia-da-black-friday-58percent-dos-itens-pesquisados-tem-descontos-33percent-estao-mais-caros.ghtml" target="_blank" rel="noopener noreferrer">No dia da Black Friday, 58% dos itens pesquisados têm descontos; 33% estão mais caros; veja lista</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">G1 Economia</span>
+                    <span class="separador">•</span>
+                    <span class="data">Sex, 27 Nov 2026 04:46:06 -0000</span>
+                </div>
+                <p class="resumo">Levantamento mostra o comportamento de preços e descontos durante o dia de pico da Black Friday no varejo brasileiro.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://g1.globo.com/guia/guia-de-compras/no-dia-da-black-friday-58percent-dos-itens-pesquisados-tem-descontos-33percent-estao-mais-caros.ghtml" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+        </section>
+        
+
+        <section class="bloco-tema">
+            <div class="bloco-cabecalho">
+                <h2>Cenário econômico</h2>
+            </div>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://g1.globo.com/economia/agronegocios/noticia/2026/11/30/consumo-de-carne-de-porco-deve-bater-recorde-este-ano-com-carne-bovina-mais-cara-mostra-relatorio-do-itau.ghtml" target="_blank" rel="noopener noreferrer">Consumo de carne de porco deve bater recorde este ano, com carne bovina mais cara, mostra relatório do Itaú</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">G1 Economia</span>
+                    <span class="separador">•</span>
+                    <span class="data">Seg, 30 Nov 2026 14:13:21 -0000</span>
+                </div>
+                <p class="resumo">Relatório divulgado pelo Itaú aponta que o consumo de carne suína deve atingir recorde em meio ao encarecimento da carne bovina. A análise econômica reflete tendências de consumo e impacto no orçamento das famílias.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://g1.globo.com/economia/agronegocios/noticia/2026/11/30/consumo-de-carne-de-porco-deve-bater-recorde-este-ano-com-carne-bovina-mais-cara-mostra-relatorio-do-itau.ghtml" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://agenciabrasil.ebc.com.br/economia/noticia/2026-11/dolar-cai-quase-4-e-fecha-em-r-551-apos-anuncio-de-trabuco" target="_blank" rel="noopener noreferrer">Dólar cai quase 4% e fecha em R$ 5,51, após anúncio de Trabuco</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Agência Brasil</span>
+                    <span class="separador">•</span>
+                    <span class="data">Sex, 27 Nov 2026 19:47:00 -0300</span>
+                </div>
+                <p class="resumo">A cotação do dólar registrou forte queda de quase 4%, encerrando o dia a R$ 5,51 após anúncio envolvendo o executivo Luiz Carlos Trabuco.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://agenciabrasil.ebc.com.br/economia/noticia/2026-11/dolar-cai-quase-4-e-fecha-em-r-551-apos-anuncio-de-trabuco" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+        </section>
+        </main>
+
+            <footer class="rodape-pagina">Monitoramento automatizado de imprensa • Abecs</footer>
+        </div>
+    </div>
+</body>
+</html>
