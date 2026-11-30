@@ -184,4 +184,47 @@ def filtrar_e_estruturar_noticias(noticias: list[dict], tamanho_bloco: int = 5) 
         if indice < total_blocos:
             time.sleep(2)
 
-    return aprovadas_totais
+    return _deduplicar_aprovadas_mesmo_veiculo(aprovadas_totais)
+
+import re
+import unicodedata
+
+
+def _tokens_manchete(texto: str) -> set[str]:
+    sem_acento = unicodedata.normalize("NFKD", texto or "")
+    sem_acento = "".join(c for c in sem_acento if not unicodedata.combining(c))
+    palavras = re.findall(r"[a-z0-9]{4,}", sem_acento.lower())
+    # Padroniza siglas comuns para detectar variação "BC" vs "Banco Central"
+    normalizadas = set()
+    for p in palavras:
+        if p in ("banco", "central"):
+            normalizadas.add("bancocentral")
+        else:
+            normalizadas.add(p)
+    return normalizadas
+
+
+def _deduplicar_aprovadas_mesmo_veiculo(noticias: list[dict], limiar: float = 0.75) -> list[dict]:
+    """Remove matérias quase idênticas do mesmo veículo dentro da mesma rodada."""
+    filtradas: list[dict] = []
+    por_veiculo: dict[str, list[set[str]]] = {}
+
+    for item in noticias:
+        veiculo_chave = (item.get("veiculo") or "").strip().lower()
+        tokens_atual = _tokens_manchete(item.get("manchete", ""))
+
+        ja_existe = False
+        for tokens_existentes in por_veiculo.get(veiculo_chave, []):
+            if not tokens_atual or not tokens_existentes:
+                continue
+            intersecao = len(tokens_atual & tokens_existentes)
+            menor_tamanho = min(len(tokens_atual), len(tokens_existentes))
+            if menor_tamanho > 0 and (intersecao / menor_tamanho) >= limiar:
+                ja_existe = True
+                break
+
+        if not ja_existe:
+            por_veiculo.setdefault(veiculo_chave, []).append(tokens_atual)
+            filtradas.append(item)
+
+    return filtradas

@@ -1,6 +1,7 @@
 from datetime import datetime
 from html import escape
 import os
+from tkinter import font
 import pandas as pd
 from xhtml2pdf import pisa
 from config import BLOCOS_TEMATICOS
@@ -554,6 +555,24 @@ def _montar_html_pdf(noticias: list[dict], data_geracao: str) -> str:
             size: A4;
             margin: 16mm 15mm 16mm 15mm;
         }}
+        
+        @font-face {
+            font-family: "AbecsArial";
+            src: url("file:///C:/Windows/Fonts/arial.ttf");
+            font-weight: normal;
+            font-style: normal;
+        }
+        @font-face {
+            font-family: "AbecsArial";
+            src: url("file:///C:/Windows/Fonts/arialbd.ttf");
+            font-weight: bold;
+            font-style: normal;
+        }
+        body {
+            font-family: "AbecsArial", Arial, sans-serif;
+            ...
+        }
+        
         body {{
             font-family: Helvetica, Arial, sans-serif;
             background-color: {COR_FUNDO_PDF};

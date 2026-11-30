@@ -10,12 +10,94 @@
             background-color: #f4f7f5;
             color: #575756;
             margin: 0;
-            padding: 32px 16px;
+            padding: 28px 16px;
             line-height: 1.65;
         }
-        .container {
-            max-width: 880px;
+        .layout-geral {
+            max-width: 1180px;
             margin: 0 auto;
+            display: flex;
+            gap: 24px;
+            align-items: flex-start;
+        }
+        .sidebar {
+            width: 280px;
+            flex-shrink: 0;
+            background-color: #ffffff;
+            border: 1px solid #dfe6e2;
+            border-top: 4px solid #225334;
+            border-radius: 10px;
+            padding: 18px;
+        }
+        .sidebar-titulo {
+            margin: 0 0 12px 0;
+            font-size: 15px;
+            font-weight: 700;
+            color: #225334;
+            border-bottom: 1px solid #dfe6e2;
+            padding-bottom: 8px;
+        }
+        .grupo-ano > summary,
+        .grupo-mes > summary,
+        .grupo-dia > summary {
+            cursor: pointer;
+            list-style: none;
+            user-select: none;
+        }
+        .rotulo-ano {
+            font-weight: 700;
+            font-size: 14px;
+            color: #225334;
+            padding: 6px 4px;
+        }
+        .conteudo-ano {
+            padding-left: 10px;
+            border-left: 2px solid #dfe6e2;
+            margin-bottom: 8px;
+        }
+        .rotulo-mes {
+            font-weight: 700;
+            font-size: 13px;
+            color: #047c46;
+            padding: 5px 4px;
+        }
+        .conteudo-mes {
+            padding-left: 10px;
+            margin-bottom: 6px;
+        }
+        .rotulo-dia {
+            font-weight: 600;
+            font-size: 12.5px;
+            color: #575756;
+            padding: 4px 2px;
+        }
+        .lista-edicoes {
+            padding-left: 10px;
+            margin: 4px 0 8px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .link-edicao {
+            font-size: 12px;
+            color: #575756;
+            text-decoration: none;
+            padding: 4px 8px;
+            border-radius: 5px;
+            background-color: #f8faf9;
+        }
+        .link-edicao:hover,
+        .link-edicao.ativo {
+            background-color: #ffde0c;
+            color: #225334;
+            font-weight: 700;
+        }
+        .qtd-mini {
+            opacity: 0.8;
+        }
+        .conteudo-principal {
+            flex: 1;
+            min-width: 0;
         }
         .cabecalho {
             background-color: #ffffff;
@@ -23,7 +105,7 @@
             border-top: 5px solid #047c46;
             border-radius: 10px;
             padding: 24px 28px;
-            margin-bottom: 28px;
+            margin-bottom: 18px;
         }
         .barra-logo {
             margin-bottom: 14px;
@@ -41,6 +123,20 @@
             margin: 0;
             font-size: 13px;
             color: #575756;
+        }
+        .aviso-topo {
+            font-size: 12.5px;
+            background-color: #ffffff;
+            border: 1px solid #dfe6e2;
+            border-left: 4px solid #9c9b52;
+            border-radius: 8px;
+            padding: 10px 16px;
+            margin-bottom: 24px;
+        }
+        .aviso-topo a {
+            color: #047c46;
+            font-weight: 700;
+            text-decoration: none;
         }
         .bloco-tema {
             margin-bottom: 32px;
@@ -140,121 +236,244 @@
             font-size: 12px;
             color: #575756;
         }
+        @media (max-width: 900px) {
+            .layout-geral {
+                flex-direction: column;
+            }
+            .sidebar {
+                width: 100%;
+                box-sizing: border-box;
+            }
+        }
     </style>
 </head>
 <body>
-    <div class="container">
-        <header class="cabecalho">
-            <div class="barra-logo"><img src="file:///C:/Users/brunor/ai-clipping-system/assets/logo_abecs.png" alt="Logo Abecs" style="height: 42px; width: auto; display: block;" /></div>
-            <h1>Clipping Executivo — Meios de Pagamento e Setor</h1>
-            <p class="subtitulo">Atualizado em 25/11/2026 às 16:06 &nbsp;•&nbsp; 6 matéria(s) selecionada(s)</p>
-        </header>
-        <main>
+    <div class="layout-geral">
+        <aside class="sidebar">
+            <h2 class="sidebar-titulo">Histórico de Edições</h2>
+            
+        <details class="grupo-ano" open>
+            <summary class="rotulo-ano">2026</summary>
+            <div class="conteudo-ano">
+                
+            <details class="grupo-mes" open>
+                <summary class="rotulo-mes">11 - Novembro</summary>
+                <div class="conteudo-mes">
+                    
+                <details class="grupo-dia" open>
+                    <summary class="rotulo-dia">30/11/2026</summary>
+                    <div class="lista-edicoes">
+                        <a class="link-edicao" href="clipping_2026-11-30_13-15.html">Edição 13:15 <span class="qtd-mini">(10)</span></a><a class="link-edicao" href="clipping_2026-11-30_11-13.html">Edição 11:13 <span class="qtd-mini">(40)</span></a>
+                    </div>
+                </details>
+                
+                </div>
+            </details>
+            
+            </div>
+        </details>
+        
+        </aside>
+
+        <div class="conteudo-principal">
+            <header class="cabecalho">
+                <div class="barra-logo"><img src="file:///C:/Users/brunor/ai-clipping-system/assets/logo_abecs.png" alt="Logo Abecs" style="height: 42px; width: auto; display: block;" /></div>
+                <h1>Clipping Executivo — Meios de Pagamento e Setor</h1>
+                <p class="subtitulo">Gerado em 30/11/2026 às 13:15 &nbsp;•&nbsp; 10 matéria(s) nesta edição</p>
+            </header>
+
+            <div class="aviso-topo">Edição mais recente na íntegra — navegue no menu lateral por Ano, Mês e Dia para abrir edições anteriores.</div>
+
+            <main>
         <section class="bloco-tema">
             <div class="bloco-cabecalho">
                 <h2>Meios de pagamento</h2>
-                <span class="qtd-badge">6 matéria(s)</span>
+                <span class="qtd-badge">3 matéria(s)</span>
             </div>
             
             <article class="card">
                 <h3 class="manchete">
                     <span class="indice">#01</span>
-                    <a href="https://news.google.com/rss/articles/CBMi0AFBVV95cUxPTnEwa3ZleHhxbTFkSG1yc2F2N3FLaFVsRmFPS3F0Rjc2cThFVU1zaDkyQTFrOXdkYTRpUThmR2FCVVZBbTFPZk5BZ05wMGtMaTY4SUJmei1wQXhhTmJNVVRhU3FQN3BOREpHN05kVmowS1dIVnR2ZFNjVlY5VDZ6MURYS3dNX1M4N1k3cnp2aGlIeWFMeGQxbUloRDdYbDR2QnA2d3dBTDlQczdMWEozMUg3SjlLeXdBNTdlampDdE0xLS1tMkxEMllTdDA1T0df?oc=5" target="_blank" rel="noopener noreferrer">Pix é integrado a Alipay+ e WeChat, superapps chineses que somam 3 bi de usuários - 19/11/2026 - Negócios</a>
+                    <a href="https://news.google.com/rss/articles/CBMi1wFBVV95cUxOdU1pQktzZHJkWmNlTjdvTE9MVDd6RnJoZ0pDRGlHSUJCWExwYm9PblJIcEo0eDRsQzFXb19zbDN3bURyUzVHWXBmbnNHdHZOYXFUYmFsd2NSckNkVEpQMktUV1R1T1gxQm8zUTEwV2Z5WXh4dkZlVUw1dnk4cXRrNnVvci1QSnBwZ0wwZzBfdGlzakl2eVBjV0RVcmlhOVBiZHlvbG5kdWw0X3Y4clZudWVtN19OU0VsYzJHa3pRQktQUlVUdDJXVFNON3pBWGppYW4zMFI2RdIB5gFBVV95cUxPaDJJTy1KNkFsMDd2WnF4Y1lScTExYVh5R0lkTlBwdGZ1WkdpRGhGMUdSS2x4UlRLcUlKYnFXdXJfNzZRLWU4UlAzaEFYczZvX2NFQ3lNX2VDM2kzbExkQl9UbE9hWXVhNmFfRVowM29pZkl0Y25uYWM2clVvX0NyVWpVLVZJb3QzNF9oLVNpNWxQVnhnRDZ6RDJCRDNMUWNGcDV1NjZQa0QzT212MWR2XzVJQldlbzdqTnpaMl9TM19NNkJWTHRuWmZhLWtnNV9ubWx4T0M0Zk1jY1VoZXd6cW5jXzZPdw?oc=5" target="_blank" rel="noopener noreferrer">Governo expressa &#x27;indignação&#x27; com ameaça de tarifas dos EUA e cita pressão sobre o Pix</a>
                 </h3>
                 <div class="meta-linha">
-                    <span class="veiculo">c-level.folha.uol.com.br</span>
+                    <span class="veiculo">Valor Econômico</span>
                     <span class="separador">•</span>
-                    <span class="data">Thu, 19 Nov 2026 12:59:00 GMT</span>
+                    <span class="data">Wed, 25 Nov 2026 21:51:49 GMT</span>
                 </div>
-                <p class="resumo">O sistema de pagamentos instantâneos brasileiro Pix foi integrado a plataformas chinesas de grande porte. A medida amplia o alcance internacional do meio de pagamento.</p>
+                <p class="resumo">O governo brasileiro manifestou preocupação diante de ameaças tarifárias internacionais que geram reflexos e pressões sobre o ecossistema do Pix.</p>
                 <div class="card-rodape">
-                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMi0AFBVV95cUxPTnEwa3ZleHhxbTFkSG1yc2F2N3FLaFVsRmFPS3F0Rjc2cThFVU1zaDkyQTFrOXdkYTRpUThmR2FCVVZBbTFPZk5BZ05wMGtMaTY4SUJmei1wQXhhTmJNVVRhU3FQN3BOREpHN05kVmowS1dIVnR2ZFNjVlY5VDZ6MURYS3dNX1M4N1k3cnp2aGlIeWFMeGQxbUloRDdYbDR2QnA2d3dBTDlQczdMWEozMUg3SjlLeXdBNTdlampDdE0xLS1tMkxEMllTdDA1T0df?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMi1wFBVV95cUxOdU1pQktzZHJkWmNlTjdvTE9MVDd6RnJoZ0pDRGlHSUJCWExwYm9PblJIcEo0eDRsQzFXb19zbDN3bURyUzVHWXBmbnNHdHZOYXFUYmFsd2NSckNkVEpQMktUV1R1T1gxQm8zUTEwV2Z5WXh4dkZlVUw1dnk4cXRrNnVvci1QSnBwZ0wwZzBfdGlzakl2eVBjV0RVcmlhOVBiZHlvbG5kdWw0X3Y4clZudWVtN19OU0VsYzJHa3pRQktQUlVUdDJXVFNON3pBWGppYW4zMFI2RdIB5gFBVV95cUxPaDJJTy1KNkFsMDd2WnF4Y1lScTExYVh5R0lkTlBwdGZ1WkdpRGhGMUdSS2x4UlRLcUlKYnFXdXJfNzZRLWU4UlAzaEFYczZvX2NFQ3lNX2VDM2kzbExkQl9UbE9hWXVhNmFfRVowM29pZkl0Y25uYWM2clVvX0NyVWpVLVZJb3QzNF9oLVNpNWxQVnhnRDZ6RDJCRDNMUWNGcDV1NjZQa0QzT212MWR2XzVJQldlbzdqTnpaMl9TM19NNkJWTHRuWmZhLWtnNV9ubWx4T0M0Zk1jY1VoZXd6cW5jXzZPdw?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
                 </div>
             </article>
             
             <article class="card">
                 <h3 class="manchete">
                     <span class="indice">#02</span>
-                    <a href="https://news.google.com/rss/articles/CBMi4wFBVV95cUxQZ1ZZY2lzelkwdUJZSGZrT3IxcmUyT01zT1hRTC05NW1jSWd2bTlCcnFpejU0LXdfcHFDdUR0RkVidk55Q25ObGE2NVVwSHpiRnRSaGgwaEJsTGVPeGhSQlBaMHA5Qi1WNVk5b0xfb2s2N0k4OU8wMlhSc0RkX2ZGZlJqZlZFQXIwYVNrWWRtRHFxRnVLUEItXy03TG9ZOTNSM3BfNmpBaUtIX1RzWnVWdFhLbXJOM0RaZ001bWExbWJqNG1NcW9hdGhzS1BYWHB2dGx2dFV3WndlNDRQandTbTU4QdIB6AFBVV95cUxQcXVNNVd1elJ4Vnd2dmlBb2tjbkV5VnpKYlVpSEdCTXB6SkVVTTVVX1phSVdxaFhYNVQ4bkhPTzU5anY5dDNGVW9jS2s3TWNMN3JjNFgwLU1fX3ZWM090SXpWN1dfRnZnRUMtY09WWUFDMDZjQlBtbzIwUmdNRVFlZnk3clltM1lfTms3ODJKZlNXQW9ZSkdQTzdMV3p3VDZHSjRNZWZQNVEyYTRBcjlsLVFzOEdEM1h0LUhMZ09Oa0J1UUJ3cGd1cmZlYVlLcjJRRmQ5cmhLMmlFd2RneElDMFprWElOM05f?oc=5" target="_blank" rel="noopener noreferrer">Travessias hídricas em SP: Concessionária inicia transição e inclui Pix nas formas de pagamento</a>
+                    <a href="https://news.google.com/rss/articles/CBMi0AFBVV95cUxNemxCUXJaendWZEQ1Z2F0aG5Xdzg4RXJHdDhMYTRQdngtck9vNE1kR3Z0WFhzTVRWUHVDUlFpRXk1QjZrbFBST0tkWVNudmNzeEEwOEhvZ1JvMDB6TWplSUFQSHdzTTR4RDJKc3o1TlN0MFVZeUFIbW1ITlp4dEhESHNkQnpET0dOdllBaThhY01NdlNzVEkwTm96NEI0YUQzZTg5czhFNlc1Y1JxaEtGbzNpV0ZsMzFLLUFaeFZ0NHhlSHBOcFluOVhxanNXcndR?oc=5" target="_blank" rel="noopener noreferrer">B3 e bancos fecham acordo para criar stablecoin em reais</a>
                 </h3>
                 <div class="meta-linha">
-                    <span class="veiculo">Estadão</span>
+                    <span class="veiculo">UOL Economia</span>
                     <span class="separador">•</span>
-                    <span class="data">Sat, 21 Nov 2026 15:00:00 GMT</span>
+                    <span class="data">Fri, 27 Nov 2026 14:10:34 GMT</span>
                 </div>
-                <p class="resumo">As travessias hídricas no estado de São Paulo passaram a aceitar pagamentos via Pix. A novidade visa modernizar e facilitar a quitação do serviço pelos usuários.</p>
+                <p class="resumo">A B3 e um grupo de bancos firmaram um acordo para desenvolver uma stablecoin atrelada ao real, movimentando o mercado de infraestrutura financeira. A iniciativa busca ampliar as opções de liquidez e inovação nos meios de pagamento digitais.</p>
                 <div class="card-rodape">
-                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMi4wFBVV95cUxQZ1ZZY2lzelkwdUJZSGZrT3IxcmUyT01zT1hRTC05NW1jSWd2bTlCcnFpejU0LXdfcHFDdUR0RkVidk55Q25ObGE2NVVwSHpiRnRSaGgwaEJsTGVPeGhSQlBaMHA5Qi1WNVk5b0xfb2s2N0k4OU8wMlhSc0RkX2ZGZlJqZlZFQXIwYVNrWWRtRHFxRnVLUEItXy03TG9ZOTNSM3BfNmpBaUtIX1RzWnVWdFhLbXJOM0RaZ001bWExbWJqNG1NcW9hdGhzS1BYWHB2dGx2dFV3WndlNDRQandTbTU4QdIB6AFBVV95cUxQcXVNNVd1elJ4Vnd2dmlBb2tjbkV5VnpKYlVpSEdCTXB6SkVVTTVVX1phSVdxaFhYNVQ4bkhPTzU5anY5dDNGVW9jS2s3TWNMN3JjNFgwLU1fX3ZWM090SXpWN1dfRnZnRUMtY09WWUFDMDZjQlBtbzIwUmdNRVFlZnk3clltM1lfTms3ODJKZlNXQW9ZSkdQTzdMV3p3VDZHSjRNZWZQNVEyYTRBcjlsLVFzOEdEM1h0LUhMZ09Oa0J1UUJ3cGd1cmZlYVlLcjJRRmQ5cmhLMmlFd2RneElDMFprWElOM05f?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMi0AFBVV95cUxNemxCUXJaendWZEQ1Z2F0aG5Xdzg4RXJHdDhMYTRQdngtck9vNE1kR3Z0WFhzTVRWUHVDUlFpRXk1QjZrbFBST0tkWVNudmNzeEEwOEhvZ1JvMDB6TWplSUFQSHdzTTR4RDJKc3o1TlN0MFVZeUFIbW1ITlp4dEhESHNkQnpET0dOdllBaThhY01NdlNzVEkwTm96NEI0YUQzZTg5czhFNlc1Y1JxaEtGbzNpV0ZsMzFLLUFaeFZ0NHhlSHBOcFluOVhxanNXcndR?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
                 </div>
             </article>
             
             <article class="card">
                 <h3 class="manchete">
                     <span class="indice">#03</span>
-                    <a href="https://news.google.com/rss/articles/CBMitgFBVV95cUxOM3RuZmNEdTNScURKRTFRU0kwLWgyTW9rbF9HOHFMS0J5eXN5ZmRFNURnTWZXT2lqeFFYS0hBWUZZbGtRVXRCdmlSNUlqSS1NUFpSb21jeGNXcVpxVUg3UGhWZS1hOUxmZ1lTQ2g3TVktZE9hY04wTDlCX3I2VnZHNHI0S0ZDSUlxeVdHRGdiQzhoZnZQdWwtb200UFp5VFpQc0dxNmtFbHQ4cXMyMl9kSUNYaUFBQQ?oc=5" target="_blank" rel="noopener noreferrer">Pix ou pagamento à vista é decisivo para 69% na Black Friday - 20/11/2026 - Dino</a>
+                    <a href="https://news.google.com/rss/articles/CBMihAVBVV95cUxQci1rQTY3YVhGSHcxZmlvd1pNR3RPd2FIY3hNX0dKeGpISXQyaUJQU0FVWVNqa3NTT2VvZ3dLTVV6OV9IMmxNRVdlTHVkYkFLVG04a050bTNVZHI3ZlY2TDdVX1p4M3JsdENHTVVvQVc5S1JzaW1GUHlYVDZ3dDlpVFJSVmRya1ZXTmhTU19kb3JwWlVJNW5lU2t5Y1BXT2lOTm9DYWZwUzlMRVN1ZUJFeDBBeDd6RTNwUUVwTzNLdkc5VUJjQTN5YmsyWWVtLUZoUTB1RlJnQ1ZPYlNoaWNOT3JWNVAzUFExY0ZqTGVZaDFLZ3VKUmx5M1daTWZZUDJXdHduU0Y1WnkxdkRSQ2V0N0dyVDYwM0p0ZEh5dHQ4bXBFSExFZ3FvYXc2UXc3bFp1VDJkWGFyS0d2Q1FZbVJuRDZJdms3amFvX3A1bXo3YWpYUjJrNjViem9CNm9qYXl3eTZfOXQ1MndUdThkbnJBb1VyQWdzN2gxbnF2RWhuOGhoYUpFNm5SVTFlYWlUQmtpd193OEZLTHVvYXhtSzVzbzlYald2UWVJSTA5N2JwMWw3cWlsTGJvUTY0dm1fMkNnS3hRd09JZnBSVGZBc0FmeE9qaU5McjZWM3lONkdYTFdxbWxZb29CVU16cldWejZ0MWlXVXJPUGRsWEpnMm9uNF96MkdFX1dkV0J2Zi1EbDhCWGFCYTJyVkRFUlprU1B4elBHeFZTUXZoUnJEdTJNR05fcmhKSzhjUkNfeXdFLVU4TlBPcnZRTHBaS2xyU0FZVlRpNFMyVF93QkVfRGh3NUJBa0otMGVQbzZ6dE92NndLMkVkR1M2Qzk1ZW5vTnd6MUM2UA?oc=5" target="_blank" rel="noopener noreferrer">Banco PagBank: Conta, Tap On +</a>
                 </h3>
                 <div class="meta-linha">
-                    <span class="veiculo">UOL</span>
+                    <span class="veiculo">Google Play</span>
                     <span class="separador">•</span>
-                    <span class="data">Fri, 20 Nov 2026 18:13:00 GMT</span>
+                    <span class="data">Wed, 18 Nov 2026 08:00:00 GMT</span>
                 </div>
-                <p class="resumo">Pesquisa aponta que o Pix e o pagamento à vista são fatores decisivos para 69% dos consumidores durante as compras da Black Friday. A modalidade instantânea consolida sua relevância no varejo digital e físico.</p>
+                <p class="resumo">Atualização do aplicativo do PagBank destaca recursos de conta digital e pagamento por aproximação (Tap On). A ferramenta amplia as soluções tecnológicas para transações financeiras.</p>
                 <div class="card-rodape">
-                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMitgFBVV95cUxOM3RuZmNEdTNScURKRTFRU0kwLWgyTW9rbF9HOHFMS0J5eXN5ZmRFNURnTWZXT2lqeFFYS0hBWUZZbGtRVXRCdmlSNUlqSS1NUFpSb21jeGNXcVpxVUg3UGhWZS1hOUxmZ1lTQ2g3TVktZE9hY04wTDlCX3I2VnZHNHI0S0ZDSUlxeVdHRGdiQzhoZnZQdWwtb200UFp5VFpQc0dxNmtFbHQ4cXMyMl9kSUNYaUFBQQ?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMihAVBVV95cUxQci1rQTY3YVhGSHcxZmlvd1pNR3RPd2FIY3hNX0dKeGpISXQyaUJQU0FVWVNqa3NTT2VvZ3dLTVV6OV9IMmxNRVdlTHVkYkFLVG04a050bTNVZHI3ZlY2TDdVX1p4M3JsdENHTVVvQVc5S1JzaW1GUHlYVDZ3dDlpVFJSVmRya1ZXTmhTU19kb3JwWlVJNW5lU2t5Y1BXT2lOTm9DYWZwUzlMRVN1ZUJFeDBBeDd6RTNwUUVwTzNLdkc5VUJjQTN5YmsyWWVtLUZoUTB1RlJnQ1ZPYlNoaWNOT3JWNVAzUFExY0ZqTGVZaDFLZ3VKUmx5M1daTWZZUDJXdHduU0Y1WnkxdkRSQ2V0N0dyVDYwM0p0ZEh5dHQ4bXBFSExFZ3FvYXc2UXc3bFp1VDJkWGFyS0d2Q1FZbVJuRDZJdms3amFvX3A1bXo3YWpYUjJrNjViem9CNm9qYXl3eTZfOXQ1MndUdThkbnJBb1VyQWdzN2gxbnF2RWhuOGhoYUpFNm5SVTFlYWlUQmtpd193OEZLTHVvYXhtSzVzbzlYald2UWVJSTA5N2JwMWw3cWlsTGJvUTY0dm1fMkNnS3hRd09JZnBSVGZBc0FmeE9qaU5McjZWM3lONkdYTFdxbWxZb29CVU16cldWejZ0MWlXVXJPUGRsWEpnMm9uNF96MkdFX1dkV0J2Zi1EbDhCWGFCYTJyVkRFUlprU1B4elBHeFZTUXZoUnJEdTJNR05fcmhKSzhjUkNfeXdFLVU4TlBPcnZRTHBaS2xyU0FZVlRpNFMyVF93QkVfRGh3NUJBa0otMGVQbzZ6dE92NndLMkVkR1M2Qzk1ZW5vTnd6MUM2UA?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
                 </div>
             </article>
+            
+        </section>
+        
+
+        <section class="bloco-tema">
+            <div class="bloco-cabecalho">
+                <h2>Segurança</h2>
+                <span class="qtd-badge">6 matéria(s)</span>
+            </div>
             
             <article class="card">
                 <h3 class="manchete">
                     <span class="indice">#04</span>
-                    <a href="https://news.google.com/rss/articles/CBMixwFBVV95cUxOY2kya25lbmJtSnJ6MzJ3VVIyNkJ2WWMzck44bXVMUUVkT3owanE4MGdIbUN3OGpvY2p1elhWS3c0UXhIQ3ZFR0Fnbmd2Yml5cFQ2VGYtUllZR0V6NVlyZkNRU2dVZHpJMm85M2g0dGpVT3NiTDJEcl9kTGozLWZvU1gtZHZJem9CNTdlTWZKYnN5eEFMUGRFTWlVYmFoeUpWSDQyNjBuVFpsTVd6ZF9kaW1Tb0F2UF85US1MdFlSTWhUT0dhQ1p30gHWAUFVX3lxTE4yUW5MX0lxemZOdVZZM1NHYWdRajZIRGpJSlBTLVp0UUJ6N0d1YTNHaEViNjlaX1gtWkY0Y3Ixbk9Gb0FIemVIZUJySUhfTWYyNEc3bnVZZ216a1M3cjl2S2dxSkNKLWdMY3VyUlBKdFJteG5pMlRWbVRkQzdVakF6aDJGaWtXU1N4TzFKYUhWYWVERXRnNXVnX1U5TTFHeU5kRGd1TmEyZmFOTkZqS3FkVi0xb2JHV0ZDQmZSMWxqVVNKNTJsVE1GUFZ2eV9USEJkRnJDS3c?oc=5" target="_blank" rel="noopener noreferrer">Pix ou pagamento à vista é decisivo para 69% na Black Friday</a>
+                    <a href="https://news.google.com/rss/articles/CBMivgFBVV95cUxOT1ZIOGY2WkJ5SDdLb1dYU0pPUzdlOG9UZFBQd1JuSlY3akdzRzdjWkdWcFFrSkRUMDV3NGNQckctMFhQZ1JIREFtemZlanR6OFh6azR6Z1JzY2NQdUNyUV9VQnFMTVJyenB1MzhuT3VsR2lsSFh1eWZHU1pHM3owTEJBR0NGTTBWeXhUWWk0Rk1ueVpRS0p3eVg0cG1FeG5VSklTcEVuNzVoVUFmeXZ4cEJ2WDlaTG1Ddk1ESXhB0gHMAUFVX3lxTE03MGtJV2E1aUN0eC1jZV9sczctSGVjc1lJZ0xkWktrZUVLUEh6YVA2cVA0ZzRtbmVJcUNVdVZ5NXV0REVtc25WcU1wdmo1YjRPb3FJSzltQWNVMzU3Q0paekVFTGRPbDJFUVVPZFkxRU5EODhPVkRtYi1Id1c3UmN1N0lFbWNyenhtMURHWXdrc052T0w2ZEZaWjV0Y0dZUGhQektKdHJRMWZBZmtxOXJxQnB4TjJpck4ybDNnRFJJSlVQdkV2TmJEYW5UcA?oc=5" target="_blank" rel="noopener noreferrer">E-mail fraudulento gerado por IA expõe empresas no Pix</a>
                 </h3>
                 <div class="meta-linha">
-                    <span class="veiculo">O GLOBO</span>
+                    <span class="veiculo">Valor Econômico</span>
                     <span class="separador">•</span>
-                    <span class="data">Fri, 20 Nov 2026 14:00:58 GMT</span>
+                    <span class="data">Thu, 26 Nov 2026 17:02:02 GMT</span>
                 </div>
-                <p class="resumo">O uso do Pix e de meios de pagamento à vista ganha destaque na preferência dos consumidores para a Black Friday. O comportamento reflete a busca por descontos e maior controle financeiro.</p>
+                <p class="resumo">Fraudes baseadas em inteligência artificial utilizando e-mails falsos colocam empresas em risco no sistema de pagamentos instantâneos Pix.</p>
                 <div class="card-rodape">
-                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMixwFBVV95cUxOY2kya25lbmJtSnJ6MzJ3VVIyNkJ2WWMzck44bXVMUUVkT3owanE4MGdIbUN3OGpvY2p1elhWS3c0UXhIQ3ZFR0Fnbmd2Yml5cFQ2VGYtUllZR0V6NVlyZkNRU2dVZHpJMm85M2g0dGpVT3NiTDJEcl9kTGozLWZvU1gtZHZJem9CNTdlTWZKYnN5eEFMUGRFTWlVYmFoeUpWSDQyNjBuVFpsTVd6ZF9kaW1Tb0F2UF85US1MdFlSTWhUT0dhQ1p30gHWAUFVX3lxTE4yUW5MX0lxemZOdVZZM1NHYWdRajZIRGpJSlBTLVp0UUJ6N0d1YTNHaEViNjlaX1gtWkY0Y3Ixbk9Gb0FIemVIZUJySUhfTWYyNEc3bnVZZ216a1M3cjl2S2dxSkNKLWdMY3VyUlBKdFJteG5pMlRWbVRkQzdVakF6aDJGaWtXU1N4TzFKYUhWYWVERXRnNXVnX1U5TTFHeU5kRGd1TmEyZmFOTkZqS3FkVi0xb2JHV0ZDQmZSMWxqVVNKNTJsVE1GUFZ2eV9USEJkRnJDS3c?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMivgFBVV95cUxOT1ZIOGY2WkJ5SDdLb1dYU0pPUzdlOG9UZFBQd1JuSlY3akdzRzdjWkdWcFFrSkRUMDV3NGNQckctMFhQZ1JIREFtemZlanR6OFh6azR6Z1JzY2NQdUNyUV9VQnFMTVJyenB1MzhuT3VsR2lsSFh1eWZHU1pHM3owTEJBR0NGTTBWeXhUWWk0Rk1ueVpRS0p3eVg0cG1FeG5VSklTcEVuNzVoVUFmeXZ4cEJ2WDlaTG1Ddk1ESXhB0gHMAUFVX3lxTE03MGtJV2E1aUN0eC1jZV9sczctSGVjc1lJZ0xkWktrZUVLUEh6YVA2cVA0ZzRtbmVJcUNVdVZ5NXV0REVtc25WcU1wdmo1YjRPb3FJSzltQWNVMzU3Q0paekVFTGRPbDJFUVVPZFkxRU5EODhPVkRtYi1Id1c3UmN1N0lFbWNyenhtMURHWXdrc052T0w2ZEZaWjV0Y0dZUGhQektKdHJRMWZBZmtxOXJxQnB4TjJpck4ybDNnRFJJSlVQdkV2TmJEYW5UcA?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
                 </div>
             </article>
             
             <article class="card">
                 <h3 class="manchete">
                     <span class="indice">#05</span>
-                    <a href="https://news.google.com/rss/articles/CBMizAFBVV95cUxNUER2RXF4a3RuRFJXLTFLcjlaVEdaUlVxb2hDVlpKMTI5UDNvMWRwSXUwa3g2RjZReGI3UVBJZklnblhQZXdmMkx0NUV4YXhkSXVnR2h4ckthNHJqbU90cXJRSmw0dE5sdzllaTdDS2p5MUNxUWlLYTBIQWQtTXRXek9vcXhhS0djTkF5SVo1cGljXzdVV0JhS1Y0TjgzeDdsVnNjQjhVUEF5OVVvR2NHcE5oTk9nd0hXVl93d25Rb18yMVlZdVVIaWpQVlE?oc=5" target="_blank" rel="noopener noreferrer">Crédito, conta-salário e segurança: o que muda nas regras do Pix para 2027?</a>
+                    <a href="https://news.google.com/rss/articles/CBMivwFBVV95cUxNczdZWGw2SlFlaXpoSjAtT296Q1JLUGVWVnVGSENaNVRQbnRJZGE1S0l5MkpQeTJDZkpubDRpOEVfUjBfaU4wM3lQWUZCMEtDMk5nWUVWLW5lTzcyb2JFYWNzcjlNRmF2MEVHWFM0aTEwY2t5SzkzNE1FWEhoR0RxU0g2ZEpuVTBjbzlJOFR2N3lCWkxQZXd3QjBXV3QzWldBaEMtMkRWVy0zbnh5QWl3NlVDbEZDY2xONmNDVnRFZ9IBzgFBVV95cUxOWmdBUHlBRjZ5SE9tektySEREbVFuX1JqWkpFS1B2TXJTdmd1R010SkI5aHR2cjFhaFhRUHNkZ0lKc3RQUjA2Y0Z3bWZhejZranlnZENvcWRCT0FVS1Z6X21GMzZDZ0dMdkpuVVI0RGtOY25yV3ByTDZTRjVybFVybzZmazNoQlprRVdRaV8zRThTMWRJQkNqVm05V3JnazQycXRySDhsY1hYQk9qVDZ3Q2tMb1diOGFkZmZyQmRrRDNIWWh5dlcyNEpIWXk3UQ?oc=5" target="_blank" rel="noopener noreferrer">E-mail fraudulento gerado por IA expõe empresas no Pix</a>
                 </h3>
                 <div class="meta-linha">
-                    <span class="veiculo">UOL Economia</span>
+                    <span class="veiculo">O GLOBO</span>
                     <span class="separador">•</span>
-                    <span class="data">Fri, 20 Nov 2026 08:30:00 GMT</span>
+                    <span class="data">Thu, 26 Nov 2026 17:02:05 GMT</span>
                 </div>
-                <p class="resumo">Novas diretrizes do Banco Central preveem mudanças importantes para o Pix a partir de 2027, impactando áreas como crédito, conta-salário e segurança. As alterações visam aprimorar a experiência dos usuários e mitigar fraudes.</p>
+                <p class="resumo">Golpistas estão utilizando inteligência artificial para criar e-mails falsos altamente convincentes direcionados a empresas que utilizam o Pix. A prática eleva os riscos de fraudes corporativas e reforça a necessidade de barreiras de segurança mais rígidas.</p>
                 <div class="card-rodape">
-                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMizAFBVV95cUxNUER2RXF4a3RuRFJXLTFLcjlaVEdaUlVxb2hDVlpKMTI5UDNvMWRwSXUwa3g2RjZReGI3UVBJZklnblhQZXdmMkx0NUV4YXhkSXVnR2h4ckthNHJqbU90cXJRSmw0dE5sdzllaTdDS2p5MUNxUWlLYTBIQWQtTXRXek9vcXhhS0djTkF5SVo1cGljXzdVV0JhS1Y0TjgzeDdsVnNjQjhVUEF5OVVvR2NHcE5oTk9nd0hXVl93d25Rb18yMVlZdVVIaWpQVlE?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMivwFBVV95cUxNczdZWGw2SlFlaXpoSjAtT296Q1JLUGVWVnVGSENaNVRQbnRJZGE1S0l5MkpQeTJDZkpubDRpOEVfUjBfaU4wM3lQWUZCMEtDMk5nWUVWLW5lTzcyb2JFYWNzcjlNRmF2MEVHWFM0aTEwY2t5SzkzNE1FWEhoR0RxU0g2ZEpuVTBjbzlJOFR2N3lCWkxQZXd3QjBXV3QzWldBaEMtMkRWVy0zbnh5QWl3NlVDbEZDY2xONmNDVnRFZ9IBzgFBVV95cUxOWmdBUHlBRjZ5SE9tektySEREbVFuX1JqWkpFS1B2TXJTdmd1R010SkI5aHR2cjFhaFhRUHNkZ0lKc3RQUjA2Y0Z3bWZhejZranlnZENvcWRCT0FVS1Z6X21GMzZDZ0dMdkpuVVI0RGtOY25yV3ByTDZTRjVybFVybzZmazNoQlprRVdRaV8zRThTMWRJQkNqVm05V3JnazQycXRySDhsY1hYQk9qVDZ3Q2tMb1diOGFkZmZyQmRrRDNIWWh5dlcyNEpIWXk3UQ?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
                 </div>
             </article>
             
             <article class="card">
                 <h3 class="manchete">
                     <span class="indice">#06</span>
-                    <a href="https://news.google.com/rss/articles/CBMipgJBVV95cUxNaUR2NFNXSXZrZG5kcXZ1MTI5R29iQ0R5OUsxaV82SnZQNmxzNFBrWHNrU3VOdlVuMFJvVGRONkdwR2VTVFVJTkx5QlZmeF9mNlhQOVo0Q054aVlBNzlMQ0QtSGFlTUt5aVd5dnZ2cGxyRTljdTBnZ2NjTldEY3dCTVFSV0M4aVdxd21QNWZLZkNhQlpMb2dsZlBjSzVCVjhnUjNyeVNiX3ZpQ2pKWmE1R015VFpvQk9wQ2V2XzV1Y3NqMjlVM0hDS1pjYjdpR2JsY2c3NlZkMHFUanFSbUoxLWRMRk9NM1FXY1hIVkZqaGY4VWkydGxQYmxLS0Y3WFQyc1VQRDI4RUYxck5rZXFYbmRiS1Uwb0tNOGVvbEdlYkx5b0NQdXc?oc=5" target="_blank" rel="noopener noreferrer">Seis anos após criação, Pix supera 1 bilhão de chaves e prepara nova modalidade off-line e conexão internacional; entenda</a>
+                    <a href="https://news.google.com/rss/articles/CBMiwgFBVV95cUxPZi1sb3dmT25ubXJRN044YmI3S0xZV3dKYnlPa3lCSG0wVHowYU9MVmM3NkRuLVZBNl80Q2x2Y2NLR2JwV2xmOEk4YU05dXhVSHg2WXlZbEI5Qy1MM1dCM1R6S01yUDZfZ2Y4ZWdvNjhNMFNLTDVQWVZpQ3dqMnp0dS1HUWdvZHlFN0Jvdnh3VTZxd05IVTVQVkdUZlZqYW1JNjVMaGstd29fUUJTS1hrQU5LemtmcUpqM2xXR2lFeUxPUQ?oc=5" target="_blank" rel="noopener noreferrer">Agência de Comunicação - E-mail fraudulento gerado por IA expõe empresas no Pix</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Estadão Blue Studio</span>
+                    <span class="separador">•</span>
+                    <span class="data">Thu, 26 Nov 2026 17:42:09 GMT</span>
+                </div>
+                <p class="resumo">O uso de inteligência artificial por cibercriminosos tem facilitado fraudes envolvendo transações via Pix em ambientes corporativos. Especialistas alertam para os perigos dessas abordagens automatizadas e a importância de protocolos adicionais de verificação.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMiwgFBVV95cUxPZi1sb3dmT25ubXJRN044YmI3S0xZV3dKYnlPa3lCSG0wVHowYU9MVmM3NkRuLVZBNl80Q2x2Y2NLR2JwV2xmOEk4YU05dXhVSHg2WXlZbEI5Qy1MM1dCM1R6S01yUDZfZ2Y4ZWdvNjhNMFNLTDVQWVZpQ3dqMnp0dS1HUWdvZHlFN0Jvdnh3VTZxd05IVTVQVkdUZlZqYW1JNjVMaGstd29fUUJTS1hrQU5LemtmcUpqM2xXR2lFeUxPUQ?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <span class="indice">#07</span>
+                    <a href="https://news.google.com/rss/articles/CBMi4wFBVV95cUxPOU1HQnJFaVNndy12LUtPS1YzSEduOVZkMUZVRF80ZjZwN1U1T0lsY19sOUdmbTg4NWpzZFlaanFWSDNYLVo0SE8wNHYydzJoeFEzWVhjUHAyUEZJX1lmNWEzOW44QjYxeFd5OEoweXF0eHVxVm9HRFh2TzF6NHRfY2lmSi0tR1dWTXVLN3JtTnNNMXB4Ql9Ub3NZd3p0MnljdWQzWkY5ZDlqYWJpWlJ1UFR6OVVHUVRDcXhBMVZWRVQ5aWp2ZEtUVnJmZ1NFUkpXQVpnNlgyOWtGWkQycDl2ZDlDd9IB8gFBVV95cUxORVBoV1Via2NPbG5BOXBYVWJmalVXcHlYNkNLU1FiWkR0MXlvNm5xWnpoRDBwYUZJb1h1dnQwaFY0NFRyQ2pUNFNRMVlIcWwyYzJVczFVcnVETjFWVlRWRElmc2tLc2FvdE1kcVVVbWFtSUd2bzlBT08yUW9yOTlpWXdXSk92YXBtS01Ra2lVVG1weDluQUdzbGxjUGt6Z2ljbEpKc2oxQ19WRGt0NkpFQmdNajNJZVE0NlN5S3hSQktRd1FCUDgxOHZyMFFtTC1mazJCSUNyRXptcS1mNlhZQVNSQ1hpTUVMSzctOGN6aWRlUQ?oc=5" target="_blank" rel="noopener noreferrer">Pluxee cancela cartões virtuais após identificar acesso indevido a seus sistemas no Brasil</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">O GLOBO</span>
+                    <span class="separador">•</span>
+                    <span class="data">Sun, 29 Nov 2026 16:04:14 GMT</span>
+                </div>
+                <p class="resumo">A empresa Pluxee cancelou cartões virtuais preventivamente após detectar um acesso indevido aos seus sistemas no país. A medida visa proteger os usuários e mitigar possíveis riscos decorrentes do incidente.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMi4wFBVV95cUxPOU1HQnJFaVNndy12LUtPS1YzSEduOVZkMUZVRF80ZjZwN1U1T0lsY19sOUdmbTg4NWpzZFlaanFWSDNYLVo0SE8wNHYydzJoeFEzWVhjUHAyUEZJX1lmNWEzOW44QjYxeFd5OEoweXF0eHVxVm9HRFh2TzF6NHRfY2lmSi0tR1dWTXVLN3JtTnNNMXB4Ql9Ub3NZd3p0MnljdWQzWkY5ZDlqYWJpWlJ1UFR6OVVHUVRDcXhBMVZWRVQ5aWp2ZEtUVnJmZ1NFUkpXQVpnNlgyOWtGWkQycDl2ZDlDd9IB8gFBVV95cUxORVBoV1Via2NPbG5BOXBYVWJmalVXcHlYNkNLU1FiWkR0MXlvNm5xWnpoRDBwYUZJb1h1dnQwaFY0NFRyQ2pUNFNRMVlIcWwyYzJVczFVcnVETjFWVlRWRElmc2tLc2FvdE1kcVVVbWFtSUd2bzlBT08yUW9yOTlpWXdXSk92YXBtS01Ra2lVVG1weDluQUdzbGxjUGt6Z2ljbEpKc2oxQ19WRGt0NkpFQmdNajNJZVE0NlN5S3hSQktRd1FCUDgxOHZyMFFtTC1mazJCSUNyRXptcS1mNlhZQVNSQ1hpTUVMSzctOGN6aWRlUQ?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <span class="indice">#08</span>
+                    <a href="https://news.google.com/rss/articles/CBMi0gFBVV95cUxNY2Q4dFJDb2RHWVZsVmlUcjBfRXd1VDUtNFlVQkppbWVJWTlEV2JzV3hTTFp3czRGYmItclJVS2F4bV9uRnZFaV9SM0lhbDF2dlpONlVOZ1VWZnYzTi1fVlJKV3FxZ3FJUGozbnFuclRCY2JLRHJqcVQzbU9jbUkxazMzYVp6Y0p2Z0czY3pPRW16TG9CeUhDN3RrS3BYdVVlNnhOOWlONGNFaU9iNGtJOVE0elVYREtqdE9NY0FCUFpLQ2prcXU5SDVHRi16Sm9FdlE?oc=5" target="_blank" rel="noopener noreferrer">Golpe do falso advogado usa Pix contra segurados do INSS</a>
                 </h3>
                 <div class="meta-linha">
                     <span class="veiculo">Terra</span>
                     <span class="separador">•</span>
-                    <span class="data">Sun, 22 Nov 2026 08:00:00 GMT</span>
+                    <span class="data">Thu, 26 Nov 2026 17:26:00 GMT</span>
                 </div>
-                <p class="resumo">O Pix ultrapassou a marca de 1 bilhão de chaves cadastradas e se prepara para o lançamento de novas modalidades, incluindo pagamentos off-line e conexões internacionais.</p>
+                <p class="resumo">Criminosos estão utilizando o golpe do falso advogado para extorquir segurados do INSS por meio de transferências via Pix. A fraude explora falsas promessas de liberação de valores judiciais.</p>
                 <div class="card-rodape">
-                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMipgJBVV95cUxNaUR2NFNXSXZrZG5kcXZ1MTI5R29iQ0R5OUsxaV82SnZQNmxzNFBrWHNrU3VOdlVuMFJvVGRONkdwR2VTVFVJTkx5QlZmeF9mNlhQOVo0Q054aVlBNzlMQ0QtSGFlTUt5aVd5dnZ2cGxyRTljdTBnZ2NjTldEY3dCTVFSV0M4aVdxd21QNWZLZkNhQlpMb2dsZlBjSzVCVjhnUjNyeVNiX3ZpQ2pKWmE1R015VFpvQk9wQ2V2XzV1Y3NqMjlVM0hDS1pjYjdpR2JsY2c3NlZkMHFUanFSbUoxLWRMRk9NM1FXY1hIVkZqaGY4VWkydGxQYmxLS0Y3WFQyc1VQRDI4RUYxck5rZXFYbmRiS1Uwb0tNOGVvbEdlYkx5b0NQdXc?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMi0gFBVV95cUxNY2Q4dFJDb2RHWVZsVmlUcjBfRXd1VDUtNFlVQkppbWVJWTlEV2JzV3hTTFp3czRGYmItclJVS2F4bV9uRnZFaV9SM0lhbDF2dlpONlVOZ1VWZnYzTi1fVlJKV3FxZ3FJUGozbnFuclRCY2JLRHJqcVQzbU9jbUkxazMzYVp6Y0p2Z0czY3pPRW16TG9CeUhDN3RrS3BYdVVlNnhOOWlONGNFaU9iNGtJOVE0elVYREtqdE9NY0FCUFpLQ2prcXU5SDVHRi16Sm9FdlE?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <span class="indice">#09</span>
+                    <a href="https://news.google.com/rss/articles/CBMizwFBVV95cUxOeXFzRVNXMzJQMzdCTGs5R2gzS0tFb1VPcW9vaFY5SzhJeFJ4Z3dmODlNMFpNNU1faE4wbktNSVV1anNkal8tQndOYWVpalh5OHlTTVNRWG5aeTg2T3FXU3FaeDFjUWE0YmhaTEY4aFRXdmotREN0WXpPaGVJZGRKVFR0bHhfVDdMQTNJVW9ZOVpKdVRUX0pHZTlwRmEyU3l3d1F1aUIwV1FILXNURENSR1JmRk9LaUJpSnYwWWJNb0pFY3E2NldwVzNaeVhhalk?oc=5" target="_blank" rel="noopener noreferrer">E-mail fraudulento gerado por IA expõe empresas no Pix</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Terra</span>
+                    <span class="separador">•</span>
+                    <span class="data">Thu, 26 Nov 2026 17:26:00 GMT</span>
+                </div>
+                <p class="resumo">Empresas têm sido alvo de e-mails fraudulentos altamente sofisticados criados por inteligência artificial para desviar pagamentos via Pix. A nova tática aumenta os riscos de perdas financeiras no setor corporativo.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMizwFBVV95cUxOeXFzRVNXMzJQMzdCTGs5R2gzS0tFb1VPcW9vaFY5SzhJeFJ4Z3dmODlNMFpNNU1faE4wbktNSVV1anNkal8tQndOYWVpalh5OHlTTVNRWG5aeTg2T3FXU3FaeDFjUWE0YmhaTEY4aFRXdmotREN0WXpPaGVJZGRKVFR0bHhfVDdMQTNJVW9ZOVpKdVRUX0pHZTlwRmEyU3l3d1F1aUIwV1FILXNURENSR1JmRk9LaUJpSnYwWWJNb0pFY3E2NldwVzNaeVhhalk?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+        </section>
+        
+
+        <section class="bloco-tema">
+            <div class="bloco-cabecalho">
+                <h2>Cenário econômico</h2>
+                <span class="qtd-badge">1 matéria(s)</span>
+            </div>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <span class="indice">#10</span>
+                    <a href="https://news.google.com/rss/articles/CBMivwFBVV95cUxPZXZwU0FVR1FMTVpZYlRYNXo0NXJqZnlHZEVXVlgtdWZkdWFYU0hmbWZfUDVKakxWWGVRQWh5V1JMSkNYN1dWSFdDMFpXTGhxRlhPcWx3dUFsbkV3WktTTGFxcTBMQU1PYTU5SVRFLWplUGV1OFFDUmxGaklEalYyQW8xUjRzakROQ2ZqRWdlbVhrb3ZuejVsS1lJU2pkN25kLWlvV3B4TXpWbnBSTXJDdUphZWdSRk03cS0xT0pKZw?oc=5" target="_blank" rel="noopener noreferrer">BTG Pactual monta fundo de R$ 1,5 bi para compra de consignados do BRB</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">CNN Brasil</span>
+                    <span class="separador">•</span>
+                    <span class="data">Fri, 27 Nov 2026 22:54:23 GMT</span>
+                </div>
+                <p class="resumo">O BTG Pactual estruturou um fundo de R$ 1,5 bilhão voltado para a aquisição de carteiras de crédito consignado do BRB. A operação envolve instituições financeiras monitoradas pelo mercado.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMivwFBVV95cUxPZXZwU0FVR1FMTVpZYlRYNXo0NXJqZnlHZEVXVlgtdWZkdWFYU0hmbWZfUDVKakxWWGVRQWh5V1JMSkNYN1dWSFdDMFpXTGhxRlhPcWx3dUFsbkV3WktTTGFxcTBMQU1PYTU5SVRFLWplUGV1OFFDUmxGaklEalYyQW8xUjRzakROQ2ZqRWdlbVhrb3ZuejVsS1lJU2pkN25kLWlvV3B4TXpWbnBSTXJDdUphZWdSRk03cS0xT0pKZw?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
                 </div>
             </article>
             
         </section>
         </main>
-        <footer class="rodape-pagina">Monitoramento automatizado de imprensa • Abecs</footer>
+
+            <footer class="rodape-pagina">Monitoramento automatizado de imprensa • Abecs</footer>
+        </div>
     </div>
 </body>
 </html>
