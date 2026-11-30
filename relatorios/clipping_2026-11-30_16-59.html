@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clipping Executivo — Abecs</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f4f7f5;
+            color: #575756;
+            margin: 0;
+            padding: 28px 16px;
+            line-height: 1.65;
+        }
+        .layout-geral {
+            max-width: 1180px;
+            margin: 0 auto;
+            display: flex;
+            gap: 24px;
+            align-items: flex-start;
+        }
+        .sidebar {
+            width: 280px;
+            flex-shrink: 0;
+            background-color: #ffffff;
+            border: 1px solid #dfe6e2;
+            border-top: 4px solid #225334;
+            border-radius: 10px;
+            padding: 18px;
+        }
+        .sidebar-titulo {
+            margin: 0 0 12px 0;
+            font-size: 15px;
+            font-weight: 700;
+            color: #225334;
+            border-bottom: 1px solid #dfe6e2;
+            padding-bottom: 8px;
+        }
+        .grupo-ano > summary,
+        .grupo-mes > summary,
+        .grupo-dia > summary {
+            cursor: pointer;
+            list-style: none;
+            user-select: none;
+        }
+        .rotulo-ano {
+            font-weight: 700;
+            font-size: 14px;
+            color: #225334;
+            padding: 6px 4px;
+        }
+        .conteudo-ano {
+            padding-left: 10px;
+            border-left: 2px solid #dfe6e2;
+            margin-bottom: 8px;
+        }
+        .rotulo-mes {
+            font-weight: 700;
+            font-size: 13px;
+            color: #047c46;
+            padding: 5px 4px;
+        }
+        .conteudo-mes {
+            padding-left: 10px;
+            margin-bottom: 6px;
+        }
+        .rotulo-dia {
+            font-weight: 600;
+            font-size: 12.5px;
+            color: #575756;
+            padding: 4px 2px;
+        }
+        .lista-edicoes {
+            padding-left: 10px;
+            margin: 4px 0 8px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .link-edicao {
+            font-size: 12px;
+            color: #575756;
+            text-decoration: none;
+            padding: 4px 8px;
+            border-radius: 5px;
+            background-color: #f8faf9;
+        }
+        .link-edicao:hover,
+        .link-edicao.ativo {
+            background-color: #ffde0c;
+            color: #225334;
+            font-weight: 700;
+        }
+        .qtd-mini {
+            opacity: 0.8;
+        }
+        .conteudo-principal {
+            flex: 1;
+            min-width: 0;
+        }
+        .cabecalho {
+            background-color: #ffffff;
+            border: 1px solid #dfe6e2;
+            border-top: 5px solid #047c46;
+            border-radius: 10px;
+            padding: 24px 28px;
+            margin-bottom: 18px;
+        }
+        .barra-logo {
+            margin-bottom: 14px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #ffde0c;
+        }
+        .cabecalho h1 {
+            margin: 0 0 6px 0;
+            font-size: 21px;
+            font-weight: 700;
+            line-height: 1.35;
+            color: #225334;
+        }
+        .subtitulo {
+            margin: 0;
+            font-size: 13px;
+            color: #575756;
+        }
+        .aviso-topo {
+            font-size: 12.5px;
+            background-color: #ffffff;
+            border: 1px solid #dfe6e2;
+            border-left: 4px solid #9c9b52;
+            border-radius: 8px;
+            padding: 10px 16px;
+            margin-bottom: 24px;
+        }
+        .aviso-topo a {
+            color: #047c46;
+            font-weight: 700;
+            text-decoration: none;
+        }
+        .bloco-tema {
+            margin-bottom: 32px;
+        }
+        .bloco-cabecalho {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 2px solid #047c46;
+            padding-bottom: 8px;
+            margin-bottom: 18px;
+        }
+        .bloco-cabecalho h2 {
+            margin: 0;
+            font-size: 18px;
+            color: #225334;
+        }
+        .card {
+            background-color: #ffffff;
+            border: 1px solid #dfe6e2;
+            border-left: 5px solid #047c46;
+            border-radius: 8px;
+            padding: 20px 24px;
+            margin-bottom: 18px;
+        }
+        .manchete {
+            margin: 0 0 8px 0;
+            font-size: 17px;
+            font-weight: 700;
+            line-height: 1.42;
+        }
+        .manchete a {
+            color: #225334;
+            text-decoration: none;
+        }
+        .meta-linha {
+            font-size: 12.5px;
+            color: #575756;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+        .veiculo {
+            font-weight: 700;
+            color: #047c46;
+        }
+        .separador {
+            color: #9c9b52;
+            margin: 0 6px;
+        }
+        .resumo {
+            margin: 0 0 14px 0;
+            font-size: 14px;
+            line-height: 1.68;
+            color: #575756;
+        }
+        .card-rodape {
+            padding-top: 10px;
+            border-top: 1px solid #dfe6e2;
+        }
+        .link-materia {
+            font-size: 13px;
+            font-weight: 700;
+            color: #047c46;
+            text-decoration: none;
+        }
+        .vazio {
+            background-color: #ffffff;
+            border: 1px solid #dfe6e2;
+            border-radius: 8px;
+            padding: 28px;
+            text-align: center;
+            color: #575756;
+        }
+        .rodape-pagina {
+            margin-top: 28px;
+            padding-top: 14px;
+            border-top: 1px solid #dfe6e2;
+            text-align: center;
+            font-size: 12px;
+            color: #575756;
+        }
+        @media (max-width: 900px) {
+            .layout-geral {
+                flex-direction: column;
+            }
+            .sidebar {
+                width: 100%;
+                box-sizing: border-box;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="layout-geral">
+        <aside class="sidebar">
+            <h2 class="sidebar-titulo">Histórico de Edições</h2>
+            
+        <details class="grupo-ano" open>
+            <summary class="rotulo-ano">2026</summary>
+            <div class="conteudo-ano">
+                
+            <details class="grupo-mes" open>
+                <summary class="rotulo-mes">11 - Novembro</summary>
+                <div class="conteudo-mes">
+                    
+                <details class="grupo-dia" open>
+                    <summary class="rotulo-dia">30/11/2026</summary>
+                    <div class="lista-edicoes">
+                        <a class="link-edicao ativo" href="clipping_2026-11-30_16-59.html">Edição 16:59 <span class="qtd-mini">(7)</span></a><a class="link-edicao" href="clipping_2026-11-30_16-16.html">Edição 16:16 <span class="qtd-mini">(6)</span></a><a class="link-edicao" href="clipping_2026-11-30_15-44.html">Edição 15:44 <span class="qtd-mini">(7)</span></a><a class="link-edicao" href="clipping_2026-11-30_15-28.html">Edição 15:28 <span class="qtd-mini">(21)</span></a><a class="link-edicao" href="clipping_2026-11-30_15-05.html">Edição 15:05 <span class="qtd-mini">(80)</span></a><a class="link-edicao" href="clipping_2026-11-30_14-40.html">Edição 14:40 <span class="qtd-mini">(2)</span></a><a class="link-edicao" href="clipping_2026-11-30_13-15.html">Edição 13:15 <span class="qtd-mini">(10)</span></a><a class="link-edicao" href="clipping_2026-11-30_11-13.html">Edição 11:13 <span class="qtd-mini">(40)</span></a>
+                    </div>
+                </details>
+                
+                </div>
+            </details>
+            
+            </div>
+        </details>
+        
+        </aside>
+
+        <div class="conteudo-principal">
+            <header class="cabecalho">
+                <div class="barra-logo"><img src="assets/logo_abecs.png" alt="Logo Abecs" style="height: 42px; width: auto; display: block;" /></div>
+                <h1>Clipping Abecs</h1>
+                <p class="subtitulo">Gerado em 30/11/2026 às 16:59</p>            </header>
+
+            <div class="aviso-topo"><a href="index.html">Ir para a edição mais recente</a></div>
+
+            <main>
+        <section class="bloco-tema">
+            <div class="bloco-cabecalho">
+                <h2>Meios de pagamento</h2>
+            </div>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/11/porto-anuncia-acordo-com-ifc-do-banco-mundial-para-aporte-de-us-80-milhoes-na-porto-saude.shtml" target="_blank" rel="noopener noreferrer">Porto anuncia acordo com IFC, do Banco Mundial, para aporte de US$ 80 milhões na Porto Saúde</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Folha de S.Paulo</span>
+                    <span class="separador">•</span>
+                    <span class="data">30 Nov 2026 07:56:00 -0300</span>
+                </div>
+                <p class="resumo">A Porto Seguro firmou um acordo com a IFC para um aporte financeiro voltado à expansão da Porto Saúde.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/11/porto-anuncia-acordo-com-ifc-do-banco-mundial-para-aporte-de-us-80-milhoes-na-porto-saude.shtml" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMi8AFBVV95cUxOY2FvYUtxUkJzdlZJb29ZWWRNRTJKTHhlRjlnTFlmcFFDemh0X0NQTm5ETnhuNlgzVnhkQUJiOWYwekt0VlA1V1d3bXFqUm1jQ1VWVWt0MTZsc2Frelh4YThkazlDMElDcXBqaWN3VzQycS1zNUxhVEJSSTRDMjFPRkp3c2k1REYyek9FcFEwTzhRcnh5aTFCOXFQcTVEV0JqeGg4YzVtdTJxNVpBaFpONExXbTRaTkRReXk4eGNhbngzNWNNSFRELWJkMWstdGxDMlhQWGRfS3ktUjlCVGN0WWsxZXE4aXptTnNGdm9ST00?oc=5" target="_blank" rel="noopener noreferrer">Uso recorrente do rotativo do cartão de crédito terá redução gradual de limite a partir de 2027</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">TNH1</span>
+                    <span class="separador">•</span>
+                    <span class="data">Seg, 30 Nov 2026 18:23:58 GMT</span>
+                </div>
+                <p class="resumo">A partir de 2027, o uso recorrente do rotativo do cartão de crédito passará por reduções graduais de limite. A medida visa conter o endividamento dos consumidores no setor de cartões.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMi8AFBVV95cUxOY2FvYUtxUkJzdlZJb29ZWWRNRTJKTHhlRjlnTFlmcFFDemh0X0NQTm5ETnhuNlgzVnhkQUJiOWYwekt0VlA1V1d3bXFqUm1jQ1VWVWt0MTZsc2Frelh4YThkazlDMElDcXBqaWN3VzQycS1zNUxhVEJSSTRDMjFPRkp3c2k1REYyek9FcFEwTzhRcnh5aTFCOXFQcTVEV0JqeGg4YzVtdTJxNVpBaFpONExXbTRaTkRReXk4eGNhbngzNWNNSFRELWJkMWstdGxDMlhQWGRfS3ktUjlCVGN0WWsxZXE4aXptTnNGdm9ST00?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMiuAFBVV95cUxOT013a0k0N0U3b2NhYU9MMWUydjRDZ1ZRTHQtUkJMOWNZVTI3X21hWGUwWGV1OUNKNC1zbHY4Tm5tMnhnQ1k2amtfUWloZkg2VG95UUk3WTdsekJpOWwwQ1BRMU5uRTJxQUNMd1lyLXJpWG9JVVBuUXlHcGhiTEJOSUJSVmdKLWZGenlWeDNfT2dwckhHWVdBSGlIc1lKb1JTeWQta2h6czRhVFJBWDdDZk9BTDVHZm03?oc=5" target="_blank" rel="noopener noreferrer">Receber valores via Pix corta automaticamente o BPC? Entenda a fake news</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">viva.com.br</span>
+                    <span class="separador">•</span>
+                    <span class="data">Seg, 30 Nov 2026 16:29:00 GMT</span>
+                </div>
+                <p class="resumo">Checagem desmente boato de que o recebimento de transferências via Pix resultaria no cancelamento automático do Benefício de Prestação Continuada (BPC). A notícia falsa gerou dúvidas sobre o uso da ferramenta de pagamentos instantâneos.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMiuAFBVV95cUxOT013a0k0N0U3b2NhYU9MMWUydjRDZ1ZRTHQtUkJMOWNZVTI3X21hWGUwWGV1OUNKNC1zbHY4Tm5tMnhnQ1k2amtfUWloZkg2VG95UUk3WTdsekJpOWwwQ1BRMU5uRTJxQUNMd1lyLXJpWG9JVVBuUXlHcGhiTEJOSUJSVmdKLWZGenlWeDNfT2dwckhHWVdBSGlIc1lKb1JTeWQta2h6czRhVFJBWDdDZk9BTDVHZm03?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMiuwFBVV95cUxOdVJ0eUZVZU5zaUMtcUNjOVFuZGNRcVF3bEthNGVDN1RETkxHelJoVHA4SUhMeUJjZlZJbDNicHZZbGNfdkY4bzRGRjRGYkRoRjZoMDB2aHJVZlI4VHBxQV8yMW9kR0czcks2MkhaQ1hPcGpmNlFILTBCSkJUaWlGVUlMcWpac1YtejhhNlhjYWQxWGFTM2dBY3F3Z2dId3JIZ2VVMjh5MDZILVlCY3J3dWJoRjhrSUdhYWhv?oc=5" target="_blank" rel="noopener noreferrer">Último dia para comprar pontos Livelo com 56,6% de desconto - milheiro a partir de R$ 29,47</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Passageiro de Primeira</span>
+                    <span class="separador">•</span>
+                    <span class="data">Seg, 30 Nov 2026 19:50:23 GMT</span>
+                </div>
+                <p class="resumo">A plataforma de recompensas Livelo encerra promoção de venda de pontos com desconto expressivo. A oferta permite acumular milhas para troca por passagens e produtos.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMiuwFBVV95cUxOdVJ0eUZVZU5zaUMtcUNjOVFuZGNRcVF3bEthNGVDN1RETkxHelJoVHA4SUhMeUJjZlZJbDNicHZZbGNfdkY4bzRGRjRGYkRoRjZoMDB2aHJVZlI4VHBxQV8yMW9kR0czcks2MkhaQ1hPcGpmNlFILTBCSkJUaWlGVUlMcWpac1YtejhhNlhjYWQxWGFTM2dBY3F3Z2dId3JIZ2VVMjh5MDZILVlCY3J3dWJoRjhrSUdhYWhv?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMiwAFBVV95cUxNdWhKUk03clRkSUJFN01JRjRtT2k0cmM4d1BOZHRJZHN2bHZUaHgtM0NweEpZUG9MUmV6WTNFUWQ2LWZfd3hIYnlkZDRKVU9qREpVS1Q2S1hWN2s5a3pfTmQ1WkZ6OFNCWnRfQmpnQ1pCSHRWWVc4Mm9URFRDTkVhZGNTRWlQc3hpQWYzMXBlX1F6X2VtUGptYW1VV2x4QndmR2g0UXBFVGl5Y2p0SEd6dEhNYWhxTTZQTFFjczc1ZTQ?oc=5" target="_blank" rel="noopener noreferrer">De bike pela Capital, Léo Chaves encontra fãs e faz Pix ao artista de rua</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Campo Grande News</span>
+                    <span class="separador">•</span>
+                    <span class="data">Seg, 30 Nov 2026 00:48:00 GMT</span>
+                </div>
+                <p class="resumo">O cantor Léo Chaves utilizou o Pix para realizar um pagamento a um artista de rua durante passeio de bicicleta. A notícia ilustra o uso cotidiano dos pagamentos instantâneos.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMiwAFBVV95cUxNdWhKUk03clRkSUJFN01JRjRtT2k0cmM4d1BOZHRJZHN2bHZUaHgtM0NweEpZUG9MUmV6WTNFUWQ2LWZfd3hIYnlkZDRKVU9qREpVS1Q2S1hWN2s5a3pfTmQ1WkZ6OFNCWnRfQmpnQ1pCSHRWWVc4Mm9URFRDTkVhZGNTRWlQc3hpQWYzMXBlX1F6X2VtUGptYW1VV2x4QndmR2g0UXBFVGl5Y2p0SEd6dEhNYWhxTTZQTFFjczc1ZTQ?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+        </section>
+        
+
+        <section class="bloco-tema">
+            <div class="bloco-cabecalho">
+                <h2>Educação financeira</h2>
+            </div>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMiwAFBVV95cUxOMU1zaV95NXFmX0o4TjVzX3E0UUwwVnRXRVUwQlM4N0NlVVkxRnB6aDdrdlp0SEpGazl2NzVZb2phaThmUHpCR3NwVlUwMTU5YW5pU184OUpCRnRlMVJUOFkzSGJuLURhM1BSNW5YbllpNTBTUEJTOFNRQmZRWXRPZHA3c1FlZi0yOUtSMjFsdndIbWVMMTR5ZEVKYm9MdmdtSmhXbVNwVEZJYjFNY041VFdwNUN3LWcxbVR3aWZfUDM?oc=5" target="_blank" rel="noopener noreferrer">Inter relança Mutirão Resolva Agora com desconto de até 98% em dívidas</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">CNN Brasil</span>
+                    <span class="separador">•</span>
+                    <span class="data">Seg, 30 Nov 2026 13:31:00 GMT</span>
+                </div>
+                <p class="resumo">O Banco Inter relançou uma campanha de renegociação de dívidas oferecendo descontos expressivos de até 98%. A iniciativa busca auxiliar clientes na regularização financeira.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMiwAFBVV95cUxOMU1zaV95NXFmX0o4TjVzX3E0UUwwVnRXRVUwQlM4N0NlVVkxRnB6aDdrdlp0SEpGazl2NzVZb2phaThmUHpCR3NwVlUwMTU5YW5pU184OUpCRnRlMVJUOFkzSGJuLURhM1BSNW5YbllpNTBTUEJTOFNRQmZRWXRPZHA3c1FlZi0yOUtSMjFsdndIbWVMMTR5ZEVKYm9MdmdtSmhXbVNwVEZJYjFNY041VFdwNUN3LWcxbVR3aWZfUDM?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+        </section>
+        
+
+        <section class="bloco-tema">
+            <div class="bloco-cabecalho">
+                <h2>Cenário econômico</h2>
+            </div>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://istoedinheiro.com.br/inflacao-2027-jp-morgan-ipca-juros-pib" target="_blank" rel="noopener noreferrer">Inflação em 2027 deve subir antes de cair, prevê JP Morgan</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">IstoÉ Dinheiro</span>
+                    <span class="separador">•</span>
+                    <span class="data">Qua, 25 Nov 2026 17:20:47 +0000</span>
+                </div>
+                <p class="resumo">Projeções do JP Morgan indicam alta temporária na inflação para 2027 antes de uma trajetória de queda. O relatório analisa os impactos nas taxas de juros e no cenário macroeconômico.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://istoedinheiro.com.br/inflacao-2027-jp-morgan-ipca-juros-pib" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+        </section>
+        </main>
+
+            <footer class="rodape-pagina">Monitoramento automatizado de imprensa • Abecs</footer>
+        </div>
+    </div>
+</body>
+</html>
