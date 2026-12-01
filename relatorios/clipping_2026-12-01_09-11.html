@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clipping Executivo — Abecs</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f4f7f5;
+            color: #575756;
+            margin: 0;
+            padding: 28px 16px;
+            line-height: 1.65;
+        }
+        .layout-geral {
+            max-width: 1180px;
+            margin: 0 auto;
+            display: flex;
+            gap: 24px;
+            align-items: flex-start;
+        }
+        .sidebar {
+            width: 280px;
+            flex-shrink: 0;
+            background-color: #ffffff;
+            border: 1px solid #dfe6e2;
+            border-top: 4px solid #225334;
+            border-radius: 10px;
+            padding: 18px;
+        }
+        .sidebar-titulo {
+            margin: 0 0 12px 0;
+            font-size: 15px;
+            font-weight: 700;
+            color: #225334;
+            border-bottom: 1px solid #dfe6e2;
+            padding-bottom: 8px;
+        }
+        .grupo-ano > summary,
+        .grupo-mes > summary,
+        .grupo-dia > summary {
+            cursor: pointer;
+            list-style: none;
+            user-select: none;
+        }
+        .rotulo-ano {
+            font-weight: 700;
+            font-size: 14px;
+            color: #225334;
+            padding: 6px 4px;
+        }
+        .conteudo-ano {
+            padding-left: 10px;
+            border-left: 2px solid #dfe6e2;
+            margin-bottom: 8px;
+        }
+        .rotulo-mes {
+            font-weight: 700;
+            font-size: 13px;
+            color: #047c46;
+            padding: 5px 4px;
+        }
+        .conteudo-mes {
+            padding-left: 10px;
+            margin-bottom: 6px;
+        }
+        .rotulo-dia {
+            font-weight: 600;
+            font-size: 12.5px;
+            color: #575756;
+            padding: 4px 2px;
+        }
+        .lista-edicoes {
+            padding-left: 10px;
+            margin: 4px 0 8px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .link-edicao {
+            font-size: 12px;
+            color: #575756;
+            text-decoration: none;
+            padding: 4px 8px;
+            border-radius: 5px;
+            background-color: #f8faf9;
+        }
+        .link-edicao:hover,
+        .link-edicao.ativo {
+            background-color: #ffde0c;
+            color: #225334;
+            font-weight: 700;
+        }
+        .qtd-mini {
+            opacity: 0.8;
+        }
+        .conteudo-principal {
+            flex: 1;
+            min-width: 0;
+        }
+        .cabecalho {
+            background-color: #ffffff;
+            border: 1px solid #dfe6e2;
+            border-top: 5px solid #047c46;
+            border-radius: 10px;
+            padding: 24px 28px;
+            margin-bottom: 18px;
+        }
+        .barra-logo {
+            margin-bottom: 14px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #ffde0c;
+        }
+        .cabecalho h1 {
+            margin: 0 0 6px 0;
+            font-size: 21px;
+            font-weight: 700;
+            line-height: 1.35;
+            color: #225334;
+        }
+        .subtitulo {
+            margin: 0;
+            font-size: 13px;
+            color: #575756;
+        }
+        .aviso-topo {
+            font-size: 12.5px;
+            background-color: #ffffff;
+            border: 1px solid #dfe6e2;
+            border-left: 4px solid #9c9b52;
+            border-radius: 8px;
+            padding: 10px 16px;
+            margin-bottom: 24px;
+        }
+        .aviso-topo a {
+            color: #047c46;
+            font-weight: 700;
+            text-decoration: none;
+        }
+        .bloco-tema {
+            margin-bottom: 32px;
+        }
+        .bloco-cabecalho {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 2px solid #047c46;
+            padding-bottom: 8px;
+            margin-bottom: 18px;
+        }
+        .bloco-cabecalho h2 {
+            margin: 0;
+            font-size: 18px;
+            color: #225334;
+        }
+        .card {
+            background-color: #ffffff;
+            border: 1px solid #dfe6e2;
+            border-left: 5px solid #047c46;
+            border-radius: 8px;
+            padding: 20px 24px;
+            margin-bottom: 18px;
+        }
+        .manchete {
+            margin: 0 0 8px 0;
+            font-size: 17px;
+            font-weight: 700;
+            line-height: 1.42;
+        }
+        .manchete a {
+            color: #225334;
+            text-decoration: none;
+        }
+        .meta-linha {
+            font-size: 12.5px;
+            color: #575756;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+        .veiculo {
+            font-weight: 700;
+            color: #047c46;
+        }
+        .separador {
+            color: #9c9b52;
+            margin: 0 6px;
+        }
+        .resumo {
+            margin: 0 0 14px 0;
+            font-size: 14px;
+            line-height: 1.68;
+            color: #575756;
+        }
+        .card-rodape {
+            padding-top: 10px;
+            border-top: 1px solid #dfe6e2;
+        }
+        .link-materia {
+            font-size: 13px;
+            font-weight: 700;
+            color: #047c46;
+            text-decoration: none;
+        }
+        .vazio {
+            background-color: #ffffff;
+            border: 1px solid #dfe6e2;
+            border-radius: 8px;
+            padding: 28px;
+            text-align: center;
+            color: #575756;
+        }
+        .rodape-pagina {
+            margin-top: 28px;
+            padding-top: 14px;
+            border-top: 1px solid #dfe6e2;
+            text-align: center;
+            font-size: 12px;
+            color: #575756;
+        }
+        @media (max-width: 900px) {
+            .layout-geral {
+                flex-direction: column;
+            }
+            .sidebar {
+                width: 100%;
+                box-sizing: border-box;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="layout-geral">
+        <aside class="sidebar">
+            <h2 class="sidebar-titulo">Histórico de Edições</h2>
+            
+        <details class="grupo-ano" open>
+            <summary class="rotulo-ano">2026</summary>
+            <div class="conteudo-ano">
+                
+            <details class="grupo-mes" open>
+                <summary class="rotulo-mes">12 - Dezembro</summary>
+                <div class="conteudo-mes">
+                    
+                <details class="grupo-dia" open>
+                    <summary class="rotulo-dia">01/12/2026</summary>
+                    <div class="lista-edicoes">
+                        <a class="link-edicao ativo" href="clipping_2026-12-01_09-11.html">Edição 09:11 <span class="qtd-mini">(26)</span></a>
+                    </div>
+                </details>
+                
+                </div>
+            </details>
+            
+            <details class="grupo-mes" open>
+                <summary class="rotulo-mes">11 - Novembro</summary>
+                <div class="conteudo-mes">
+                    
+                <details class="grupo-dia" open>
+                    <summary class="rotulo-dia">30/11/2026</summary>
+                    <div class="lista-edicoes">
+                        <a class="link-edicao" href="clipping_2026-11-30_16-59.html">Edição 16:59 <span class="qtd-mini">(7)</span></a><a class="link-edicao" href="clipping_2026-11-30_16-16.html">Edição 16:16 <span class="qtd-mini">(6)</span></a><a class="link-edicao" href="clipping_2026-11-30_15-44.html">Edição 15:44 <span class="qtd-mini">(7)</span></a><a class="link-edicao" href="clipping_2026-11-30_15-28.html">Edição 15:28 <span class="qtd-mini">(21)</span></a><a class="link-edicao" href="clipping_2026-11-30_15-05.html">Edição 15:05 <span class="qtd-mini">(80)</span></a><a class="link-edicao" href="clipping_2026-11-30_14-40.html">Edição 14:40 <span class="qtd-mini">(2)</span></a><a class="link-edicao" href="clipping_2026-11-30_13-15.html">Edição 13:15 <span class="qtd-mini">(10)</span></a><a class="link-edicao" href="clipping_2026-11-30_11-13.html">Edição 11:13 <span class="qtd-mini">(40)</span></a>
+                    </div>
+                </details>
+                
+                </div>
+            </details>
+            
+            </div>
+        </details>
+        
+        </aside>
+
+        <div class="conteudo-principal">
+            <header class="cabecalho">
+                <div class="barra-logo"><img src="assets/logo_abecs.png" alt="Logo Abecs" style="height: 42px; width: auto; display: block;" /></div>
+                <h1>Clipping Abecs</h1>
+                <p class="subtitulo">Gerado em 01/12/2026 às 09:11</p>            </header>
+
+            <div class="aviso-topo"><a href="index.html">Ir para a edição mais recente</a></div>
+
+            <main>
+        <section class="bloco-tema">
+            <div class="bloco-cabecalho">
+                <h2>Meios de pagamento</h2>
+            </div>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMiqwFBVV95cUxPMU96Y25Oa3dJclZvM1RLLXVadVZSeXVmZWZHc0gtZlhqWWdwZVFjcXZMQ3VUMEp0SDZjTWtZWTFHb1ZsRk1kQmV5c3NsZlB1MkVuV0hlWDlsRF9zY0JTcUdoMUdDYy1obGtkQzlQaTVMSlA2MUxjVnR0cFlpMHVXVVp3ME5kOVpzUVpPNEViR0FLMWFDdDZ3eVZaQTNkU2lUYmcxa0k5c2s0M2c?oc=5" target="_blank" rel="noopener noreferrer">Entenda as mudanças no rotativo do cartão de crédito</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Agência Brasil</span>
+                    <span class="separador">•</span>
+                    <span class="data">Dom, 29 Nov 2026 12:26:00 GMT</span>
+                </div>
+                <p class="resumo">A matéria explica as novas regras aplicadas ao crédito rotativo do cartão de crédito. As mudanças buscam dar mais transparência e controle ao endividamento dos consumidores.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMiqwFBVV95cUxPMU96Y25Oa3dJclZvM1RLLXVadVZSeXVmZWZHc0gtZlhqWWdwZVFjcXZMQ3VUMEp0SDZjTWtZWTFHb1ZsRk1kQmV5c3NsZlB1MkVuV0hlWDlsRF9zY0JTcUdoMUdDYy1obGtkQzlQaTVMSlA2MUxjVnR0cFlpMHVXVVp3ME5kOVpzUVpPNEViR0FLMWFDdDZ3eVZaQTNkU2lUYmcxa0k5c2s0M2c?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMigAFBVV95cUxPdmdsTFY1b1h1NjJLWUdOcmt5VThCdEVya3Q2c21vRkpBMGxjTDFuREV3eVFCUXNRaGFjSmdiZlFLaVp5MkhsUjBZZzlybXpZVWVYMXZ2RlBmVzAxZFFCM2FUQ2duak4wRkRocTZHeHJVTmVOU0tsSEs0U3V3ZzJOTA?oc=5" target="_blank" rel="noopener noreferrer">Entenda as mudanças no rotativo do cartão de crédito</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">mundial.fm.br</span>
+                    <span class="separador">•</span>
+                    <span class="data">Ter, 01 Dec 2026 12:05:36 GMT</span>
+                </div>
+                <p class="resumo">Detalhes sobre a regulamentação e o funcionamento do crédito rotativo do cartão de crédito foram explicados. A medida impacta diretamente a dinâmica de pagamento dos usuários.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMigAFBVV95cUxPdmdsTFY1b1h1NjJLWUdOcmt5VThCdEVya3Q2c21vRkpBMGxjTDFuREV3eVFCUXNRaGFjSmdiZlFLaVp5MkhsUjBZZzlybXpZVWVYMXZ2RlBmVzAxZFFCM2FUQ2duak4wRkRocTZHeHJVTmVOU0tsSEs0U3V3ZzJOTA?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMi_gFBVV95cUxOR3JfVC0tWFVRSThfbjB0U3FrRWlKalp0RERrNTBtTnVScnJ2aldpZ0tlT3d4TVJDcnlvRzdRWkZsTkNQUFVuaHVMdUh6ajl5a3VOekNURDJIbURzUTBwTy1KdzhjRWRTSS1VYWRRSmZlOWNEdVVQMU1hLXRZUkk5bFlqVHh0d3N6R1VpVTB1UmdocDg1RllubFMwX1E1OUtnTFBlazM2bDA4TG9Bd09hZ2Jfdk5nV3VrUGtvQlo2SDM0V3hVaEU5TVQwa2QyeWhFcGR5Mm00VmJObkIxcmp4MTJLNWp0ZHJuaG9UeG5JaWJ0bnhya1JFNFJtUWszZ9IB_gFBVV95cUxOR3JfVC0tWFVRSThfbjB0U3FrRWlKalp0RERrNTBtTnVScnJ2aldpZ0tlT3d4TVJDcnlvRzdRWkZsTkNQUFVuaHVMdUh6ajl5a3VOekNURDJIbURzUTBwTy1KdzhjRWRTSS1VYWRRSmZlOWNEdVVQMU1hLXRZUkk5bFlqVHh0d3N6R1VpVTB1UmdocDg1RllubFMwX1E1OUtnTFBlazM2bDA4TG9Bd09hZ2Jfdk5nV3VrUGtvQlo2SDM0V3hVaEU5TVQwa2QyeWhFcGR5Mm00VmJObkIxcmp4MTJLNWp0ZHJuaG9UeG5JaWJ0bnhya1JFNFJtUWszZw?oc=5" target="_blank" rel="noopener noreferrer">Cartão com limite menor: nova regra atinge quem usa o crédito rotativo com frequência</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">G1</span>
+                    <span class="separador">•</span>
+                    <span class="data">Seg, 30 Nov 2026 17:34:34 GMT</span>
+                </div>
+                <p class="resumo">Novas diretrizes estabelecem a redução de limites em cartões para clientes que utilizam o crédito rotativo constantemente. A medida visa conter o endividamento excessivo no setor.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMi_gFBVV95cUxOR3JfVC0tWFVRSThfbjB0U3FrRWlKalp0RERrNTBtTnVScnJ2aldpZ0tlT3d4TVJDcnlvRzdRWkZsTkNQUFVuaHVMdUh6ajl5a3VOekNURDJIbURzUTBwTy1KdzhjRWRTSS1VYWRRSmZlOWNEdVVQMU1hLXRZUkk5bFlqVHh0d3N6R1VpVTB1UmdocDg1RllubFMwX1E1OUtnTFBlazM2bDA4TG9Bd09hZ2Jfdk5nV3VrUGtvQlo2SDM0V3hVaEU5TVQwa2QyeWhFcGR5Mm00VmJObkIxcmp4MTJLNWp0ZHJuaG9UeG5JaWJ0bnhya1JFNFJtUWszZ9IB_gFBVV95cUxOR3JfVC0tWFVRSThfbjB0U3FrRWlKalp0RERrNTBtTnVScnJ2aldpZ0tlT3d4TVJDcnlvRzdRWkZsTkNQUFVuaHVMdUh6ajl5a3VOekNURDJIbURzUTBwTy1KdzhjRWRTSS1VYWRRSmZlOWNEdVVQMU1hLXRZUkk5bFlqVHh0d3N6R1VpVTB1UmdocDg1RllubFMwX1E1OUtnTFBlazM2bDA4TG9Bd09hZ2Jfdk5nV3VrUGtvQlo2SDM0V3hVaEU5TVQwa2QyeWhFcGR5Mm00VmJObkIxcmp4MTJLNWp0ZHJuaG9UeG5JaWJ0bnhya1JFNFJtUWszZw?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMi9wFBVV95cUxNNVF1dzRONUxmZEg2enRyZGxxMklCNkx0dXphZURnLUwyUEZuM05LWTZnYkUyR2VKcnVIWW1vQnpzVm5BM0FGbVhTcllkZVhWUU1VdVJ3Qll4Ym1OblBScE1VeUMzMGtRNmV3NE16Vm9pTG0wTHhHS3pHeVNiLUQwWXFaVzlfX1V2QjVPVVh6MjVFM3pJN082VVFXd2V4b1p4YUtRRE9yclNHR2drRGNnTjgzYnVQck5ma2JndzlLSzdZUHV3LUtwRUhyTmZrS3RVY0VmTnU1eGpBVG5OY2VRZlB1V0RrRS1rMXFCbVVFLWZWMjVWYzhv?oc=5" target="_blank" rel="noopener noreferrer">Bancos terão de reduzir limites de cartões de clientes que utilizam o crédito rotativo com frequência a partir de 2027</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Click Guarulhos</span>
+                    <span class="separador">•</span>
+                    <span class="data">Seg, 30 Nov 2026 12:00:00 GMT</span>
+                </div>
+                <p class="resumo">A partir de 2027, as instituições financeiras serão obrigadas a diminuir os limites de crédito para clientes frequentes no rotativo. A regra faz parte de novas exigências para o mercado de cartões.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMi9wFBVV95cUxNNVF1dzRONUxmZEg2enRyZGxxMklCNkx0dXphZURnLUwyUEZuM05LWTZnYkUyR2VKcnVIWW1vQnpzVm5BM0FGbVhTcllkZVhWUU1VdVJ3Qll4Ym1OblBScE1VeUMzMGtRNmV3NE16Vm9pTG0wTHhHS3pHeVNiLUQwWXFaVzlfX1V2QjVPVVh6MjVFM3pJN082VVFXd2V4b1p4YUtRRE9yclNHR2drRGNnTjgzYnVQck5ma2JndzlLSzdZUHV3LUtwRUhyTmZrS3RVY0VmTnU1eGpBVG5OY2VRZlB1V0RrRS1rMXFCbVVFLWZWMjVWYzhv?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMiigFBVV95cUxPWmIyQzFNZ0c5SXZOZkNOZVBuWG02ODBxQjJGa0YxUTRDQUxnV0NRU3R3QnBybmFxdVpCdkoyWXBEYVRIcW1mal9KUHpMTERqMVZwbXVkNUlhcVhLenZTWlJ4U0VLTDVmN2lTZmxLRUZtMlRubkE5d2pxN3FycDdLZEZwWWoyMGtJbXfSAZIBQVVfeXFMTUIwNTlDOEE1TEJiZVlGVE9NMHUxclpfWFFoQzZibm5QWGJJRE8yNFJfSXlOVDZqQ2JxZXdKOFBQWXJveFgyWHFmczF6czFOYmNjNDFWWF84SmlHNDIyaXJybmFTNWlrLTU0UmVGdkl4NTFad3NBLWowa2YtQXp1d09GMHlGbmhZYXhJLU9EQXVQM0E?oc=5" target="_blank" rel="noopener noreferrer">BC endurece regras de crédito para conter endividamento e mira uso do rotativo do cartão</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Business Moment</span>
+                    <span class="separador">•</span>
+                    <span class="data">Seg, 30 Nov 2026 08:35:19 GMT</span>
+                </div>
+                <p class="resumo">O Banco Central implementa novas normas para o crédito e o rotativo do cartão de crédito com o objetivo de conter o endividamento da população. A medida afeta diretamente a dinâmica dos emissores e o uso do crédito.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMiigFBVV95cUxPWmIyQzFNZ0c5SXZOZkNOZVBuWG02ODBxQjJGa0YxUTRDQUxnV0NRU3R3QnBybmFxdVpCdkoyWXBEYVRIcW1mal9KUHpMTERqMVZwbXVkNUlhcVhLenZTWlJ4U0VLTDVmN2lTZmxLRUZtMlRubkE5d2pxN3FycDdLZEZwWWoyMGtJbXfSAZIBQVVfeXFMTUIwNTlDOEE1TEJiZVlGVE9NMHUxclpfWFFoQzZibm5QWGJJRE8yNFJfSXlOVDZqQ2JxZXdKOFBQWXJveFgyWHFmczF6czFOYmNjNDFWWF84SmlHNDIyaXJybmFTNWlrLTU0UmVGdkl4NTFad3NBLWowa2YtQXp1d09GMHlGbmhZYXhJLU9EQXVQM0E?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMitwFBVV95cUxOaUV1bVZsOHBSVWltNzhGTjYxN0NlZmRqQjV3aHFta3RQT3N6M0ZSSHBIakRDOGphNjlZdUd5RjNVampScmNKOFYzUGxyNFltd0NHdTVBd2NDWmRaWXNZYWJaQVFJVXBncUxnZ3YyVXVCV3FFelhvbkdFeWJnV1Z4dTJIcnpkVVNXOENoSS10S2EwOUh2b3VjckZnd3RXcEstVDg3dXo5UVEwM1JrN0dxSER6NTZQTHc?oc=5" target="_blank" rel="noopener noreferrer">Open Finance precisa gerar valor ao pequeno empreendedor, diz CEO da PayZu em premiação</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Finsiders Brasil</span>
+                    <span class="separador">•</span>
+                    <span class="data">Ter, 01 Dec 2026 11:09:00 GMT</span>
+                </div>
+                <p class="resumo">Executivos do setor financeiro destacam a importância de que o Open Finance traga aplicações práticas e valor real para pequenos empreendedores. A discussão ocorreu durante um evento de premiação do ecossistema.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMitwFBVV95cUxOaUV1bVZsOHBSVWltNzhGTjYxN0NlZmRqQjV3aHFta3RQT3N6M0ZSSHBIakRDOGphNjlZdUd5RjNVampScmNKOFYzUGxyNFltd0NHdTVBd2NDWmRaWXNZYWJaQVFJVXBncUxnZ3YyVXVCV3FFelhvbkdFeWJnV1Z4dTJIcnpkVVNXOENoSS10S2EwOUh2b3VjckZnd3RXcEstVDg3dXo5UVEwM1JrN0dxSER6NTZQTHc?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMigAFBVV95cUxNcHF0T2s2SDdub0NOOGtoUFlpSURPeG8tMHR0YUF5UWVFYzRMZ3RUQVMxdGo3TlVrVi10UldiYkxQYXh1UmQxcWpvUExhWGVENVdUcURNSjFiLUwwVXhzT3VRc0RfYWlUNzM0Q0lpZnVnM2RwNzAyTW5TajBzY2g1Vg?oc=5" target="_blank" rel="noopener noreferrer">Tíquete médio do Pix na EBANX sobe 82% na Black Friday</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Let&#x27;s Money</span>
+                    <span class="separador">•</span>
+                    <span class="data">Ter, 01 Dec 2026 11:35:45 GMT</span>
+                </div>
+                <p class="resumo">Dados da EBANX apontam um crescimento expressivo de 82% no tíquete médio das transações realizadas via Pix durante o período da Black Friday. O resultado reflete a consolidação do meio de pagamento instantâneo em grandes datas do varejo.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMigAFBVV95cUxNcHF0T2s2SDdub0NOOGtoUFlpSURPeG8tMHR0YUF5UWVFYzRMZ3RUQVMxdGo3TlVrVi10UldiYkxQYXh1UmQxcWpvUExhWGVENVdUcURNSjFiLUwwVXhzT3VRc0RfYWlUNzM0Q0lpZnVnM2RwNzAyTW5TajBzY2g1Vg?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMiigJBVV95cUxQcXJQNEU4T1dzbmlUM1FjSDlxZk1wdUhGWGE2SUo5THJ6WmhHTFdWYzhPZFhkMkV1SUJtcEFCX1JRb210eHE4bTcxUzdTbE1IUTJ0cWhXOFRmQVRTVE9UTktud3hYTXdVNlRDT0xWek8zT1RkZktLRElYZWYyN3BJVkp0RkM0YkJES2pWT0VMYXRKNmZ2TGw4ZkdtM3VhLUEwNGVfQjdUbFVicnBQMWxRdDg1cW5pQ2h4MEFnZ3k3aVNvRGZ0a3F4Z01n?oc=5" target="_blank" rel="noopener noreferrer">Integração entre Pix e sistema europeu de pagamentos avança para nova fase</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Vero Notícias</span>
+                    <span class="separador">•</span>
+                    <span class="data">Ter, 01 Dec 2026 06:33:14 GMT</span>
+                </div>
+                <p class="resumo">As negociações e testes para a integração do Pix com sistemas de pagamentos internacionais avançam para uma nova etapa. A iniciativa busca facilitar transações transfronteiriças utilizando a tecnologia brasileira.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMiigJBVV95cUxQcXJQNEU4T1dzbmlUM1FjSDlxZk1wdUhGWGE2SUo5THJ6WmhHTFdWYzhPZFhkMkV1SUJtcEFCX1JRb210eHE4bTcxUzdTbE1IUTJ0cWhXOFRmQVRTVE9UTktud3hYTXdVNlRDT0xWek8zT1RkZktLRElYZWYyN3BJVkp0RkM0YkJES2pWT0VMYXRKNmZ2TGw4ZkdtM3VhLUEwNGVfQjdUbFVicnBQMWxRdDg1cW5pQ2h4MEFnZ3k3aVNvRGZ0a3F4Z01n?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMingFBVV95cUxOREpOdHdhMkF0YmJhTVJmYm9iV3hyald6NUFTVGtYRFBibFMwZHp0WU5jSnRTcVRrdW9WeFkydHlHdzZBbTZyLUxac1BsMGNnMlJvNFg1a2l3enVCVzMzQ01yTmVxMWI0QnFPcXJ3czluMlpCS3UzRnBjQmc2bU9INzVmdXdkZ1RER1lvMnlDQ3NMeXlMVy1BR2dNM2dyQdIBpgFBVV95cUxNVU9xRTg0TkJFMVFsZFFiRlJ0UGNaS3JUQnN3dmVtUmtobEU5cG5UZkExMW0xM0FzWXVHZFVjQTVkS0VmREVXUEtGZlFOY2JwUmJOaHJnOXpwYlIySkxLZmNzWTZJVXhzcVRmc2k5Ul84YmUtYnhYYmFUYzI3U0tpaVcwSnMxMUpSS2xrMEdQQUJfQmliRU41U3BOS3dUOHUtRTBlbEdB?oc=5" target="_blank" rel="noopener noreferrer">Pagamentos via Pix crescem 31% na Black Friday na base da Getnet - Acre Agora</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Acre Agora</span>
+                    <span class="separador">•</span>
+                    <span class="data">Ter, 01 Dec 2026 05:36:03 GMT</span>
+                </div>
+                <p class="resumo">Os pagamentos realizados via Pix registraram um crescimento de 31% durante a Black Friday na base da Getnet. O dado destaca a relevância dos meios instantâneos nas vendas do período.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMingFBVV95cUxOREpOdHdhMkF0YmJhTVJmYm9iV3hyald6NUFTVGtYRFBibFMwZHp0WU5jSnRTcVRrdW9WeFkydHlHdzZBbTZyLUxac1BsMGNnMlJvNFg1a2l3enVCVzMzQ01yTmVxMWI0QnFPcXJ3czluMlpCS3UzRnBjQmc2bU9INzVmdXdkZ1RER1lvMnlDQ3NMeXlMVy1BR2dNM2dyQdIBpgFBVV95cUxNVU9xRTg0TkJFMVFsZFFiRlJ0UGNaS3JUQnN3dmVtUmtobEU5cG5UZkExMW0xM0FzWXVHZFVjQTVkS0VmREVXUEtGZlFOY2JwUmJOaHJnOXpwYlIySkxLZmNzWTZJVXhzcVRmc2k5Ul84YmUtYnhYYmFUYzI3U0tpaVcwSnMxMUpSS2xrMEdQQUJfQmliRU41U3BOS3dUOHUtRTBlbEdB?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMiigJBVV95cUxPY1ljV1NaMFZBajEyNU9DU3A0cHFxOGhlN0Rzb3BzNFEySUZxVXNuSUxIVTdxTGUtenVQY1pnZVpVVXItSG1oYUgzSTFqRTM1V2pZc2NhckxnUlQ5bDBjN3VKMzFxN2JHajhTTUVlOUdzQTM5MjZQNk9XcE9Va0UtWk9UOWc5RlU5aTNsblVkLXNWS2Q2bWgzcXZ1MFREcWhVVllRQ3JiemJDVHN4elF4Qko0Z0FpUlVSdG9nRW5OMkhwal95dTE3d0Fyc0twYmZkT3liQ1NOa2lXWmdxbjU3eVB0T2U1Y0FsR0VCY29xVXBWbFpnczRGMmdUYWxSMUZpQTZFbExsMlh1dw?oc=5" target="_blank" rel="noopener noreferrer">Open Finance se torna aliado de pequenos empreendedores, facilitando pagamentos e impulsionando vendas, sem necessidade de amplo conhecimento técnico.</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Repórter Maceió</span>
+                    <span class="separador">•</span>
+                    <span class="data">Ter, 01 Dec 2026 11:14:00 GMT</span>
+                </div>
+                <p class="resumo">O Open Finance tem atuado como aliado de pequenos empreendedores ao facilitar processos de pagamento e impulsionar vendas. A tecnologia simplifica a jornada sem exigir conhecimento técnico aprofundado.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMiigJBVV95cUxPY1ljV1NaMFZBajEyNU9DU3A0cHFxOGhlN0Rzb3BzNFEySUZxVXNuSUxIVTdxTGUtenVQY1pnZVpVVXItSG1oYUgzSTFqRTM1V2pZc2NhckxnUlQ5bDBjN3VKMzFxN2JHajhTTUVlOUdzQTM5MjZQNk9XcE9Va0UtWk9UOWc5RlU5aTNsblVkLXNWS2Q2bWgzcXZ1MFREcWhVVllRQ3JiemJDVHN4elF4Qko0Z0FpUlVSdG9nRW5OMkhwal95dTE3d0Fyc0twYmZkT3liQ1NOa2lXWmdxbjU3eVB0T2U1Y0FsR0VCY29xVXBWbFpnczRGMmdUYWxSMUZpQTZFbExsMlh1dw?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMiwwFBVV95cUxNeThPQmMtQkE0ZFd4bE93Y0Z0ck1sT25GSWlMMDNBYWRLN09LcEM5SDRZRm1QZDFYMW5TSWEtcFd1Mm1LRlpUejhjekduYlJQUWY5aEs5UDZqZWgteVJKY21iVGR0U0c0Ym4wOFhDc1JmaFQ4dC0xTnlyM1lsSFFsRklHUzVzM2owbGFIVnZKVk9FeDhGYzVvMEl6bVpid3RfMXNvdFRJS3pDdW9QSUF5QWEzV1ZwQWc2RXJtWG9ENm8zeDg?oc=5" target="_blank" rel="noopener noreferrer">Banco Central anuncia novas funcionalidades e medidas de segurança para o Pix em 2027</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Paraíba Total</span>
+                    <span class="separador">•</span>
+                    <span class="data">Seg, 30 Nov 2026 20:43:40 GMT</span>
+                </div>
+                <p class="resumo">O Banco Central divulgou um conjunto de novas funcionalidades e regras de segurança para o Pix com implementação prevista para 2027. As medidas buscam aprimorar a experiência dos usuários e mitigar riscos.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMiwwFBVV95cUxNeThPQmMtQkE0ZFd4bE93Y0Z0ck1sT25GSWlMMDNBYWRLN09LcEM5SDRZRm1QZDFYMW5TSWEtcFd1Mm1LRlpUejhjekduYlJQUWY5aEs5UDZqZWgteVJKY21iVGR0U0c0Ym4wOFhDc1JmaFQ4dC0xTnlyM1lsSFFsRklHUzVzM2owbGFIVnZKVk9FeDhGYzVvMEl6bVpid3RfMXNvdFRJS3pDdW9QSUF5QWEzV1ZwQWc2RXJtWG9ENm8zeDg?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMipgFBVV95cUxOSEpwNDE3M1AzaDAzX0lzUmk2T1gtaXgzTktkX1N5VTZpTkgxcXJQWHFuY1Zyc2dlZ1JfZEJUVGtZa29VR19yTFJLS0dLbm5DOS16bVNKck11S3c3NEJabzAweE00dU1Ga1hoMWJWNXIwMGZBOEJQd29PUl9rNjVoRnc4akFSTW5fOFBqcVM4ZHNndDMzamd3YV9xUjVTbllfb3NibWJB?oc=5" target="_blank" rel="noopener noreferrer">Pix Automático na assinatura do clube de benefícios Pix do Milhão</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">panoramagocomunicacao.com.br</span>
+                    <span class="separador">•</span>
+                    <span class="data">Seg, 30 Nov 2026 20:42:05 GMT</span>
+                </div>
+                <p class="resumo">A matéria aborda a implementação do Pix Automático em serviços de assinatura digital. A iniciativa amplia as opções de pagamentos recorrentes utilizando a infraestrutura do Pix.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMipgFBVV95cUxOSEpwNDE3M1AzaDAzX0lzUmk2T1gtaXgzTktkX1N5VTZpTkgxcXJQWHFuY1Zyc2dlZ1JfZEJUVGtZa29VR19yTFJLS0dLbm5DOS16bVNKck11S3c3NEJabzAweE00dU1Ga1hoMWJWNXIwMGZBOEJQd29PUl9rNjVoRnc4akFSTW5fOFBqcVM4ZHNndDMzamd3YV9xUjVTbllfb3NibWJB?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMixwFBVV95cUxOZ1cwa3Bvb2VvTXhxbWFaTkFxU3JJS3I2OEV5LXFDa0RkV2xCalNiWGVNM0R6SGQ4cmVsRmoyZEZmSGt2eEt6dzZOcWtXS2FRVVBuOFlTM3RTNmI5eGFxNlFMZE1tdDZPUUpKbG1rTzN6SnhiUFZFRGZ2cmtpYVlaazRPREw3X3pTNlpXS3dlQW53OVplajZ3ZUFqcGVvck8tNUd0Uk0wWXYtaXdncVNCejVsb2ZKYlRrc1hwenJoYVNzVVFOdVNz?oc=5" target="_blank" rel="noopener noreferrer">Banco Central prepara novas funcionalidades e mecanismos de segurança para o Pix</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">ACONTECE EM PETRÓPOLIS</span>
+                    <span class="separador">•</span>
+                    <span class="data">Seg, 30 Nov 2026 03:00:53 GMT</span>
+                </div>
+                <p class="resumo">O Banco Central está desenvolvendo atualizações que incluem novas ferramentas e melhorias na segurança do sistema de pagamentos instantâneos Pix. A iniciativa busca aprimorar a experiência dos usuários e prevenir fraudes.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMixwFBVV95cUxOZ1cwa3Bvb2VvTXhxbWFaTkFxU3JJS3I2OEV5LXFDa0RkV2xCalNiWGVNM0R6SGQ4cmVsRmoyZEZmSGt2eEt6dzZOcWtXS2FRVVBuOFlTM3RTNmI5eGFxNlFMZE1tdDZPUUpKbG1rTzN6SnhiUFZFRGZ2cmtpYVlaazRPREw3X3pTNlpXS3dlQW53OVplajZ3ZUFqcGVvck8tNUd0Uk0wWXYtaXdncVNCejVsb2ZKYlRrc1hwenJoYVNzVVFOdVNz?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+        </section>
+        
+
+        <section class="bloco-tema">
+            <div class="bloco-cabecalho">
+                <h2>Educação financeira</h2>
+            </div>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMilwFBVV95cUxOb1ZBQkZOSjJ4c1RNRDRpdUh4a1J4LU9vS3R2M3kwcFZpV3NwMUhxTjJKNG8xTDdfbG01eXpWTldqUGR2UEJTbWQ5aFc0MVRKMkRlZ2QzQWVhb29DWVFLNjNtMnpmYU96NUtfVFBqeWxQNVBJeDZ2ZUtWeXIxdUJBa1hMNXRJVUJwemw0TXRmeTdPM3dtVmxZ?oc=5" target="_blank" rel="noopener noreferrer">Entenda as mudanças no rotativo do cartão de crédito</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Coluna do Meio</span>
+                    <span class="separador">•</span>
+                    <span class="data">Seg, 30 Nov 2026 10:54:00 GMT</span>
+                </div>
+                <p class="resumo">A matéria explica as novas regras aplicadas ao crédito rotativo do cartão e o impacto para os consumidores. O conteúdo aborda o controle do endividamento nessa modalidade de crédito.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMilwFBVV95cUxOb1ZBQkZOSjJ4c1RNRDRpdUh4a1J4LU9vS3R2M3kwcFZpV3NwMUhxTjJKNG8xTDdfbG01eXpWTldqUGR2UEJTbWQ5aFc0MVRKMkRlZ2QzQWVhb29DWVFLNjNtMnpmYU96NUtfVFBqeWxQNVBJeDZ2ZUtWeXIxdUJBa1hMNXRJVUJwemw0TXRmeTdPM3dtVmxZ?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMi1AFBVV95cUxNR1FDbHlURl92TXNtSnAyaG1MSnA3a3FNU05ibFk2ZXBWdl9KTUFOWHJCNkd6M2VVb0dlX3Y2a2Q5dmZuNVZsd3d5aGZ3WXY0aDBXOGN4Nl9BRDM1NzUxclo4WlJLcnFOcTFXQm9ndDhRaFlvbW1nSVpuc3BZdVhzUTZqc0VnNTlJTHNXcFdJV1ZxTnczVnozcWpmR205VWM5QUVuUWpzcnVwblotdWJhQmlxQUNGYW4tUEN6V082SzFhd0UwQVhobVE3NU9HeEFiTnIyZA?oc=5" target="_blank" rel="noopener noreferrer">Entenda as novas regras para o crédito rotativo e os limites dos cartões</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">O Otimista</span>
+                    <span class="separador">•</span>
+                    <span class="data">Dom, 29 Nov 2026 17:33:28 GMT</span>
+                </div>
+                <p class="resumo">São detalhadas as novas diretrizes para o crédito rotativo e seus reflexos diretos nos limites concedidos nos cartões. A discussão foca na gestão do crédito e prevenção ao endividamento.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMi1AFBVV95cUxNR1FDbHlURl92TXNtSnAyaG1MSnA3a3FNU05ibFk2ZXBWdl9KTUFOWHJCNkd6M2VVb0dlX3Y2a2Q5dmZuNVZsd3d5aGZ3WXY0aDBXOGN4Nl9BRDM1NzUxclo4WlJLcnFOcTFXQm9ndDhRaFlvbW1nSVpuc3BZdVhzUTZqc0VnNTlJTHNXcFdJV1ZxTnczVnozcWpmR205VWM5QUVuUWpzcnVwblotdWJhQmlxQUNGYW4tUEN6V082SzFhd0UwQVhobVE3NU9HeEFiTnIyZA?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMi_wFBVV95cUxONHE1NlBRVnBBbmtxQTl6YXFpZThXb2lyWmFaekQ4VU9vc2pzYnpZa1k1SDVOREZsTGJiYlQzbmpZdHNBSm12bWZOZG1nUFRJTTRqTmhwbEs5cnBuNTZYRE8zbHNaUUdKd3RQVVU3b0VPWElqOFJmSF91cTJNN2pVbHdacEVJazliVDdfM2UtTlZRUzRUam5ZZmRxZ0hTY3dSNE1PSVVSM2R3RThjcDNDUUFuSzdBT2ZXVmFscHpkbU1zR2NQTHBOYU9PWUFOUl9IS0lmSG1pcUE0S3JXMjlqUmlqV1ZjWHItYTllajYzY0VMZ3JscUF6X2NqcThnTW_SAf8BQVVfeXFMTjRxNTZQUVZwWnprbUE5emFxaWU4V29pclphWnpEOFVPb3Nqc2J6WWtZNUg1TkRGbExiYmJUM25qWXRzQUptdm1mTmRtZ1BUSU00ak5ocGxLOXJwbjU2WERPM2xzWlFHSnd0UFVVN29FT1hJajhSZkhfdXEyTTdqVWx3WnBFSWs5YlQ3XzNlLU5WUVM0VGpuWWZkcWdIU2N3UjRNT0lVUjNkd0U4Y3AzQ1FBbks3QU9mV1ZhbHB6ZG1Nc0djUExwTmFPT1lBTlJfSEtJZkhtaXFBNEtyVzI5alJpaldWY1hyLWE5ZWo2M2NFTGdybHFBel9janE4Z01v?oc=5" target="_blank" rel="noopener noreferrer">Entenda as mudanças no rotativo do cartão de crédito. Quem recorre frequentemente à modalidade terá redução de limites</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Correio de Corumbá</span>
+                    <span class="separador">•</span>
+                    <span class="data">Dom, 29 Nov 2026 17:19:00 GMT</span>
+                </div>
+                <p class="resumo">A reportagem explica que clientes que utilizam com frequência o rotativo do cartão sofrerão reduções em seus limites. A mudança busca incentivar o pagamento integral da fatura e evitar o endividamento excessivo.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMi_wFBVV95cUxONHE1NlBRVnBBbmtxQTl6YXFpZThXb2lyWmFaekQ4VU9vc2pzYnpZa1k1SDVOREZsTGJiYlQzbmpZdHNBSm12bWZOZG1nUFRJTTRqTmhwbEs5cnBuNTZYRE8zbHNaUUdKd3RQVVU3b0VPWElqOFJmSF91cTJNN2pVbHdacEVJazliVDdfM2UtTlZRUzRUam5ZZmRxZ0hTY3dSNE1PSVVSM2R3RThjcDNDUUFuSzdBT2ZXVmFscHpkbU1zR2NQTHBOYU9PWUFOUl9IS0lmSG1pcUE0S3JXMjlqUmlqV1ZjWHItYTllajYzY0VMZ3JscUF6X2NqcThnTW_SAf8BQVVfeXFMTjRxNTZQUVZwWnprbUE5emFxaWU4V29pclphWnpEOFVPb3Nqc2J6WWtZNUg1TkRGbExiYmJUM25qWXRzQUptdm1mTmRtZ1BUSU00ak5ocGxLOXJwbjU2WERPM2xzWlFHSnd0UFVVN29FT1hJajhSZkhfdXEyTTdqVWx3WnBFSWs5YlQ3XzNlLU5WUVM0VGpuWWZkcWdIU2N3UjRNT0lVUjNkd0U4Y3AzQ1FBbks3QU9mV1ZhbHB6ZG1Nc0djUExwTmFPT1lBTlJfSEtJZkhtaXFBNEtyVzI5alJpaldWY1hyLWE5ZWo2M2NFTGdybHFBel9janE4Z01v?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+        </section>
+        
+
+        <section class="bloco-tema">
+            <div class="bloco-cabecalho">
+                <h2>Segurança</h2>
+            </div>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/financas/2026/12/notebooks-do-will-bank-vao-a-leilao-do-master-sem-limpeza-de-dados.shtml" target="_blank" rel="noopener noreferrer">Notebooks do Will Bank vão a leilão do Master sem limpeza de dados</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Folha de S.Paulo</span>
+                    <span class="separador">•</span>
+                    <span class="data">01 Dec 2026 04:00:00 -0300</span>
+                </div>
+                <p class="resumo">Aparelhos pertencentes à instituição foram colocados à venda sem a devida higienização de dados corporativos e sensíveis. A falha levanta preocupações críticas sobre segurança da informação e privacidade.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/financas/2026/12/notebooks-do-will-bank-vao-a-leilao-do-master-sem-limpeza-de-dados.shtml" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMixAFBVV95cUxPZl85bUVlQTVhaENFXzRBVEtPbmNacjdLSzdSVVpjZ1JtdC1MT3M0VDdQQmo0Zk9LOWdOY0NSVXo3aDl2bl94N2s4eWJBSTJ6ODBqT00tbWlrZ0IzcFdjM084OGh4UVlGVWd0N1FMVkV1VEtGVXF3cDJJVHlqek9XRFJqa1Y5dmxUbVZING0tcjNRYWtoZkpTLWJYNS02TkZJakRiUkhWb2hkSEZvNXgtUzVfM0Vyd0x6QWRKbGM0ZzAzU18z?oc=5" target="_blank" rel="noopener noreferrer">Golpe do Pix errado cresce; entenda como funciona e veja como se proteger</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">CNN Brasil</span>
+                    <span class="separador">•</span>
+                    <span class="data">Ter, 01 Dec 2026 09:17:21 GMT</span>
+                </div>
+                <p class="resumo">O artigo alerta sobre o aumento de fraudes envolvendo transferências via Pix e orienta os usuários sobre como se proteger. O tema aborda diretamente a segurança em meios de pagamento eletrônicos.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMixAFBVV95cUxPZl85bUVlQTVhaENFXzRBVEtPbmNacjdLSzdSVVpjZ1JtdC1MT3M0VDdQQmo0Zk9LOWdOY0NSVXo3aDl2bl94N2s4eWJBSTJ6ODBqT00tbWlrZ0IzcFdjM084OGh4UVlGVWd0N1FMVkV1VEtGVXF3cDJJVHlqek9XRFJqa1Y5dmxUbVZING0tcjNRYWtoZkpTLWJYNS02TkZJakRiUkhWb2hkSEZvNXgtUzVfM0Vyd0x6QWRKbGM0ZzAzU18z?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMifEFVX3lxTFBnRi1sUmN1bzVvdUFIcElHUTk0ZlpSSlVTbG1PTm9KZi1KYVBBblRwbVVhdjZOVzlYeDAxbkR0UTVpRDZGamlMclF2X0NmaHUwYkNxajlabHVMaHcyM0E2Q0YzSlR0N2J5aWtBREh1bWlITkltUnA1QWVvRGfSAYIBQVVfeXFMT0tvck9BejVDWUpDVDk4M3ZYODB6Z05YVFJTbXdxckVwUGRwcnItLXZfVGZwbXdhbEhJUEpxRk9MSFBRQ0oyOU13YkgxODJ5VFQ2YnNOZXlLbmFld2JMUzZNeVpjSGFreDlKV1hpQ0lwb1hOVWktQzJnS2R4aGJEUXpPZw?oc=5" target="_blank" rel="noopener noreferrer">Pix, cartões e carteiras digitais: quanto mais formas de pagar, maior o desafio de segurança das empresas?</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">IT Forum</span>
+                    <span class="separador">•</span>
+                    <span class="data">Ter, 01 Dec 2026 11:31:14 GMT</span>
+                </div>
+                <p class="resumo">A crescente diversificação de métodos de pagamento, como Pix, cartões e carteiras digitais, traz novos desafios de segurança para as empresas do setor. O artigo aborda a complexidade de proteger transações em múltiplos canais.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMifEFVX3lxTFBnRi1sUmN1bzVvdUFIcElHUTk0ZlpSSlVTbG1PTm9KZi1KYVBBblRwbVVhdjZOVzlYeDAxbkR0UTVpRDZGamlMclF2X0NmaHUwYkNxajlabHVMaHcyM0E2Q0YzSlR0N2J5aWtBREh1bWlITkltUnA1QWVvRGfSAYIBQVVfeXFMT0tvck9BejVDWUpDVDk4M3ZYODB6Z05YVFJTbXdxckVwUGRwcnItLXZfVGZwbXdhbEhJUEpxRk9MSFBRQ0oyOU13YkgxODJ5VFQ2YnNOZXlLbmFld2JMUzZNeVpjSGFreDlKV1hpQ0lwb1hOVWktQzJnS2R4aGJEUXpPZw?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMizwFBVV95cUxQaXoxdnpnYXNxMWNoWHlaZUlvOTZXVU1rcVlWb1JkdkplTkhUcjlZME5INVExRjBkaTBlOXBGWkltS3JMWDktSGtNcU03bTdpeFQzTE5obURGTk5IdnhVdkxnMTNwd3dQT0FjcUU2UHVfUDJ0NzJGbUdqOEZPcHN2M3Q0OHVWRnMwZVk1VjRjV01sYU91aWtwV3hudmFPZnN1NTJxd3dPd05pS0lKSFJTSWFVSFk0djd3MndkTG9sN3NtNXZYM3VSMl9TZUZxX00?oc=5" target="_blank" rel="noopener noreferrer">Já enviou Pix por engano ou caiu em um golpe? Novidades para 2027 reforçam a segurança</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">meutudo</span>
+                    <span class="separador">•</span>
+                    <span class="data">Seg, 30 Nov 2026 18:51:49 GMT</span>
+                </div>
+                <p class="resumo">Novas medidas voltadas para os meios de pagamento prometem reforçar a segurança contra fraudes e envios incorretos de Pix. As atualizações buscam proteger os usuários e minimizar perdas financeiras.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMizwFBVV95cUxQaXoxdnpnYXNxMWNoWHlaZUlvOTZXVU1rcVlWb1JkdkplTkhUcjlZME5INVExRjBkaTBlOXBGWkltS3JMWDktSGtNcU03bTdpeFQzTE5obURGTk5IdnhVdkxnMTNwd3dQT0FjcUU2UHVfUDJ0NzJGbUdqOEZPcHN2M3Q0OHVWRnMwZVk1VjRjV01sYU91aWtwV3hudmFPZnN1NTJxd3dPd05pS0lKSFJTSWFVSFk0djd3MndkTG9sN3NtNXZYM3VSMl9TZUZxX00?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMiiAFBVV95cUxNdlNNWFRMUU10UnZxbDJQOFRia2p6RVp1OEFHaWhMLVI1al94RnMxNktSRDZNOEtCX0RETkhFS0JxZTNwbzFHRDNWQ0M4WkFkZ3p6bWJWTXFUTkhCdGZrbzFnT0tmYVJFNmd3dzFqSUNlZE9abHVsVHFZMkNHcVc2UmFFMzllWFJj?oc=5" target="_blank" rel="noopener noreferrer">Santander estima fraude 10% a 20% menor com Click to Pay</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Let&#x27;s Money</span>
+                    <span class="separador">•</span>
+                    <span class="data">Seg, 30 Nov 2026 12:41:06 GMT</span>
+                </div>
+                <p class="resumo">O Santander projeta uma redução de 10% a 20% nas fraudes utilizando a tecnologia Click to Pay. A solução visa trazer mais segurança para as transações com cartões.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMiiAFBVV95cUxNdlNNWFRMUU10UnZxbDJQOFRia2p6RVp1OEFHaWhMLVI1al94RnMxNktSRDZNOEtCX0RETkhFS0JxZTNwbzFHRDNWQ0M4WkFkZ3p6bWJWTXFUTkhCdGZrbzFnT0tmYVJFNmd3dzFqSUNlZE9abHVsVHFZMkNHcVc2UmFFMzllWFJj?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMiuAFBVV95cUxPUERlTExlbGlzZVJVeXM2RmVyRms5dDZDSjBncjQwMi13X3VwY1ZqeXYtLWI0WElMemhIaEJXbzM0bVdmdEQ1cnJoVTQ5M0JHclV3ZHJXVDZ6X3g3Z2dWb0prdkFHTG5PWFVEQUltS09lMWMweFU0bGZUYjZKbmU3U0paZlRob2hiWFhtTnZ3TTdNaXEzX1Vlb1Z4YUpHbFU1LXNJa3NaVUhYYWdLelBlV2xtcUFlNnd6?oc=5" target="_blank" rel="noopener noreferrer">Pix terá novas funções para combater fraudes e melhorar experiência em 2027</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">CartaCapital</span>
+                    <span class="separador">•</span>
+                    <span class="data">Seg, 30 Nov 2026 13:01:00 GMT</span>
+                </div>
+                <p class="resumo">Novas ferramentas focadas no combate a fraudes e na melhoria da jornada do usuário serão implementadas no Pix em 2027. O anúncio reforça o compromisso regulatório com a segurança do sistema de pagamentos.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMiuAFBVV95cUxPUERlTExlbGlzZVJVeXM2RmVyRms5dDZDSjBncjQwMi13X3VwY1ZqeXYtLWI0WElMemhIaEJXbzM0bVdmdEQ1cnJoVTQ5M0JHclV3ZHJXVDZ6X3g3Z2dWb0prdkFHTG5PWFVEQUltS09lMWMweFU0bGZUYjZKbmU3U0paZlRob2hiWFhtTnZ3TTdNaXEzX1Vlb1Z4YUpHbFU1LXNJa3NaVUhYYWdLelBlV2xtcUFlNnd6?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMi0gFBVV95cUxPZHU4VWVDa3FjamVjSjdTYndDV2UwcHoydlVXc0ZCcVNGV1NGVWNCUWZERkhSYWVvNXI0U3haaE5rLWVWWkRTcVVNSGxnUTJIMzVpT3V3VnBoY0VZZE0tMUhTWnI3Y0lId0NkUXlfUG1QbmtXVmtyT1JjTjJZZjZBUTd4QzRZYmMyWFBIbmd6amx6WnRCbmg4dEFrR2NrdTI2UWdSOHAzLVFyQmJjQmo1TjNBQVVZQWdmV1M1ci03RUFtVHFFQkN2SDRHTjJRLTdLenc?oc=5" target="_blank" rel="noopener noreferrer">Advogada é vítima de golpe ao tentar pagar refeição em restaurante com Pix #shorts #falabrasil</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">R7</span>
+                    <span class="separador">•</span>
+                    <span class="data">Seg, 30 Nov 2026 14:08:50 GMT</span>
+                </div>
+                <p class="resumo">Uma advogada sofreu um golpe financeiro durante uma tentativa de pagamento com Pix em um restaurante. O caso ilustra os riscos de fraudes associadas a transações por meios digitais.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMi0gFBVV95cUxPZHU4VWVDa3FjamVjSjdTYndDV2UwcHoydlVXc0ZCcVNGV1NGVWNCUWZERkhSYWVvNXI0U3haaE5rLWVWWkRTcVVNSGxnUTJIMzVpT3V3VnBoY0VZZE0tMUhTWnI3Y0lId0NkUXlfUG1QbmtXVmtyT1JjTjJZZjZBUTd4QzRZYmMyWFBIbmd6amx6WnRCbmg4dEFrR2NrdTI2UWdSOHAzLVFyQmJjQmo1TjNBQVVZQWdmV1M1ci03RUFtVHFFQkN2SDRHTjJRLTdLenc?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+        </section>
+        
+
+        <section class="bloco-tema">
+            <div class="bloco-cabecalho">
+                <h2>Varejo</h2>
+            </div>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMiuAFBVV95cUxNdFJvenpMb1NXQmpBV2RzZHY2VFJ0Y3hQaXhxd2tUeng2SThKUElCM2xidE8xRGQyR2JUMlRTcXVvU2labkpId09HVV9lc0J0cXk2d1hnRVZMVjF1dHlWVnpCcjdtdU9vRzQwTG1BOFJ3TFNqZVlOYXpMc1lpeW1OSTZrb010WmFjM2pYWWpKR1FkRk83d3dLN1JWZGQ3T0lTNkRULURSem5LaVFQcEtuYXhZbktIdFpG0gG-AUFVX3lxTFBXRmZJUmhBY1FHdjU0WUNONEJiSHcxTGtuQjI0elVjQ3FmalJxdDlQUmcyWXBTRmFkTEVTWExJRURrTHBUVlJFczFnTUFkaUVkNVBUS3NncEd6SWhlMjMtNS13UXFGWFY0RjlpU28yRUt5TzdPV0ZoT0ZCa1QyekVJN25OVnhWRTY3dWdHNXBUdEV2WUZYZ1ZHTll5ZzBEZzc0QmJqYVpoTWJTa3VULUs5VDFuanZESC15ZWhEbnc?oc=5" target="_blank" rel="noopener noreferrer">Supermercados concentram maior parte das transações na Black Friday, diz Fiserv</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">InfoMoney</span>
+                    <span class="separador">•</span>
+                    <span class="data">Seg, 30 Nov 2026 21:00:16 GMT</span>
+                </div>
+                <p class="resumo">Levantamento da Fiserv aponta que o setor de supermercados concentrou o maior volume de transações durante a Black Friday. Os dados destacam o comportamento de consumo e o uso de meios de pagamento no período.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMiuAFBVV95cUxNdFJvenpMb1NXQmpBV2RzZHY2VFJ0Y3hQaXhxd2tUeng2SThKUElCM2xidE8xRGQyR2JUMlRTcXVvU2labkpId09HVV9lc0J0cXk2d1hnRVZMVjF1dHlWVnpCcjdtdU9vRzQwTG1BOFJ3TFNqZVlOYXpMc1lpeW1OSTZrb010WmFjM2pYWWpKR1FkRk83d3dLN1JWZGQ3T0lTNkRULURSem5LaVFQcEtuYXhZbktIdFpG0gG-AUFVX3lxTFBXRmZJUmhBY1FHdjU0WUNONEJiSHcxTGtuQjI0elVjQ3FmalJxdDlQUmcyWXBTRmFkTEVTWExJRURrTHBUVlJFczFnTUFkaUVkNVBUS3NncEd6SWhlMjMtNS13UXFGWFY0RjlpU28yRUt5TzdPV0ZoT0ZCa1QyekVJN25OVnhWRTY3dWdHNXBUdEV2WUZYZ1ZHTll5ZzBEZzc0QmJqYVpoTWJTa3VULUs5VDFuanZESC15ZWhEbnc?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+        </section>
+        
+
+        <section class="bloco-tema">
+            <div class="bloco-cabecalho">
+                <h2>Cenário econômico</h2>
+            </div>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://g1.globo.com/podcast/o-assunto/noticia/2026/11/30/luiz-carlos-trabuco-o-que-pensa-o-escolhido-de-lula-para-comandar-a-economia-o-assunto-1855.ghtml" target="_blank" rel="noopener noreferrer">Luiz Carlos Trabuco: o que pensa o escolhido de Lula para comandar a economia - O Assunto #1855</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">G1 Economia</span>
+                    <span class="separador">•</span>
+                    <span class="data">Seg, 30 Nov 2026 03:30:01 -0000</span>
+                </div>
+                <p class="resumo">Podcast aborda a escolha de Luiz Carlos Trabuco para comandar a economia e suas visões sobre o cenário econômico nacional.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://g1.globo.com/podcast/o-assunto/noticia/2026/11/30/luiz-carlos-trabuco-o-que-pensa-o-escolhido-de-lula-para-comandar-a-economia-o-assunto-1855.ghtml" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://g1.globo.com/economia/noticia/2026/11/29/trabuco-na-fazenda-apos-euforia-do-mercado-veja-os-desafios-para-juros-previdencia-e-emprego.ghtml" target="_blank" rel="noopener noreferrer">Trabuco na Fazenda: após euforia do mercado, veja os desafios para juros, Previdência e emprego</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">G1 Economia</span>
+                    <span class="separador">•</span>
+                    <span class="data">Dom, 29 Nov 2026 07:01:46 -0000</span>
+                </div>
+                <p class="resumo">A matéria analisa a repercussão da indicação de Trabuco para o Ministério da Fazenda e os principais desafios macroeconômicos à frente, incluindo juros e emprego.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://g1.globo.com/economia/noticia/2026/11/29/trabuco-na-fazenda-apos-euforia-do-mercado-veja-os-desafios-para-juros-previdencia-e-emprego.ghtml" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+        </section>
+        </main>
+
+            <footer class="rodape-pagina">Monitoramento automatizado de imprensa • Abecs</footer>
+        </div>
+    </div>
+</body>
+</html>
