@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clipping Executivo — Abecs</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f4f7f5;
+            color: #575756;
+            margin: 0;
+            padding: 28px 16px;
+            line-height: 1.65;
+        }
+        .layout-geral {
+            max-width: 1180px;
+            margin: 0 auto;
+            display: flex;
+            gap: 24px;
+            align-items: flex-start;
+        }
+        .sidebar {
+            width: 280px;
+            flex-shrink: 0;
+            position: sticky;
+            top: 24px;
+            max-height: calc(100vh - 48px);
+            overflow-y: auto;
+            background-color: #ffffff;
+            border: 1px solid #dfe6e2;
+            border-top: 4px solid #225334;
+            border-radius: 10px;
+            padding: 18px;
+        }
+        .sidebar-titulo {
+            margin: 0 0 12px 0;
+            font-size: 15px;
+            font-weight: 700;
+            color: #225334;
+            border-bottom: 1px solid #dfe6e2;
+            padding-bottom: 8px;
+        }
+        .grupo-ano > summary,
+        .grupo-mes > summary,
+        .grupo-dia > summary {
+            cursor: pointer;
+            list-style: none;
+            user-select: none;
+        }
+        .rotulo-ano {
+            font-weight: 700;
+            font-size: 14px;
+            color: #225334;
+            padding: 6px 4px;
+        }
+        .conteudo-ano {
+            padding-left: 10px;
+            border-left: 2px solid #dfe6e2;
+            margin-bottom: 8px;
+        }
+        .rotulo-mes {
+            font-weight: 700;
+            font-size: 13px;
+            color: #047c46;
+            padding: 5px 4px;
+        }
+        .conteudo-mes {
+            padding-left: 10px;
+            margin-bottom: 6px;
+        }
+        .rotulo-dia {
+            font-weight: 600;
+            font-size: 12.5px;
+            color: #575756;
+            padding: 4px 2px;
+        }
+        .lista-edicoes {
+            padding-left: 10px;
+            margin: 4px 0 8px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .link-edicao {
+            font-size: 12px;
+            color: #575756;
+            text-decoration: none;
+            padding: 4px 8px;
+            border-radius: 5px;
+            background-color: #f8faf9;
+        }
+        .link-edicao:hover,
+        .link-edicao.ativo {
+            background-color: #ffde0c;
+            color: #225334;
+            font-weight: 700;
+        }
+        .qtd-mini {
+            opacity: 0.8;
+        }
+        .conteudo-principal {
+            flex: 1;
+            min-width: 0;
+        }
+        .cabecalho {
+            background-color: #ffffff;
+            border: 1px solid #dfe6e2;
+            border-top: 5px solid #047c46;
+            border-radius: 10px;
+            padding: 24px 28px;
+            margin-bottom: 18px;
+        }
+        .barra-logo {
+            margin-bottom: 14px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #ffde0c;
+        }
+        .cabecalho h1 {
+            margin: 0 0 6px 0;
+            font-size: 21px;
+            font-weight: 700;
+            line-height: 1.35;
+            color: #225334;
+        }
+        .subtitulo {
+            margin: 0;
+            font-size: 13px;
+            color: #575756;
+        }
+        .aviso-topo {
+            font-size: 12.5px;
+            background-color: #ffffff;
+            border: 1px solid #dfe6e2;
+            border-left: 4px solid #9c9b52;
+            border-radius: 8px;
+            padding: 10px 16px;
+            margin-bottom: 24px;
+        }
+        .aviso-topo a {
+            color: #047c46;
+            font-weight: 700;
+            text-decoration: none;
+        }
+        .bloco-tema {
+            margin-bottom: 32px;
+        }
+        .bloco-cabecalho {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 2px solid #047c46;
+            padding-bottom: 8px;
+            margin-bottom: 18px;
+        }
+        .bloco-cabecalho h2 {
+            margin: 0;
+            font-size: 18px;
+            color: #225334;
+        }
+        .card {
+            background-color: #ffffff;
+            border: 1px solid #dfe6e2;
+            border-left: 5px solid #047c46;
+            border-radius: 8px;
+            padding: 20px 24px;
+            margin-bottom: 18px;
+        }
+        .manchete {
+            margin: 0 0 8px 0;
+            font-size: 17px;
+            font-weight: 700;
+            line-height: 1.42;
+        }
+        .manchete a {
+            color: #225334;
+            text-decoration: none;
+        }
+        .meta-linha {
+            font-size: 12.5px;
+            color: #575756;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+        .veiculo {
+            font-weight: 700;
+            color: #047c46;
+        }
+        .separador {
+            color: #9c9b52;
+            margin: 0 6px;
+        }
+        .resumo {
+            margin: 0 0 14px 0;
+            font-size: 14px;
+            line-height: 1.68;
+            color: #575756;
+        }
+        .card-rodape {
+            padding-top: 10px;
+            border-top: 1px solid #dfe6e2;
+        }
+        .link-materia {
+            font-size: 13px;
+            font-weight: 700;
+            color: #047c46;
+            text-decoration: none;
+        }
+        .vazio {
+            background-color: #ffffff;
+            border: 1px solid #dfe6e2;
+            border-radius: 8px;
+            padding: 28px;
+            text-align: center;
+            color: #575756;
+        }
+        .rodape-pagina {
+            margin-top: 28px;
+            padding-top: 14px;
+            border-top: 1px solid #dfe6e2;
+            text-align: center;
+            font-size: 12px;
+            color: #575756;
+        }
+        @media (max-width: 900px) {
+            .layout-geral {
+                flex-direction: column;
+            }
+            .sidebar {
+                position: static;
+                max-height: none;
+                overflow-y: visible;
+                width: 100%;
+                box-sizing: border-box;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="layout-geral">
+        <aside class="sidebar">
+            <h2 class="sidebar-titulo">Histórico de Edições</h2>
+            
+        <details class="grupo-ano" open>
+            <summary class="rotulo-ano">2026</summary>
+            <div class="conteudo-ano">
+                
+            <details class="grupo-mes" open>
+                <summary class="rotulo-mes">12 - Dezembro</summary>
+                <div class="conteudo-mes">
+                    
+                <details class="grupo-dia" open>
+                    <summary class="rotulo-dia">04/12/2026</summary>
+                    <div class="lista-edicoes">
+                        <a class="link-edicao ativo" href="clipping_2026-12-04_19-02.html">Edição 19:02 <span class="qtd-mini">(2)</span></a><a class="link-edicao" href="clipping_2026-12-04_17-17.html">Edição 17:17 <span class="qtd-mini">(37)</span></a><a class="link-edicao" href="clipping_2026-12-04_17-14.html">Edição 17:14 <span class="qtd-mini">(33)</span></a>
+                    </div>
+                </details>
+                
+                <details class="grupo-dia" open>
+                    <summary class="rotulo-dia">02/12/2026</summary>
+                    <div class="lista-edicoes">
+                        <a class="link-edicao" href="clipping_2026-12-02_17-07.html">Edição 17:07 <span class="qtd-mini">(4)</span></a><a class="link-edicao" href="clipping_2026-12-02_15-25.html">Edição 15:25 <span class="qtd-mini">(63)</span></a>
+                    </div>
+                </details>
+                
+                <details class="grupo-dia" open>
+                    <summary class="rotulo-dia">01/12/2026</summary>
+                    <div class="lista-edicoes">
+                        <a class="link-edicao" href="clipping_2026-12-01_09-11.html">Edição 09:11 <span class="qtd-mini">(26)</span></a>
+                    </div>
+                </details>
+                
+                </div>
+            </details>
+            
+            <details class="grupo-mes" open>
+                <summary class="rotulo-mes">11 - Novembro</summary>
+                <div class="conteudo-mes">
+                    
+                <details class="grupo-dia" open>
+                    <summary class="rotulo-dia">30/11/2026</summary>
+                    <div class="lista-edicoes">
+                        <a class="link-edicao" href="clipping_2026-11-30_16-59.html">Edição 16:59 <span class="qtd-mini">(7)</span></a><a class="link-edicao" href="clipping_2026-11-30_16-16.html">Edição 16:16 <span class="qtd-mini">(6)</span></a><a class="link-edicao" href="clipping_2026-11-30_15-44.html">Edição 15:44 <span class="qtd-mini">(7)</span></a><a class="link-edicao" href="clipping_2026-11-30_15-28.html">Edição 15:28 <span class="qtd-mini">(21)</span></a><a class="link-edicao" href="clipping_2026-11-30_15-05.html">Edição 15:05 <span class="qtd-mini">(80)</span></a><a class="link-edicao" href="clipping_2026-11-30_14-40.html">Edição 14:40 <span class="qtd-mini">(2)</span></a><a class="link-edicao" href="clipping_2026-11-30_13-15.html">Edição 13:15 <span class="qtd-mini">(10)</span></a><a class="link-edicao" href="clipping_2026-11-30_11-13.html">Edição 11:13 <span class="qtd-mini">(40)</span></a>
+                    </div>
+                </details>
+                
+                </div>
+            </details>
+            
+            </div>
+        </details>
+        
+        </aside>
+
+        <div class="conteudo-principal">
+            <header class="cabecalho">
+                <div class="barra-logo"><img src="assets/logo_abecs.png" alt="Logo Abecs" style="height: 42px; width: auto; display: block;" /></div>
+                <h1>Clipping Abecs</h1>
+                <p class="subtitulo">Gerado em 04/12/2026 às 19:02</p>
+            </header>
+
+            <div class="aviso-topo"><a href="index.html">Ir para a edição mais recente</a></div>
+
+            <main>
+        <section class="bloco-tema">
+            <div class="bloco-cabecalho">
+                <h2>Segurança</h2>
+            </div>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMie0FVX3lxTE5rNXRaZTR5M3puNmxXazdUMDIwMFh0ZE9PallDdHM0Q0pveXAxd2htVmN5ZVN1TThJbktRQmlNTHo3NkxNVktfRGZ4SzJQcjlFcTJNZEFPMUZ5eVdTazZWVGx0Zk82MU9pRXFFSng1U1diU2QzLV9MY2E4WQ?oc=5" target="_blank" rel="noopener noreferrer">Pix terá novas regras de segurança e BC busca disponibilizar devolução de valor enviado por engano</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">ICL Notícias</span>
+                    <span class="separador">•</span>
+                    <span class="data">Sex, 04 Dec 2026 20:23:02 GMT</span>
+                </div>
+                <p class="resumo">O Banco Central anunciou novas diretrizes de segurança para o Pix, incluindo mecanismos aprimorados para facilitar a devolução de valores transferidos incorretamente. As medidas buscam mitigar fraudes e aumentar a proteção aos usuários do sistema de pagamentos instantâneos.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMie0FVX3lxTE5rNXRaZTR5M3puNmxXazdUMDIwMFh0ZE9PallDdHM0Q0pveXAxd2htVmN5ZVN1TThJbktRQmlNTHo3NkxNVktfRGZ4SzJQcjlFcTJNZEFPMUZ5eVdTazZWVGx0Zk82MU9pRXFFSng1U1diU2QzLV9MY2E4WQ?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMi1wFBVV95cUxORUpPZ1RyYlk3NHNkMGNFemZ3RW1ocE5LWnI4YUVpV1JOaXJCYmZiTmhyNENkdHRtTEwwSlFhamdtNkxQZ2pwRk5NRldEMnB6M1ZWVmdqVXpUQTIyRGZGd1BPc1VacmRIc09oZ3c2ZkcwVFd3UWEzQlJwRXlqTU9QRk9FSEFWaTRqaVpDaDA2VTVPZVE4QUM2VzBfQmswR1A2YWJ5dVlyNWp4SmtlaUkyUE4tV2hYbU9MOUwwUUo0eWtCUHRTcXpEb291V3RIMFhTYUJkM3dKa9IB3AFBVV95cUxNcTlUV2tLOFpwNHFpU1NtVXN3VjU4ZThOemc2QVJZbzRJY3BxY1I1VHR4blg5RnJxQTIzOWM3dUdNcTkxRElXZmM5aDB4TTZfeG5JX1NUR3FqTW1jdXpoNDluZUduSUpHTnltN0VhU0dWc0VQUUxCbzlNTnoxNmx4VUFUZ0hGaU5IV3hDSXUzdmNqWVNYRXNQWk1YM0pNQWRqUk83M3VzSmJVcEpmRUQ4aDRBaEFFc2l0WnVpb2NOeExZdnZIRXd6OTVUa01zc3RwN21nQXVKZlROOW03?oc=5" target="_blank" rel="noopener noreferrer">Estudo aponta saltos atípicos no Pix em 66 cidades da Amazônia Legal; 27 têm sinais de facções</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Diário de São Paulo</span>
+                    <span class="separador">•</span>
+                    <span class="data">Qui, 03 Dec 2026 11:52:12 GMT</span>
+                </div>
+                <p class="resumo">Levantamento identifica movimentações atípicas via Pix em municípios da Amazônia Legal, apontando possíveis conexões com atividades de facções criminosas. A análise reforça a necessidade de monitoramento e prevenção a fraudes e ilícitos financeiros.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMi1wFBVV95cUxORUpPZ1RyYlk3NHNkMGNFemZ3RW1ocE5LWnI4YUVpV1JOaXJCYmZiTmhyNENkdHRtTEwwSlFhamdtNkxQZ2pwRk5NRldEMnB6M1ZWVmdqVXpUQTIyRGZGd1BPc1VacmRIc09oZ3c2ZkcwVFd3UWEzQlJwRXlqTU9QRk9FSEFWaTRqaVpDaDA2VTVPZVE4QUM2VzBfQmswR1A2YWJ5dVlyNWp4SmtlaUkyUE4tV2hYbU9MOUwwUUo0eWtCUHRTcXpEb291V3RIMFhTYUJkM3dKa9IB3AFBVV95cUxNcTlUV2tLOFpwNHFpU1NtVXN3VjU4ZThOemc2QVJZbzRJY3BxY1I1VHR4blg5RnJxQTIzOWM3dUdNcTkxRElXZmM5aDB4TTZfeG5JX1NUR3FqTW1jdXpoNDluZUduSUpHTnltN0VhU0dWc0VQUUxCbzlNTnoxNmx4VUFUZ0hGaU5IV3hDSXUzdmNqWVNYRXNQWk1YM0pNQWRqUk83M3VzSmJVcEpmRUQ4aDRBaEFFc2l0WnVpb2NOeExZdnZIRXd6OTVUa01zc3RwN21nQXVKZlROOW03?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+        </section>
+        </main>
+
+            <footer class="rodape-pagina">Monitoramento automatizado de imprensa • Abecs</footer>
+        </div>
+    </div>
+</body>
+</html>
