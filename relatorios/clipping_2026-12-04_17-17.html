@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clipping Executivo — Abecs</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f4f7f5;
+            color: #575756;
+            margin: 0;
+            padding: 28px 16px;
+            line-height: 1.65;
+        }
+        .layout-geral {
+            max-width: 1180px;
+            margin: 0 auto;
+            display: flex;
+            gap: 24px;
+            align-items: flex-start;
+        }
+        .sidebar {
+            width: 280px;
+            flex-shrink: 0;
+            position: sticky;
+            top: 24px;
+            max-height: calc(100vh - 48px);
+            overflow-y: auto;
+            background-color: #ffffff;
+            border: 1px solid #dfe6e2;
+            border-top: 4px solid #225334;
+            border-radius: 10px;
+            padding: 18px;
+        }
+        .sidebar-titulo {
+            margin: 0 0 12px 0;
+            font-size: 15px;
+            font-weight: 700;
+            color: #225334;
+            border-bottom: 1px solid #dfe6e2;
+            padding-bottom: 8px;
+        }
+        .grupo-ano > summary,
+        .grupo-mes > summary,
+        .grupo-dia > summary {
+            cursor: pointer;
+            list-style: none;
+            user-select: none;
+        }
+        .rotulo-ano {
+            font-weight: 700;
+            font-size: 14px;
+            color: #225334;
+            padding: 6px 4px;
+        }
+        .conteudo-ano {
+            padding-left: 10px;
+            border-left: 2px solid #dfe6e2;
+            margin-bottom: 8px;
+        }
+        .rotulo-mes {
+            font-weight: 700;
+            font-size: 13px;
+            color: #047c46;
+            padding: 5px 4px;
+        }
+        .conteudo-mes {
+            padding-left: 10px;
+            margin-bottom: 6px;
+        }
+        .rotulo-dia {
+            font-weight: 600;
+            font-size: 12.5px;
+            color: #575756;
+            padding: 4px 2px;
+        }
+        .lista-edicoes {
+            padding-left: 10px;
+            margin: 4px 0 8px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .link-edicao {
+            font-size: 12px;
+            color: #575756;
+            text-decoration: none;
+            padding: 4px 8px;
+            border-radius: 5px;
+            background-color: #f8faf9;
+        }
+        .link-edicao:hover,
+        .link-edicao.ativo {
+            background-color: #ffde0c;
+            color: #225334;
+            font-weight: 700;
+        }
+        .qtd-mini {
+            opacity: 0.8;
+        }
+        .conteudo-principal {
+            flex: 1;
+            min-width: 0;
+        }
+        .cabecalho {
+            background-color: #ffffff;
+            border: 1px solid #dfe6e2;
+            border-top: 5px solid #047c46;
+            border-radius: 10px;
+            padding: 24px 28px;
+            margin-bottom: 18px;
+        }
+        .barra-logo {
+            margin-bottom: 14px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #ffde0c;
+        }
+        .cabecalho h1 {
+            margin: 0 0 6px 0;
+            font-size: 21px;
+            font-weight: 700;
+            line-height: 1.35;
+            color: #225334;
+        }
+        .subtitulo {
+            margin: 0;
+            font-size: 13px;
+            color: #575756;
+        }
+        .aviso-topo {
+            font-size: 12.5px;
+            background-color: #ffffff;
+            border: 1px solid #dfe6e2;
+            border-left: 4px solid #9c9b52;
+            border-radius: 8px;
+            padding: 10px 16px;
+            margin-bottom: 24px;
+        }
+        .aviso-topo a {
+            color: #047c46;
+            font-weight: 700;
+            text-decoration: none;
+        }
+        .bloco-tema {
+            margin-bottom: 32px;
+        }
+        .bloco-cabecalho {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 2px solid #047c46;
+            padding-bottom: 8px;
+            margin-bottom: 18px;
+        }
+        .bloco-cabecalho h2 {
+            margin: 0;
+            font-size: 18px;
+            color: #225334;
+        }
+        .card {
+            background-color: #ffffff;
+            border: 1px solid #dfe6e2;
+            border-left: 5px solid #047c46;
+            border-radius: 8px;
+            padding: 20px 24px;
+            margin-bottom: 18px;
+        }
+        .manchete {
+            margin: 0 0 8px 0;
+            font-size: 17px;
+            font-weight: 700;
+            line-height: 1.42;
+        }
+        .manchete a {
+            color: #225334;
+            text-decoration: none;
+        }
+        .meta-linha {
+            font-size: 12.5px;
+            color: #575756;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+        .veiculo {
+            font-weight: 700;
+            color: #047c46;
+        }
+        .separador {
+            color: #9c9b52;
+            margin: 0 6px;
+        }
+        .resumo {
+            margin: 0 0 14px 0;
+            font-size: 14px;
+            line-height: 1.68;
+            color: #575756;
+        }
+        .card-rodape {
+            padding-top: 10px;
+            border-top: 1px solid #dfe6e2;
+        }
+        .link-materia {
+            font-size: 13px;
+            font-weight: 700;
+            color: #047c46;
+            text-decoration: none;
+        }
+        .vazio {
+            background-color: #ffffff;
+            border: 1px solid #dfe6e2;
+            border-radius: 8px;
+            padding: 28px;
+            text-align: center;
+            color: #575756;
+        }
+        .rodape-pagina {
+            margin-top: 28px;
+            padding-top: 14px;
+            border-top: 1px solid #dfe6e2;
+            text-align: center;
+            font-size: 12px;
+            color: #575756;
+        }
+        @media (max-width: 900px) {
+            .layout-geral {
+                flex-direction: column;
+            }
+            .sidebar {
+                position: static;
+                max-height: none;
+                overflow-y: visible;
+                width: 100%;
+                box-sizing: border-box;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="layout-geral">
+        <aside class="sidebar">
+            <h2 class="sidebar-titulo">Histórico de Edições</h2>
+            
+        <details class="grupo-ano" open>
+            <summary class="rotulo-ano">2026</summary>
+            <div class="conteudo-ano">
+                
+            <details class="grupo-mes" open>
+                <summary class="rotulo-mes">12 - Dezembro</summary>
+                <div class="conteudo-mes">
+                    
+                <details class="grupo-dia" open>
+                    <summary class="rotulo-dia">04/12/2026</summary>
+                    <div class="lista-edicoes">
+                        <a class="link-edicao ativo" href="clipping_2026-12-04_17-17.html">Edição 17:17 <span class="qtd-mini">(37)</span></a><a class="link-edicao" href="clipping_2026-12-04_17-14.html">Edição 17:14 <span class="qtd-mini">(33)</span></a>
+                    </div>
+                </details>
+                
+                <details class="grupo-dia" open>
+                    <summary class="rotulo-dia">02/12/2026</summary>
+                    <div class="lista-edicoes">
+                        <a class="link-edicao" href="clipping_2026-12-02_17-07.html">Edição 17:07 <span class="qtd-mini">(4)</span></a><a class="link-edicao" href="clipping_2026-12-02_15-25.html">Edição 15:25 <span class="qtd-mini">(63)</span></a>
+                    </div>
+                </details>
+                
+                <details class="grupo-dia" open>
+                    <summary class="rotulo-dia">01/12/2026</summary>
+                    <div class="lista-edicoes">
+                        <a class="link-edicao" href="clipping_2026-12-01_09-11.html">Edição 09:11 <span class="qtd-mini">(26)</span></a>
+                    </div>
+                </details>
+                
+                </div>
+            </details>
+            
+            <details class="grupo-mes" open>
+                <summary class="rotulo-mes">11 - Novembro</summary>
+                <div class="conteudo-mes">
+                    
+                <details class="grupo-dia" open>
+                    <summary class="rotulo-dia">30/11/2026</summary>
+                    <div class="lista-edicoes">
+                        <a class="link-edicao" href="clipping_2026-11-30_16-59.html">Edição 16:59 <span class="qtd-mini">(7)</span></a><a class="link-edicao" href="clipping_2026-11-30_16-16.html">Edição 16:16 <span class="qtd-mini">(6)</span></a><a class="link-edicao" href="clipping_2026-11-30_15-44.html">Edição 15:44 <span class="qtd-mini">(7)</span></a><a class="link-edicao" href="clipping_2026-11-30_15-28.html">Edição 15:28 <span class="qtd-mini">(21)</span></a><a class="link-edicao" href="clipping_2026-11-30_15-05.html">Edição 15:05 <span class="qtd-mini">(80)</span></a><a class="link-edicao" href="clipping_2026-11-30_14-40.html">Edição 14:40 <span class="qtd-mini">(2)</span></a><a class="link-edicao" href="clipping_2026-11-30_13-15.html">Edição 13:15 <span class="qtd-mini">(10)</span></a><a class="link-edicao" href="clipping_2026-11-30_11-13.html">Edição 11:13 <span class="qtd-mini">(40)</span></a>
+                    </div>
+                </details>
+                
+                </div>
+            </details>
+            
+            </div>
+        </details>
+        
+        </aside>
+
+        <div class="conteudo-principal">
+            <header class="cabecalho">
+                <div class="barra-logo"><img src="assets/logo_abecs.png" alt="Logo Abecs" style="height: 42px; width: auto; display: block;" /></div>
+                <h1>Clipping Abecs</h1>
+                <p class="subtitulo">Gerado em 04/12/2026 às 17:17</p>
+            </header>
+
+            <div class="aviso-topo"><a href="index.html">Ir para a edição mais recente</a></div>
+
+            <main>
+        <section class="bloco-tema">
+            <div class="bloco-cabecalho">
+                <h2>Meios de pagamento</h2>
+            </div>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/financas/2026/12/bc-liquida-instituicoes-de-grupo-que-fornece-infraestrutura-financeira-para-casas-bahia-e-mercado-pago.shtml" target="_blank" rel="noopener noreferrer">BC liquida instituições de grupo que prestava serviços a Casas Bahia e Mercado Pago</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Folha de S.Paulo</span>
+                    <span class="separador">•</span>
+                    <span class="data">04 Dec 2026 11:25:00 -0300</span>
+                </div>
+                <p class="resumo">O Banco Central decretou a liquidação de instituições financeiras pertencentes a um grupo que fornecia infraestrutura para grandes empresas do varejo e de pagamentos. A medida impacta a operação de arranjos e serviços terceirizados no ecossistema.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/financas/2026/12/bc-liquida-instituicoes-de-grupo-que-fornece-infraestrutura-financeira-para-casas-bahia-e-mercado-pago.shtml" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/rede-busca-ampliar-credito-e-reduzir-juros-para-mulheres-empreendedoras.shtml" target="_blank" rel="noopener noreferrer">Rede busca ampliar crédito e reduzir juros para mulheres empreendedoras</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Folha de S.Paulo</span>
+                    <span class="separador">•</span>
+                    <span class="data">03 Dec 2026 04:00:00 -0300</span>
+                </div>
+                <p class="resumo">A adquirente Rede anuncia iniciativas voltadas para facilitar o acesso ao crédito e reduzir taxas de juros para negócios liderados por mulheres. A medida visa fomentar o empreendedorismo feminino no ecossistema de pagamentos.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/rede-busca-ampliar-credito-e-reduzir-juros-para-mulheres-empreendedoras.shtml" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://g1.globo.com/politica/noticia/2026/12/03/estudo-identifica-alta-atipica-nas-transacoes-via-pix-em-66-cidades-da-amazonia-legal.ghtml" target="_blank" rel="noopener noreferrer">Estudo identifica alta atípica nas transações via PIX em 66 cidades da Amazônia Legal</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">G1 Economia</span>
+                    <span class="separador">•</span>
+                    <span class="data">Qui, 03 Dec 2026 11:00:08 -0000</span>
+                </div>
+                <p class="resumo">Pesquisa aponta crescimento fora do padrão nas operações com o Pix em dezenas de municípios da região da Amazônia Legal. O levantamento destaca o avanço dos pagamentos instantâneos na localidade.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://g1.globo.com/politica/noticia/2026/12/03/estudo-identifica-alta-atipica-nas-transacoes-via-pix-em-66-cidades-da-amazonia-legal.ghtml" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMi4AFBVV95cUxNUzdDZnQtTXNOa3E2eVMwbV9xeFluWHlBVmJxRWlkcHU0OWkyQ3hqRFBOSTdfSkh0TWstbFU3QWpBNnpocGgwOHd0NVpxWXJCQTR5UzItbEFIY2N6Zmdib2Q5cXhwM3dzZUluamhWTE5RRF9lX2FvRkpDd29WVm9yM2hsTk1YWE5uRUxKQW9abGtpaVBUc3lhZXFfb0xXaERPNDZyMnQ5Y0dUcDdfZVd2QUxPMzlBWkJRWW85ejBTWWlDWDNKVWdhaVRob1h1aEFPWm9PVXdtVE84VWNLMnVhTtIB4AFBVV95cUxNUzdDZnQtTXNOa3E2eVMwbV9xeFluWHlBVmJxRWlkcHU0OWkyQ3hqRFBOSTdfSkh0TWstbFU3QWpBNnpocGgwOHd0NVpxWXJCQTR5UzItbEFIY2N6Zmdib2Q5cXhwM3dzZUluamhWTE5RRF9lX2FvRkpDd29WVm9yM2hsTk1YWE5uRUxKQW9abGtpaVBUc3lhZXFfb0xXaERPNDZyMnQ5Y0dUcDdfZVd2QUxPMzlBWkJRWW85ejBTWWlDWDNKVWdhaVRob1h1aEFPWm9PVXdtVE84VWNLMnVhTg?oc=5" target="_blank" rel="noopener noreferrer">Entenda novas regras do rotativo do cartão de crédito</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">G1</span>
+                    <span class="separador">•</span>
+                    <span class="data">Sex, 04 Dec 2026 18:10:41 GMT</span>
+                </div>
+                <p class="resumo">A matéria explica as mudanças recentes e o funcionamento das regras aplicadas ao crédito rotativo do cartão de crédito. A abordagem traz esclarecimentos importantes sobre o impacto para os consumidores no uso dessa modalidade.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMi4AFBVV95cUxNUzdDZnQtTXNOa3E2eVMwbV9xeFluWHlBVmJxRWlkcHU0OWkyQ3hqRFBOSTdfSkh0TWstbFU3QWpBNnpocGgwOHd0NVpxWXJCQTR5UzItbEFIY2N6Zmdib2Q5cXhwM3dzZUluamhWTE5RRF9lX2FvRkpDd29WVm9yM2hsTk1YWE5uRUxKQW9abGtpaVBUc3lhZXFfb0xXaERPNDZyMnQ5Y0dUcDdfZVd2QUxPMzlBWkJRWW85ejBTWWlDWDNKVWdhaVRob1h1aEFPWm9PVXdtVE84VWNLMnVhTtIB4AFBVV95cUxNUzdDZnQtTXNOa3E2eVMwbV9xeFluWHlBVmJxRWlkcHU0OWkyQ3hqRFBOSTdfSkh0TWstbFU3QWpBNnpocGgwOHd0NVpxWXJCQTR5UzItbEFIY2N6Zmdib2Q5cXhwM3dzZUluamhWTE5RRF9lX2FvRkpDd29WVm9yM2hsTk1YWE5uRUxKQW9abGtpaVBUc3lhZXFfb0xXaERPNDZyMnQ5Y0dUcDdfZVd2QUxPMzlBWkJRWW85ejBTWWlDWDNKVWdhaVRob1h1aEFPWm9PVXdtVE84VWNLMnVhTg?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMi9AFBVV95cUxQdlRMSWFzalI4R0U4ZHMxdDVSX2Z1SzJLQ3ZfUnl4S0xMZzd3S3UyMmxxN3JRcjNGWWJWaTJ0VENZSEpUSVBVeUl0cEtoeFE1WXZZS0twclc3ODR5SXNhSF9kNnBzXzZteGVDUVVsR0FpeDJONnNrWm4wbUJLT1Y5R3RpanFrZjNiTWdFRWw5eTJUSGVYd0pBVjMySGNjZlJEUjR2eFZNNndoNWRmR2RBQlpDa2pYRDNEVXd4d1VtT3ZBUHc5R1hNUFQzdXU0c0Z1TnN0aWJDWnFBU0xyWW95V3BYMDhHUmhnX05xaUlCOEJBUjc3?oc=5" target="_blank" rel="noopener noreferrer">Visa avança na briga pela alta renda no País com nova bandeira e acesso à academia a clientes</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">UOL Economia</span>
+                    <span class="separador">•</span>
+                    <span class="data">Qua, 02 Dec 2026 21:10:00 GMT</span>
+                </div>
+                <p class="resumo">A Visa anunciou estratégias e benefícios voltados para o segmento de alta renda no Brasil, incluindo novas modalidades de cartões e parcerias em serviços. O movimento intensifica a competitividade no mercado de emissores e bandeiras.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMi9AFBVV95cUxQdlRMSWFzalI4R0U4ZHMxdDVSX2Z1SzJLQ3ZfUnl4S0xMZzd3S3UyMmxxN3JRcjNGWWJWaTJ0VENZSEpUSVBVeUl0cEtoeFE1WXZZS0twclc3ODR5SXNhSF9kNnBzXzZteGVDUVVsR0FpeDJONnNrWm4wbUJLT1Y5R3RpanFrZjNiTWdFRWw5eTJUSGVYd0pBVjMySGNjZlJEUjR2eFZNNndoNWRmR2RBQlpDa2pYRDNEVXd4d1VtT3ZBUHc5R1hNUFQzdXU0c0Z1TnN0aWJDWnFBU0xyWW95V3BYMDhHUmhnX05xaUlCOEJBUjc3?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMi0AFBVV95cUxOMXVoMWdoVTBNLVVSOXdPZVllYXlSNm1CZEl1R0p5bUNHOG1ZM3lLdzF3bGdYTWV5SlBDak03dUpkdG1GeDVyTUJid0pqQXp6RjQtYUcweEhtakUyeDZtdFhDUzZKcWJiVG4wYk5nYm5HbHZFQmIxTV9UeEpMdURfOXRpTmQxMDExWFBUS2JsV2xpc3BjNUxmTVhOUU5GWlpzdDNnQUVCTS1tQnIyOWZZSC1pdE1feWp3Wmp3Q0JOX2FOeEdrc3NvbGkwNVZVaUxV0gHfAUFVX3lxTFBrZDRWZzVLZER0bzRwQWhuc1hUbE83Yzlwbzl1SjRvLXk2TUxxc1hLbDA0RFRhLWs3Q0tNVlNhYmlXUWw5RG12eEMwX0FNWnBXYW1tUUtiTTQ3RUlTcThQTlMxQXpHVnQzY1VwUG84WE1zbVdLZFhDTHVWVkNlOGtyOFluTGtzdmdST2NiSmhxRTB0YzA4MXRVNDRncU9qMGd1VG4wY3E2VTEwaE9LbVFXQzNWYUpONm1wSDB6ZGtqSDlTNVdTUFZONUJFUEJPbGg5b3FWbmh2LTVHaXkxVnM?oc=5" target="_blank" rel="noopener noreferrer">Número de processos de mecanismo de devolução do Pix mais que dobra em 2026, aponta pesquisa</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Valor Econômico</span>
+                    <span class="separador">•</span>
+                    <span class="data">Sex, 04 Dec 2026 10:00:01 GMT</span>
+                </div>
+                <p class="resumo">Pesquisa recente indica um crescimento expressivo superior a 100% nos acionamentos do mecanismo de devolução do Pix ao longo de 2026. O levantamento reflete o uso da ferramenta e a prevenção a fraudes no sistema de pagamentos.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMi0AFBVV95cUxOMXVoMWdoVTBNLVVSOXdPZVllYXlSNm1CZEl1R0p5bUNHOG1ZM3lLdzF3bGdYTWV5SlBDak03dUpkdG1GeDVyTUJid0pqQXp6RjQtYUcweEhtakUyeDZtdFhDUzZKcWJiVG4wYk5nYm5HbHZFQmIxTV9UeEpMdURfOXRpTmQxMDExWFBUS2JsV2xpc3BjNUxmTVhOUU5GWlpzdDNnQUVCTS1tQnIyOWZZSC1pdE1feWp3Wmp3Q0JOX2FOeEdrc3NvbGkwNVZVaUxV0gHfAUFVX3lxTFBrZDRWZzVLZER0bzRwQWhuc1hUbE83Yzlwbzl1SjRvLXk2TUxxc1hLbDA0RFRhLWs3Q0tNVlNhYmlXUWw5RG12eEMwX0FNWnBXYW1tUUtiTTQ3RUlTcThQTlMxQXpHVnQzY1VwUG84WE1zbVdLZFhDTHVWVkNlOGtyOFluTGtzdmdST2NiSmhxRTB0YzA4MXRVNDRncU9qMGd1VG4wY3E2VTEwaE9LbVFXQzNWYUpONm1wSDB6ZGtqSDlTNVdTUFZONUJFUEJPbGg5b3FWbmh2LTVHaXkxVnM?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMi1wFBVV95cUxPcGxIQlVncUt5YV9RYTJmRjNwNnNEb0Q0U3JMSkdlUS1LU2N0TEJUTTlZMHZQQ3lLdnFkaThGcXdadUxPTnNXVHBWZ1VtX3F0RXlOX01ZbGNfeXQyVTZmdTR5WUhjeTdRZ2VjYlJiWHl6WFVIVkMyM0xWQTh2eERMalhMd2VId1JEejY2LWZqZjA2LXZDQjRULXVFQTBpaUhSWWdYZHRpbnM2Z3EzWTR6MlpFZ0VmdExCT0hGeThzcmpWLUhfTG5zUzZYS0tUV0xXRGIxeEx4ONIB5gFBVV95cUxQTER2aVpVR0J4QzhxdmVfblJ4OVlRcjdBNHp3ZXIzUXdfYWZXSklHYWphNTdQT2tZeEJhVlp0dlBVVG9Xd0diREp1UExZX2tkcE1iRWNpMnE5bTk4X0hBVnBISFdTRGc2OWFLWHlDbklzZ3JnT0RJV0hHYzRMb1B5MHc5ZGNXc2FjVjhVZjRIREFveHZqNXJzdEVxcEQtTjlBS05zU0M2dDZ2TmJDRTBibi1iankzZUFxRW9DMDBaaHJ2RUFSZFM2SE1iV2psX25yVjdBbFFENVdUTW9RVGR5VlNHdkdwdw?oc=5" target="_blank" rel="noopener noreferrer">Estudo identifica alta atípica nas transações via PIX em 66 cidades da Amazônia Legal</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">G1</span>
+                    <span class="separador">•</span>
+                    <span class="data">Qui, 03 Dec 2026 11:00:08 GMT</span>
+                </div>
+                <p class="resumo">Análise econômica e de meios de pagamento aponta um crescimento atípico no volume de transações financeiras instantâneas por Pix em dezenas de municípios da região norte. O fenômeno mobiliza observadores do mercado financeiro e reguladores.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMi1wFBVV95cUxPcGxIQlVncUt5YV9RYTJmRjNwNnNEb0Q0U3JMSkdlUS1LU2N0TEJUTTlZMHZQQ3lLdnFkaThGcXdadUxPTnNXVHBWZ1VtX3F0RXlOX01ZbGNfeXQyVTZmdTR5WUhjeTdRZ2VjYlJiWHl6WFVIVkMyM0xWQTh2eERMalhMd2VId1JEejY2LWZqZjA2LXZDQjRULXVFQTBpaUhSWWdYZHRpbnM2Z3EzWTR6MlpFZ0VmdExCT0hGeThzcmpWLUhfTG5zUzZYS0tUV0xXRGIxeEx4ONIB5gFBVV95cUxQTER2aVpVR0J4QzhxdmVfblJ4OVlRcjdBNHp3ZXIzUXdfYWZXSklHYWphNTdQT2tZeEJhVlp0dlBVVG9Xd0diREp1UExZX2tkcE1iRWNpMnE5bTk4X0hBVnBISFdTRGc2OWFLWHlDbklzZ3JnT0RJV0hHYzRMb1B5MHc5ZGNXc2FjVjhVZjRIREFveHZqNXJzdEVxcEQtTjlBS05zU0M2dDZ2TmJDRTBibi1iankzZUFxRW9DMDBaaHJ2RUFSZFM2SE1iV2psX25yVjdBbFFENVdUTW9RVGR5VlNHdkdwdw?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMiwgFBVV95cUxObE1valNxU2JwRGtWSzA0b1pkQjk2bFZ5ekhzUWhiUTUzeEpxLXJsWUJDbTFmZ21zR1NQS1MwenhIUjNZNFoyNno5NDdnVGFZVnEtQkF4V3F1MktGc2xhbWw1UkdSVTh6ZGZvTUJFb3hzRWNkQ2tCdnNiN21vX1ZDbzBzbElicUhVTWRia291dTZzSHprbi1MSHBheUo2NTlweWVCd3pLQWstVEdnaHVtNGFyODJEdVRuY3BQeVJlYkkyZ9IBwgFBVV95cUxObE1valNxU2JwRGtWSzA0b1pkQjk2bFZ5ekhzUWhiUTUzeEpxLXJsWUJDbTFmZ21zR1NQS1MwenhIUjNZNFoyNno5NDdnVGFZVnEtQkF4V3F1MktGc2xhbWw1UkdSVTh6ZGZvTUJFb3hzRWNkQ2tCdnNiN21vX1ZDbzBzbElicUhVTWRia291dTZzSHprbi1MSHBheUo2NTlweWVCd3pLQWstVEdnaHVtNGFyODJEdVRuY3BQeVJlYkkyZw?oc=5" target="_blank" rel="noopener noreferrer">Conheça as novas regras do PIX</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">G1</span>
+                    <span class="separador">•</span>
+                    <span class="data">Qui, 03 Dec 2026 17:53:37 GMT</span>
+                </div>
+                <p class="resumo">Detalhes sobre as atualizações regulatórias e operacionais implementadas pelo Banco Central para o sistema de pagamentos instantâneos.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMiwgFBVV95cUxObE1valNxU2JwRGtWSzA0b1pkQjk2bFZ5ekhzUWhiUTUzeEpxLXJsWUJDbTFmZ21zR1NQS1MwenhIUjNZNFoyNno5NDdnVGFZVnEtQkF4V3F1MktGc2xhbWw1UkdSVTh6ZGZvTUJFb3hzRWNkQ2tCdnNiN21vX1ZDbzBzbElicUhVTWRia291dTZzSHprbi1MSHBheUo2NTlweWVCd3pLQWstVEdnaHVtNGFyODJEdVRuY3BQeVJlYkkyZ9IBwgFBVV95cUxObE1valNxU2JwRGtWSzA0b1pkQjk2bFZ5ekhzUWhiUTUzeEpxLXJsWUJDbTFmZ21zR1NQS1MwenhIUjNZNFoyNno5NDdnVGFZVnEtQkF4V3F1MktGc2xhbWw1UkdSVTh6ZGZvTUJFb3hzRWNkQ2tCdnNiN21vX1ZDbzBzbElicUhVTWRia291dTZzSHprbi1MSHBheUo2NTlweWVCd3pLQWstVEdnaHVtNGFyODJEdVRuY3BQeVJlYkkyZw?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMifkFVX3lxTE1OR3R6aHlwZDFvTlg5QUZOcnN3YVRlU2REdDhWLWJwY2htOGtoRUJBR2xMREc1ckxnU2Z2ZnVWd0FYSng1eGJIWFQwV09XNjRnSTZIV3F5STU0dlk1UndjMXk1RkZUb0ZaMEsxU0NCWWtITnNkTU9VX1llUzgyZw?oc=5" target="_blank" rel="noopener noreferrer">Visa é eleita a melhor bandeira do Prêmio PP 2026</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Passageiro de Primeira</span>
+                    <span class="separador">•</span>
+                    <span class="data">Sex, 04 Dec 2026 06:29:01 GMT</span>
+                </div>
+                <p class="resumo">A Visa foi reconhecida como a melhor bandeira de cartões na edição de 2026 do Prêmio PP. A premiação destaca os principais players do setor de pagamentos e benefícios.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMifkFVX3lxTE1OR3R6aHlwZDFvTlg5QUZOcnN3YVRlU2REdDhWLWJwY2htOGtoRUJBR2xMREc1ckxnU2Z2ZnVWd0FYSng1eGJIWFQwV09XNjRnSTZIV3F5STU0dlk1UndjMXk1RkZUb0ZaMEsxU0NCWWtITnNkTU9VX1llUzgyZw?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMigAFBVV95cUxPek14UlBfZVZrV2kydDVDdU9sSzNyU3VJZ0x0QmhzUGdkOWZ1SXFmdFhab3EwQVlDZkpaYkZwWlc0Tm1PdkpMemhUeGgyR0xsTUwxU2pmVzFJSUVvMmFHZFhoLXhYTWJPMDlCZmRkRTVPdEFkZ1UzRFowdjVRdGk0Uw?oc=5" target="_blank" rel="noopener noreferrer">FAME aumenta em 30% recompras com link de pagamento da Cielo</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Mobile Time</span>
+                    <span class="separador">•</span>
+                    <span class="data">Qua, 02 Dec 2026 20:36:08 GMT</span>
+                </div>
+                <p class="resumo">A utilização de soluções de pagamento digital da Cielo resultou em um crescimento expressivo nas recompras da FAME. A ferramenta otimiza a conversão de vendas no e-commerce.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMigAFBVV95cUxPek14UlBfZVZrV2kydDVDdU9sSzNyU3VJZ0x0QmhzUGdkOWZ1SXFmdFhab3EwQVlDZkpaYkZwWlc0Tm1PdkpMemhUeGgyR0xsTUwxU2pmVzFJSUVvMmFHZFhoLXhYTWJPMDlCZmRkRTVPdEFkZ1UzRFowdjVRdGk0Uw?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMiogFBVV95cUxQY2FDMW1ZZy1yMkRaTG9RNmNQTzdVLWxRbU1SRDRDeG1SWmU0N0JTRHZ3UTFwRWpsQ3lKVGdhd28zY21RczJGU2g5bHFZSmUyYi1NNnB3QS1qX0FMRWFqZFdyZzJHTF9fSE1TWGRpVk9jQnVleFdPdkZfZXp5Z1piX1BFdzBtYVFxM3hZVnczX3J1cTNTcTFkRE9aekcyMllTU3c?oc=5" target="_blank" rel="noopener noreferrer">O que o Vale do Silício ainda pergunta, o Pix já respondeu</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Finsiders Brasil</span>
+                    <span class="separador">•</span>
+                    <span class="data">Sex, 04 Dec 2026 11:28:00 GMT</span>
+                </div>
+                <p class="resumo">Análise destaca o impacto e o sucesso internacional do Pix como sistema de pagamentos instantâneos robusto e inovador. O modelo brasileiro serve de referência global.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMiogFBVV95cUxQY2FDMW1ZZy1yMkRaTG9RNmNQTzdVLWxRbU1SRDRDeG1SWmU0N0JTRHZ3UTFwRWpsQ3lKVGdhd28zY21RczJGU2g5bHFZSmUyYi1NNnB3QS1qX0FMRWFqZFdyZzJHTF9fSE1TWGRpVk9jQnVleFdPdkZfZXp5Z1piX1BFdzBtYVFxM3hZVnczX3J1cTNTcTFkRE9aekcyMllTU3c?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMinwFBVV95cUxNZjI1U1FHUm44MkZUcVFaaEJGeWd4Y1JBN3VTaVdrcnVLX1F3NFBvX1NyYXFObFB6NWZjeXVtNXJ1R2p6dzkyTXRETDdPbnlIdkF0Nno4Y2xoYTQ0U3laTFd6bHhESUpvY2Q1MlZaM1lxMUdvV0NTb3NmaVlJRDNUM1N3WjVTUXotQk1aVUx1elFnbTR5V1B5aHB1TnJHamM?oc=5" target="_blank" rel="noopener noreferrer">Pix já é responsável por 55,2% de transações de pagamento no Brasil</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Monitor Mercantil</span>
+                    <span class="separador">•</span>
+                    <span class="data">Sex, 04 Dec 2026 15:13:16 GMT</span>
+                </div>
+                <p class="resumo">Levantamento aponta que o Pix consolidou sua liderança nos meios de pagamento do país, alcançando mais de 55% das transações totais.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMinwFBVV95cUxNZjI1U1FHUm44MkZUcVFaaEJGeWd4Y1JBN3VTaVdrcnVLX1F3NFBvX1NyYXFObFB6NWZjeXVtNXJ1R2p6dzkyTXRETDdPbnlIdkF0Nno4Y2xoYTQ0U3laTFd6bHhESUpvY2Q1MlZaM1lxMUdvV0NTb3NmaVlJRDNUM1N3WjVTUXotQk1aVUx1elFnbTR5V1B5aHB1TnJHamM?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMifkFVX3lxTFB6QnBrMjJ3aldESC16Y2V6ZHI0TVpmMFllbUZxdVJ2TFZfZDg2Z1N0Z3p0eXZzUTFtcFJRTUdJVU9GckgyeDU5czZ3clJRV3ZJVktPT0dGZlZMSmRUTkg4VW9tVU9zUk00RkpSVzBoR0xVMFNCLTdndDhFdjZXdw?oc=5" target="_blank" rel="noopener noreferrer">Recebeu um Pix errado? Saiba como devolver e evitar juros</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">ND Mais</span>
+                    <span class="separador">•</span>
+                    <span class="data">Sex, 04 Dec 2026 17:48:53 GMT</span>
+                </div>
+                <p class="resumo">Orientações sobre os procedimentos corretos para a devolução de transferências via Pix recebidas por engano. A matéria detalha os cuidados necessários no uso do sistema de pagamentos instantâneos.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMifkFVX3lxTFB6QnBrMjJ3aldESC16Y2V6ZHI0TVpmMFllbUZxdVJ2TFZfZDg2Z1N0Z3p0eXZzUTFtcFJRTUdJVU9GckgyeDU5czZ3clJRV3ZJVktPT0dGZlZMSmRUTkg4VW9tVU9zUk00RkpSVzBoR0xVMFNCLTdndDhFdjZXdw?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMiogFBVV95cUxOeDU4bWxJcVBVeW9CQXhuOW94a1B2TnNzXzl3b3lDT21mUkxHUm96bThBbFVRRk9IQmQ1dXRzc1AzUVVlTExHblhRMW1IdVhVQ1YxQk1FNXBrcENiWGRPd3A0WUU3VWhud2V6VGZyMXF3TVh1TnR2ckVxUnRpQUs0cWRqYXVJNGMwOXppZWwxXzlHc2FWSWdZUVFMRW1DWVU0Z2c?oc=5" target="_blank" rel="noopener noreferrer">&#x27;Agentic banking&#x27; promete executar operações, mas esbarra em entraves do Open Finance</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Finsiders Brasil</span>
+                    <span class="separador">•</span>
+                    <span class="data">Qui, 03 Dec 2026 18:33:06 GMT</span>
+                </div>
+                <p class="resumo">A evolução do banking autônomo e baseado em agentes inteligentes enfrenta desafios técnicos e regulatórios relacionados à integração com o ecossistema do Open Finance. A discussão envolve a automação de transações e pagamentos no setor financeiro.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMiogFBVV95cUxOeDU4bWxJcVBVeW9CQXhuOW94a1B2TnNzXzl3b3lDT21mUkxHUm96bThBbFVRRk9IQmQ1dXRzc1AzUVVlTExHblhRMW1IdVhVQ1YxQk1FNXBrcENiWGRPd3A0WUU3VWhud2V6VGZyMXF3TVh1TnR2ckVxUnRpQUs0cWRqYXVJNGMwOXppZWwxXzlHc2FWSWdZUVFMRW1DWVU0Z2c?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMizwFBVV95cUxPejVMbExWOEJBSVVQX2Nfc1BRTHNyQ2RWZS1vV25HdzI4Tm8wQlA2aFhZajdrSnpkbGpSOTVRVTRGRWhHZGZweWZDaTg2NVQ3dFZkdGg4SmdIQmxpT0NqV08tUkpOV250NU9VNWtabFBvMTZIY1pzTnBRVE41bXJ4c1ZHdDczT3FBYUxid3pMV1NxbXkwMjdIOHRHeFBsSVFiQXFvNk8yZFJURzdTTTJBTDVsTTRfLUR2d3hyemNDMjEwT2Q1V2RSMTdZaG5oaWfSAd4BQVVfeXFMTXZXZ01kcmVkNW5HOXdwb3QtdDVHbm1lb2U1OHFNQjIzNkpVczU5ekZ3dFNWZHlTSHozLUNNdUk3N1YxMUNVWWJXak9BbUhiUllWQVhxdTNnb2NMZ3lwM0U0UC1welBnd2tSb0F1QmYwZnR2MDVOYkdrTTdiLTFBS3ZpUnN2SktnYjJ2ZnZqTXZSQUM3LTNrM2dLQ3ZieHhHcDRwQVdtZkJwWVJEdE5JMElvcUZCZ3UyaGFCQnozM2J5czI0YUNtbVNfcWFJUlpsNE1abXl2M2hTSklPc1FR?oc=5" target="_blank" rel="noopener noreferrer">Novo app do Cadastro Único ganha carteira digital e reforço antifraudes; veja</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">TechTudo</span>
+                    <span class="separador">•</span>
+                    <span class="data">Sex, 04 Dec 2026 13:16:41 GMT</span>
+                </div>
+                <p class="resumo">A nova versão do aplicativo do Cadastro Único foi atualizada com uma carteira digital integrada e novas ferramentas de segurança contra fraudes.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMizwFBVV95cUxPejVMbExWOEJBSVVQX2Nfc1BRTHNyQ2RWZS1vV25HdzI4Tm8wQlA2aFhZajdrSnpkbGpSOTVRVTRGRWhHZGZweWZDaTg2NVQ3dFZkdGg4SmdIQmxpT0NqV08tUkpOV250NU9VNWtabFBvMTZIY1pzTnBRVE41bXJ4c1ZHdDczT3FBYUxid3pMV1NxbXkwMjdIOHRHeFBsSVFiQXFvNk8yZFJURzdTTTJBTDVsTTRfLUR2d3hyemNDMjEwT2Q1V2RSMTdZaG5oaWfSAd4BQVVfeXFMTXZXZ01kcmVkNW5HOXdwb3QtdDVHbm1lb2U1OHFNQjIzNkpVczU5ekZ3dFNWZHlTSHozLUNNdUk3N1YxMUNVWWJXak9BbUhiUllWQVhxdTNnb2NMZ3lwM0U0UC1welBnd2tSb0F1QmYwZnR2MDVOYkdrTTdiLTFBS3ZpUnN2SktnYjJ2ZnZqTXZSQUM3LTNrM2dLQ3ZieHhHcDRwQVdtZkJwWVJEdE5JMElvcUZCZ3UyaGFCQnozM2J5czI0YUNtbVNfcWFJUlpsNE1abXl2M2hTSklPc1FR?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMi6gFBVV95cUxPaVBDWldpSU1ieXRXclB1WmxIX2JiTU5HV0VGbjhlWXJJLThZVzQyMlQ3dlk0bFB2U2swMUJpMWNGdFQ3OXV1RG9wRU1fMDRQd1lxNUdfclhQN2VDc1RvcGF4Q0V1NG52bUFLUEJhYlhUX09XeGNhUzNXTkxtV2hlNFlSQmNYZzFSSkJ2V2U0ZWNpaDdpNHV3WGlkMk5ld1RMYWpXTjNfVGpkdW9zSkExc1I2VnhkM0NRNlhZV2xaNXB2aXJBMWFXa3Biem1hT20tZjB4S3diaHN1VDFVUTlYb2ZDRTdpVzhkaFHSAeoBQVVfeXFMT2lQQ1pXaUlNYnl0V3JQdVpsSF9iYk1OR1dFRm44ZVlySS04WVc0MjJUN3ZZNGxQdlNrMDFCaTFjRnRUNzl1dURvcEVNXzA0UHdZcTVHX3JYUDdlQ3NUb3BheENFdTRudm1BS1BCYWJYVF9PV3hjYVMzV05MbVdoZTRZUkJjWGcxUkpCdldlNGVjaWg3aTR1d1hpZDJOZXdUTGFqV04zX1RqZHVvc0pBMXNSNlZ4ZDNDUTZYWVdsWjVwdmlyQTFhV2twYnptYU9tLWYweEt3YmhzdVQxVVE5WG9mQ0U3aVc4ZGhR?oc=5" target="_blank" rel="noopener noreferrer">Apple Wallet amplia funções e transforma o celular em uma carteira digital cada vez mais completa</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Diário de São Paulo</span>
+                    <span class="separador">•</span>
+                    <span class="data">Sex, 04 Dec 2026 11:00:00 GMT</span>
+                </div>
+                <p class="resumo">A Apple Wallet recebeu novas funcionalidades, expandindo o uso do smartphone como uma carteira digital abrangente para pagamentos e documentos.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMi6gFBVV95cUxPaVBDWldpSU1ieXRXclB1WmxIX2JiTU5HV0VGbjhlWXJJLThZVzQyMlQ3dlk0bFB2U2swMUJpMWNGdFQ3OXV1RG9wRU1fMDRQd1lxNUdfclhQN2VDc1RvcGF4Q0V1NG52bUFLUEJhYlhUX09XeGNhUzNXTkxtV2hlNFlSQmNYZzFSSkJ2V2U0ZWNpaDdpNHV3WGlkMk5ld1RMYWpXTjNfVGpkdW9zSkExc1I2VnhkM0NRNlhZV2xaNXB2aXJBMWFXa3Biem1hT20tZjB4S3diaHN1VDFVUTlYb2ZDRTdpVzhkaFHSAeoBQVVfeXFMT2lQQ1pXaUlNYnl0V3JQdVpsSF9iYk1OR1dFRm44ZVlySS04WVc0MjJUN3ZZNGxQdlNrMDFCaTFjRnRUNzl1dURvcEVNXzA0UHdZcTVHX3JYUDdlQ3NUb3BheENFdTRudm1BS1BCYWJYVF9PV3hjYVMzV05MbVdoZTRZUkJjWGcxUkpCdldlNGVjaWg3aTR1d1hpZDJOZXdUTGFqV04zX1RqZHVvc0pBMXNSNlZ4ZDNDUTZYWVdsWjVwdmlyQTFhV2twYnptYU9tLWYweEt3YmhzdVQxVVE5WG9mQ0U3aVc4ZGhR?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMinAFBVV95cUxPX0h6RU1jQnNpTmtjblYzUy1MTDJkUldKaWpaWGRpenNDLVZFZVFKRDcwRDY2Nk0wRThJUU1ERmNrUjZQYzBpQ2dLMmoxaThmTDFYU0lJWFRWYU5Zdkh2akRyMnJvZmprNmhza0V4bDlwbWxJVTNTYXZ6cXlySFlaVHB0b0JONUYyaEZTMzZKVm9NcHg2dmNsaHBhajc?oc=5" target="_blank" rel="noopener noreferrer">Transações via Pix registram alta atípica em 66 cidades da Amazônia Legal</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Acia Araçatuba</span>
+                    <span class="separador">•</span>
+                    <span class="data">Qui, 03 Dec 2026 23:02:12 GMT</span>
+                </div>
+                <p class="resumo">Levantamento aponta um crescimento atípico e expressivo no volume de transações realizadas pelo Pix em dezenas de municípios da Amazônia Legal.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMinAFBVV95cUxPX0h6RU1jQnNpTmtjblYzUy1MTDJkUldKaWpaWGRpenNDLVZFZVFKRDcwRDY2Nk0wRThJUU1ERmNrUjZQYzBpQ2dLMmoxaThmTDFYU0lJWFRWYU5Zdkh2akRyMnJvZmprNmhza0V4bDlwbWxJVTNTYXZ6cXlySFlaVHB0b0JONUYyaEZTMzZKVm9NcHg2dmNsaHBhajc?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMidkFVX3lxTE95T1FiVVpzNVFGa29IT2tIN3hXZFc4MDU4TVJsUG9qZlltWFJfZ0ZlWkZYTmdCNUhHMGdjVmZkajlkSUhZb3NsN1YwcHRZSm5lVzFPQ1ZPVzJjamphWkJxY1UydW1hSndocENDVDZPTWJpQ1o3Q0E?oc=5" target="_blank" rel="noopener noreferrer">Como cadastrar chave Pix no WhatsApp e facilitar o recebimento de pagamentos</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Showmetech</span>
+                    <span class="separador">•</span>
+                    <span class="data">Sex, 04 Dec 2026 10:00:00 GMT</span>
+                </div>
+                <p class="resumo">Passo a passo sobre a integração de chaves Pix em aplicativos de mensagens para otimizar transações e recebimentos.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMidkFVX3lxTE95T1FiVVpzNVFGa29IT2tIN3hXZFc4MDU4TVJsUG9qZlltWFJfZ0ZlWkZYTmdCNUhHMGdjVmZkajlkSUhZb3NsN1YwcHRZSm5lVzFPQ1ZPVzJjamphWkJxY1UydW1hSndocENDVDZPTWJpQ1o3Q0E?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMickFVX3lxTE1zNWZ5RERNQXppOGYzTTJNU0lCUndlRXRjLUJCXzJoWnhndVpvVmUzNGVOQnpLNmNGc3MydjBHYVR6X3ZTNmZab04zMms5Tzc2WGRYTllVSVBCbC10WXB0VlV3bzdJT3BuY0JJbDBYSzVGQdIBd0FVX3lxTE8yVXFMcE9XdmVjTEVtQTItSnhUdW9ROW9jOEVKZXQ2dUQ1N3JfaGZqVmJKcHVZbEhiNVJVcDNqcEJ4Qk1uTERpWmRtUGlwdF9ZLVJMY3ZuLVVzUWFvUzBpMlUzWFVsT2xYbXJOTXY4bWR2RGtEZk5Z?oc=5" target="_blank" rel="noopener noreferrer">Pix, cartão ou carteira digital? Veja quais meios de pagamento despertam mais interesse dos brasileiros</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Portal UAI</span>
+                    <span class="separador">•</span>
+                    <span class="data">Qui, 03 Dec 2026 17:00:00 GMT</span>
+                </div>
+                <p class="resumo">Pesquisa analisa a preferência dos consumidores brasileiros entre diferentes meios de pagamento eletrônicos, destacando a adoção do Pix, cartões e carteiras digitais. O levantamento mapeia as tendências de consumo e o comportamento financeiro no país.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMickFVX3lxTE1zNWZ5RERNQXppOGYzTTJNU0lCUndlRXRjLUJCXzJoWnhndVpvVmUzNGVOQnpLNmNGc3MydjBHYVR6X3ZTNmZab04zMms5Tzc2WGRYTllVSVBCbC10WXB0VlV3bzdJT3BuY0JJbDBYSzVGQdIBd0FVX3lxTE8yVXFMcE9XdmVjTEVtQTItSnhUdW9ROW9jOEVKZXQ2dUQ1N3JfaGZqVmJKcHVZbEhiNVJVcDNqcEJ4Qk1uTERpWmRtUGlwdF9ZLVJMY3ZuLVVzUWFvUzBpMlUzWFVsT2xYbXJOTXY4bWR2RGtEZk5Z?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMi5gFBVV95cUxOS0tWUllyOGNnUEo4UzBfTVpEaV8zMHZtQWRCdWZGcGI4RjlDZVk1dmV2bE1OTWU1R0pKQTFqYkVZY2c5ZlcxQnV0bkxoSjdkeGNwanZWenNfNk5Pamtxb0tGMkNWNXRWYUxJSTZoMzBzX1RmNExEUjdENkZtNUhFRFVPVDJ3ZTVVOElic0VON19STV9oWHFLdS1LbXpiajVBZXBLTmw4U3c5S0JTS081UWptbnVYNVBUWnI1ZE1PeVdsc0RKQ19vUGtwMGQzSHl0WG0xMU4tbjRhNTFpVHNlaTBPMFBuZw?oc=5" target="_blank" rel="noopener noreferrer">Pix e UPI: conexão entre Brasil e Índia e o avanço do BRICS Pay buscam ampliar soberania financeira do Sul Global</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Brasil 247</span>
+                    <span class="separador">•</span>
+                    <span class="data">Qui, 03 Dec 2026 16:31:27 GMT</span>
+                </div>
+                <p class="resumo">Discussões sobre a integração entre o Pix brasileiro e o sistema UPI indiano, além do desenvolvimento do BRICS Pay. A iniciativa visa fortalecer a soberania financeira e facilitar transações transfronteiriças entre os países do bloco.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMi5gFBVV95cUxOS0tWUllyOGNnUEo4UzBfTVpEaV8zMHZtQWRCdWZGcGI4RjlDZVk1dmV2bE1OTWU1R0pKQTFqYkVZY2c5ZlcxQnV0bkxoSjdkeGNwanZWenNfNk5Pamtxb0tGMkNWNXRWYUxJSTZoMzBzX1RmNExEUjdENkZtNUhFRFVPVDJ3ZTVVOElic0VON19STV9oWHFLdS1LbXpiajVBZXBLTmw4U3c5S0JTS081UWptbnVYNVBUWnI1ZE1PeVdsc0RKQ19vUGtwMGQzSHl0WG0xMU4tbjRhNTFpVHNlaTBPMFBuZw?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMikAFBVV95cUxQYXN5c2JMYVk5NmJLSFoxLXk0b08tbVFmSzRTTEI4VEc1VXV6VXRsdEYwaEdOc2s5R1lUaEhnbTJOMVpJN0FibjJCQzJCSU1MYWUxazV4d3NONVkwdG1UZTdnSTZIdDBoYi1CakhQSDVjWTJuYjlLUWc0OFJJZmJ2cE14dnlON0VDcHRTMlB4bHQ?oc=5" target="_blank" rel="noopener noreferrer">UnionPay e Pix: a conexão que aproxima Brasil e China</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">StartSe</span>
+                    <span class="separador">•</span>
+                    <span class="data">Qua, 02 Dec 2026 20:21:44 GMT</span>
+                </div>
+                <p class="resumo">Análise sobre a integração e o impacto das soluções de pagamento instantâneo e arranjos internacionais entre o Brasil e a China.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMikAFBVV95cUxQYXN5c2JMYVk5NmJLSFoxLXk0b08tbVFmSzRTTEI4VEc1VXV6VXRsdEYwaEdOc2s5R1lUaEhnbTJOMVpJN0FibjJCQzJCSU1MYWUxazV4d3NONVkwdG1UZTdnSTZIdDBoYi1CakhQSDVjWTJuYjlLUWc0OFJJZmJ2cE14dnlON0VDcHRTMlB4bHQ?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMiggFBVV95cUxPZWFvUmhJWkU4OFkwTk5ySlNqS3VGTU9SbE01aEl0eENaazVWNDRZbENLQkJLMnVxNU1ER2JUZ1NFMDhYMWItcTd0Yk81anJqNHNXemdteU9yQ21DUHJOc1gzRk9aVTE5cmtrN1JIV0huSjZscTRHV1YwMU1ub05CS2NR?oc=5" target="_blank" rel="noopener noreferrer">Banco Central do Brasil libera acesso ao Sisbacen para fintech do Alibaba que opera com yuan digital, pix e blockchain</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">BitNotícias</span>
+                    <span class="separador">•</span>
+                    <span class="data">Qui, 03 Dec 2026 21:00:31 GMT</span>
+                </div>
+                <p class="resumo">O Banco Central autorizou o acesso ao Sisbacen para uma fintech ligada ao grupo Alibaba, ampliando sua atuação no mercado brasileiro com suporte a transações digitais.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMiggFBVV95cUxPZWFvUmhJWkU4OFkwTk5ySlNqS3VGTU9SbE01aEl0eENaazVWNDRZbENLQkJLMnVxNU1ER2JUZ1NFMDhYMWItcTd0Yk81anJqNHNXemdteU9yQ21DUHJOc1gzRk9aVTE5cmtrN1JIV0huSjZscTRHV1YwMU1ub05CS2NR?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMiRkFVX3lxTE1sLVBIeGJraXBsNDlkcUF4UGh0REd3ekt6bWs4V0h1QmEyZ1NMbjB1MUlOV2xtMzVYYy14T2ZEQVloZDFJakE?oc=5" target="_blank" rel="noopener noreferrer">Transações via PIX disparam em 66 cidades da Amazônia Legal, aponta estudo</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">gamepad.com.br</span>
+                    <span class="separador">•</span>
+                    <span class="data">Qui, 03 Dec 2026 12:10:11 GMT</span>
+                </div>
+                <p class="resumo">Um levantamento recente revelou um crescimento expressivo no volume de transações realizadas pelo sistema de pagamentos instantâneos em dezenas de municípios da Amazônia Legal.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMiRkFVX3lxTE1sLVBIeGJraXBsNDlkcUF4UGh0REd3ekt6bWs4V0h1QmEyZ1NMbjB1MUlOV2xtMzVYYy14T2ZEQVloZDFJakE?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+        </section>
+        
+
+        <section class="bloco-tema">
+            <div class="bloco-cabecalho">
+                <h2>Educação financeira</h2>
+            </div>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMikAFBVV95cUxOUWVOVkFjdkpsa3dTYXJGelhMRU1EQTcxWTBGTTRRT0c4M2tfU1ZHSXpjZ0lEbURpM2dtSlJVcVVuMmNRUXE4clBkZHI3bmhpcGQ4LW1yWkZ2RlVtUm5WdVd4WWNDc2tGaVNsOW1TUEhwTzladVFzOFUtd0ZOZk84ZjFNUldyanFUU1JwZFRlaFA?oc=5" target="_blank" rel="noopener noreferrer">Inter oferece até 98% de desconto para renegociar dívidas</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Let&#x27;s Money</span>
+                    <span class="separador">•</span>
+                    <span class="data">Sex, 04 Dec 2026 12:31:05 GMT</span>
+                </div>
+                <p class="resumo">O Banco Inter lançou uma campanha oferecendo descontos expressivos para clientes regularizarem suas dívidas em atraso. A iniciativa visa auxiliar na recuperação de crédito dos consumidores.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMikAFBVV95cUxOUWVOVkFjdkpsa3dTYXJGelhMRU1EQTcxWTBGTTRRT0c4M2tfU1ZHSXpjZ0lEbURpM2dtSlJVcVVuMmNRUXE4clBkZHI3bmhpcGQ4LW1yWkZ2RlVtUm5WdVd4WWNDc2tGaVNsOW1TUEhwTzladVFzOFUtd0ZOZk84ZjFNUldyanFUU1JwZFRlaFA?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMioAFBVV95cUxOaFVRTGtBRzNFWTU1Yk42Rlhha2lZeF9ya1J1WWFpcVBtRUFxZ2JRNUoxRHVTWWR5LUxvdXF0T2I5YW5zcXVkaUdmd1Y0eE1nWEltcXhvcXFhRkpsYk9CNGJ0NXh5MW5pb1lLTXNWLVZ3ME9TRE5aYUcxSUc0X3FWSi15TVhuUWN0MlM5Vlk5WWJTQlNycXdZQXRiV2RpdXN0?oc=5" target="_blank" rel="noopener noreferrer">Entenda as mudanças no rotativo do cartão de crédito</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Resenha Politika</span>
+                    <span class="separador">•</span>
+                    <span class="data">Qui, 03 Dec 2026 11:38:04 GMT</span>
+                </div>
+                <p class="resumo">Matéria esclarece as novas regras e o funcionamento do crédito rotativo no cartão de crédito, impactando o planejamento financeiro dos consumidores.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMioAFBVV95cUxOaFVRTGtBRzNFWTU1Yk42Rlhha2lZeF9ya1J1WWFpcVBtRUFxZ2JRNUoxRHVTWWR5LUxvdXF0T2I5YW5zcXVkaUdmd1Y0eE1nWEltcXhvcXFhRkpsYk9CNGJ0NXh5MW5pb1lLTXNWLVZ3ME9TRE5aYUcxSUc0X3FWSi15TVhuUWN0MlM5Vlk5WWJTQlNycXdZQXRiV2RpdXN0?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+        </section>
+        
+
+        <section class="bloco-tema">
+            <div class="bloco-cabecalho">
+                <h2>Segurança</h2>
+            </div>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/colunas/painelsa/2026/12/empresa-de-tecnologia-da-porto-sofre-ataque-cibernetico.shtml" target="_blank" rel="noopener noreferrer">Empresa de tecnologia da Porto sofre ataque cibernético</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Folha de S.Paulo</span>
+                    <span class="separador">•</span>
+                    <span class="data">04 Dec 2026 16:51:00 -0300</span>
+                </div>
+                <p class="resumo">Uma empresa de tecnologia ligada ao grupo Porto sofreu um ataque cibernético. O caso levanta alertas sobre a segurança da informação no setor financeiro e de seguros.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/colunas/painelsa/2026/12/empresa-de-tecnologia-da-porto-sofre-ataque-cibernetico.shtml" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMi-wFBVV95cUxPTnBUUGZFcmZXYjlwMDJETzZ6QWJaelB5LS1KVUdXYjQ1WHgwNUgzbUN3N1ZLaGRaSXFoS2hqbVFDcTdZZmE1azBjVUlkVUJVVTg4WGN2SGc5Q1luenRKMUxEYmpjV1hlMGVVRXpTUl9UTy1VMkFLOHhlbUhVTV80akVuVWZIVVVHa29rdWhBdi15dGRfM3ZNUnQtbFBPaTJYNWJ5SGxxVDQtb21mMVRfRW5IbG0yd0RVYWJZRXVsTVdqUzNfSEc1WFpUZUFtemhkMWFJOTdRaVM4cU1XWHV6cUJvd2tPdHdtUEpHWlViUUNwZmRUa1V0amtoY9IBigJBVV95cUxQbTBNR1A5c3g2ampaOTJNZEd0cDBKR2dSQUZuR2FpSDZaZ3RCeDdRUVdnUzkyUWNvVXVydmJRQXk3Y0pTaVQ4eGxtQzNENU9Ya21BbnU5ZXh0RU02YWpjSGt1X0VPVGJtZzJWamhNcFlQS2NSaURsTW9BMGFrS1YtZHB6TVEzVkxkZHpLellOYVowNmI0eElPVkNJWUJsZW83Nnk4WWhuZjdDLXhPUFFFajNvSXF4OGt5amtXNFhGUE9oUjRLWFN0U01aSE9FMEFOOVBLZ1JhQlZCVDhoSTg5YU83aFRrbV95R2FSbjl1SVlqbDdpbUVYRG5pZEVER2MyUkNvU0ZPYzRrUQ?oc=5" target="_blank" rel="noopener noreferrer">Adolescente é apreendido ao tentar comprar bike elétrica com Pix de 1 centavo e comprovante falso no ES</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">G1</span>
+                    <span class="separador">•</span>
+                    <span class="data">Qua, 02 Dec 2026 22:14:53 GMT</span>
+                </div>
+                <p class="resumo">Um jovem foi apreendido após tentar aplicar um golpe usando um comprovante de transferência Pix falso com valor adulterado de apenas um centavo. O caso destaca riscos de fraudes em transações instantâneas no comércio.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMi-wFBVV95cUxPTnBUUGZFcmZXYjlwMDJETzZ6QWJaelB5LS1KVUdXYjQ1WHgwNUgzbUN3N1ZLaGRaSXFoS2hqbVFDcTdZZmE1azBjVUlkVUJVVTg4WGN2SGc5Q1luenRKMUxEYmpjV1hlMGVVRXpTUl9UTy1VMkFLOHhlbUhVTV80akVuVWZIVVVHa29rdWhBdi15dGRfM3ZNUnQtbFBPaTJYNWJ5SGxxVDQtb21mMVRfRW5IbG0yd0RVYWJZRXVsTVdqUzNfSEc1WFpUZUFtemhkMWFJOTdRaVM4cU1XWHV6cUJvd2tPdHdtUEpHWlViUUNwZmRUa1V0amtoY9IBigJBVV95cUxQbTBNR1A5c3g2ampaOTJNZEd0cDBKR2dSQUZuR2FpSDZaZ3RCeDdRUVdnUzkyUWNvVXVydmJRQXk3Y0pTaVQ4eGxtQzNENU9Ya21BbnU5ZXh0RU02YWpjSGt1X0VPVGJtZzJWamhNcFlQS2NSaURsTW9BMGFrS1YtZHB6TVEzVkxkZHpLellOYVowNmI0eElPVkNJWUJsZW83Nnk4WWhuZjdDLXhPUFFFajNvSXF4OGt5amtXNFhGUE9oUjRLWFN0U01aSE9FMEFOOVBLZ1JhQlZCVDhoSTg5YU83aFRrbV95R2FSbjl1SVlqbDdpbUVYRG5pZEVER2MyUkNvU0ZPYzRrUQ?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMi1AFBVV95cUxNVWplX0l4QWs3UUZadEhoMXVwNkNkVHo3YzFmVFAxdWJ6Ylc3TzhaWTFJTkt5U3JPTkZ5R2s3U2ZvNFZTWlROUzhjNWdGUkVlaXdHSmN0djNrV1NUYjJWaTNTYTBBaVpObWJBdnhnYTg1b2lhVWoxaTZQYng4ZUprX0VzdTU0eTJ3Wm1iNTBfTkpvMG9DOVhGei1OUnBjeVJzaTRSUVlCaWl2b2s0Qy1MWXpyMlU1Q3ljTjFBNy1jaGFSRDNEcmVKUHdBTWlJYlo5Q01HWg?oc=5" target="_blank" rel="noopener noreferrer">Itaú Unibanco lança alerta com IA para prevenir golpes via Pix em empresas</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Folha PE</span>
+                    <span class="separador">•</span>
+                    <span class="data">Qui, 03 Dec 2026 16:20:00 GMT</span>
+                </div>
+                <p class="resumo">O Itaú Unibanco implementou uma nova ferramenta baseada em inteligência artificial para alertar e prevenir fraudes e golpes em transações via Pix realizadas por empresas.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMi1AFBVV95cUxNVWplX0l4QWs3UUZadEhoMXVwNkNkVHo3YzFmVFAxdWJ6Ylc3TzhaWTFJTkt5U3JPTkZ5R2s3U2ZvNFZTWlROUzhjNWdGUkVlaXdHSmN0djNrV1NUYjJWaTNTYTBBaVpObWJBdnhnYTg1b2lhVWoxaTZQYng4ZUprX0VzdTU0eTJ3Wm1iNTBfTkpvMG9DOVhGei1OUnBjeVJzaTRSUVlCaWl2b2s0Qy1MWXpyMlU1Q3ljTjFBNy1jaGFSRDNEcmVKUHdBTWlJYlo5Q01HWg?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMisgJBVV95cUxPTWtIa2VaZlNjU2NrVG01U0xmaGZ0UFdmdUxsOU1RcGtyNkRWZVdjVFVxOEFwcUU3bERNSUh2RVh0MlE1NjlDTUhOaklwbFhORTM0amplQU1QVGFYbzE3UktSZ1FEVmMtRXhXY055Q1I3TlhKTVpUS2ZxbWkxZHlCOHFSRWlpN20wOEdMMEVRVEtMUUtmQ0ozcUhyZXpNMjZvR25jQjRMR3VjVkYyclE0NnZFT1hUSnBBemkxbVAxTDRnYXJrc01XX2FKQUVwTE02eGRYNVV4S1JZUnk2eEdVV01aZkVyX2xDNXMzMVNBa0swOG0yOWZjRXhmMXFiZnU4aTg1LUFpZ19acUxMQjVwUG5LNmtuTVZPMHpOY0hLZjVhdGtMMjdMVEZLTFNFZmtkRVE?oc=5" target="_blank" rel="noopener noreferrer">Idosa de 78 anos atende uma falsa central do banco, perde R$ 68 mil em um Pix feito com o limite do cartão e a Justiça anula a dívida e fixa R$ 8 mil de indenização</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Correio Braziliense</span>
+                    <span class="separador">•</span>
+                    <span class="data">Qui, 03 Dec 2026 13:55:00 GMT</span>
+                </div>
+                <p class="resumo">A Justiça anulou cobrança indevida gerada por golpe da falsa central bancária que utilizou o limite do cartão para transação via Pix. A decisão reforça a responsabilidade das instituições em fraudes de engenharia social.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMisgJBVV95cUxPTWtIa2VaZlNjU2NrVG01U0xmaGZ0UFdmdUxsOU1RcGtyNkRWZVdjVFVxOEFwcUU3bERNSUh2RVh0MlE1NjlDTUhOaklwbFhORTM0amplQU1QVGFYbzE3UktSZ1FEVmMtRXhXY055Q1I3TlhKTVpUS2ZxbWkxZHlCOHFSRWlpN20wOEdMMEVRVEtMUUtmQ0ozcUhyZXpNMjZvR25jQjRMR3VjVkYyclE0NnZFT1hUSnBBemkxbVAxTDRnYXJrc01XX2FKQUVwTE02eGRYNVV4S1JZUnk2eEdVV01aZkVyX2xDNXMzMVNBa0swOG0yOWZjRXhmMXFiZnU4aTg1LUFpZ19acUxMQjVwUG5LNmtuTVZPMHpOY0hLZjVhdGtMMjdMVEZLTFNFZmtkRVE?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMipAFBVV95cUxQM2JwdWFnbDRWcnM2dktEd0hhUmtYU0FuU2Jjam15b3kzQ0VOU1VQRThXWWsyNHBjN0RQc1hHMG00U2p4NVdtWUJnYWROTHFLZWN0Sm1JcjMxUWxlNk9PcHY1NUFHVUtlNHVuSGh4aFpwRFdCcnNCcjVsQlh2dy05aVRnaEFiS1BhSTN1WWU2cExYei1kVW5jVlBLTmQ3dzFzaDRRVQ?oc=5" target="_blank" rel="noopener noreferrer">Itaú lança alerta com inteligência artificial contra golpes via Pix em empresas</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Acia Araçatuba</span>
+                    <span class="separador">•</span>
+                    <span class="data">Sex, 04 Dec 2026 07:07:15 GMT</span>
+                </div>
+                <p class="resumo">O Itaú implementou uma nova ferramenta baseada em inteligência artificial para detectar e prevenir fraudes e golpes em transações via Pix realizadas por empresas.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMipAFBVV95cUxQM2JwdWFnbDRWcnM2dktEd0hhUmtYU0FuU2Jjam15b3kzQ0VOU1VQRThXWWsyNHBjN0RQc1hHMG00U2p4NVdtWUJnYWROTHFLZWN0Sm1JcjMxUWxlNk9PcHY1NUFHVUtlNHVuSGh4aFpwRFdCcnNCcjVsQlh2dy05aVRnaEFiS1BhSTN1WWU2cExYei1kVW5jVlBLTmQ3dzFzaDRRVQ?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMiywFBVV95cUxQQkM3QUVld1BLeExheHctLVFEbVhIdkVRd1FPRDVKOVEtMmJHUzc4MHphZk5WaVZCWWtFNHNwSk9fOTJFT2w2UklfSGhPMW9UQldheHY1NDJFZlp1SXIxcmFLMVJwU0k3NmV5bmhLeWpSN2RhbW1SV2xFWGNnSEliVmQyaDJIVFE2cnE2NHB2OG9PQU5nMjc5X29feUZlamkybWJacm5aRU5mZHRQRDRFRTl5dVZIX3VDSjc4VHh5d19JREVGOVJiS0pwNNIB2gFBVV95cUxQZTFaZFFBVERPQjhVNHM2V29FNF8wQXFqNEgwa1h5T0Ftd0ZsbWdDeDJqeDdjcXhIM0d5WUlIOVhyU1djcUdudmp2ZUtNX1RKQ2cySzNfd1c4cktKQU1ZLTIzYzRFSVp6WVJQZGZnZUI5MnZfczZEMXVwZWNfVmVpZi1EYjF2ZW1jZGRicDdTYVdxU2U5WHVpcjBSR1VvRXhfRk5OU2hGN3lfcFRmSmpXNTUzNkNKX25WY3ZFcGZsel9uaXlOSW05U2NiMkVUT2VDWkgwdmJIOEZWQQ?oc=5" target="_blank" rel="noopener noreferrer">Itaú lança ferramenta para proteger empresas de golpes no Pix</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Pequenas Empresas &amp; Grandes Negócios</span>
+                    <span class="separador">•</span>
+                    <span class="data">Qui, 03 Dec 2026 16:55:22 GMT</span>
+                </div>
+                <p class="resumo">O Itaú Unibanco anunciou uma nova solução tecnológica voltada para o segmento corporativo com o objetivo de mitigar fraudes e golpes em transações via Pix.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMiywFBVV95cUxQQkM3QUVld1BLeExheHctLVFEbVhIdkVRd1FPRDVKOVEtMmJHUzc4MHphZk5WaVZCWWtFNHNwSk9fOTJFT2w2UklfSGhPMW9UQldheHY1NDJFZlp1SXIxcmFLMVJwU0k3NmV5bmhLeWpSN2RhbW1SV2xFWGNnSEliVmQyaDJIVFE2cnE2NHB2OG9PQU5nMjc5X29feUZlamkybWJacm5aRU5mZHRQRDRFRTl5dVZIX3VDSjc4VHh5d19JREVGOVJiS0pwNNIB2gFBVV95cUxQZTFaZFFBVERPQjhVNHM2V29FNF8wQXFqNEgwa1h5T0Ftd0ZsbWdDeDJqeDdjcXhIM0d5WUlIOVhyU1djcUdudmp2ZUtNX1RKQ2cySzNfd1c4cktKQU1ZLTIzYzRFSVp6WVJQZGZnZUI5MnZfczZEMXVwZWNfVmVpZi1EYjF2ZW1jZGRicDdTYVdxU2U5WHVpcjBSR1VvRXhfRk5OU2hGN3lfcFRmSmpXNTUzNkNKX25WY3ZFcGZsel9uaXlOSW05U2NiMkVUT2VDWkgwdmJIOEZWQQ?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMiqAFBVV95cUxPU0F5eHRvNnkwZENRRk4zYS12U0FLTjQ5OUxhbTh4R1Z2Y3hHbU9tdXUyenRWV3BCbW84UXVvSVlxOFRFVWZXWmVmSUZRcjl3SE1fVlZDbnVpeGVsUklBdXdWN3l0Y1BWQVdodEpaUmhXS1gwckdRNC1URC1FSWtDVFdGQmhDaERnaVV6ZDFNQ2xzaG9ORnJRRjRRb3NUbUtjR1dJU1preHHSAbABQVVfeXFMTVVHTF9jRE5HQThzWERHaVZMV0dkSWdkdTdsSXlYTFRDTXcySHRPTHItV1VOTXlTcnMxMHVGbHBYcWd6QWhTSWY1TkpldnJUT2hnX1RGY1ZPZHdXWXFqQkktS1dReDlUbUNDT2RualdSZDExTkZ0VmlSbWJvYVlSZ3NrRXVVNkRSdDZINkdmVzYtX0hLVFlEOWRaUXU2anYyVFBfcm90OGdUVXpabnRCQmw?oc=5" target="_blank" rel="noopener noreferrer">Caiu no golpe do Pix? Veja como recuperar o dinheiro</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">DOL</span>
+                    <span class="separador">•</span>
+                    <span class="data">Sex, 04 Dec 2026 13:00:50 GMT</span>
+                </div>
+                <p class="resumo">Orientações sobre os procedimentos e mecanismos disponíveis para tentar recuperar recursos transferidos indevidamente em fraudes via Pix.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMiqAFBVV95cUxPU0F5eHRvNnkwZENRRk4zYS12U0FLTjQ5OUxhbTh4R1Z2Y3hHbU9tdXUyenRWV3BCbW84UXVvSVlxOFRFVWZXWmVmSUZRcjl3SE1fVlZDbnVpeGVsUklBdXdWN3l0Y1BWQVdodEpaUmhXS1gwckdRNC1URC1FSWtDVFdGQmhDaERnaVV6ZDFNQ2xzaG9ORnJRRjRRb3NUbUtjR1dJU1preHHSAbABQVVfeXFMTVVHTF9jRE5HQThzWERHaVZMV0dkSWdkdTdsSXlYTFRDTXcySHRPTHItV1VOTXlTcnMxMHVGbHBYcWd6QWhTSWY1TkpldnJUT2hnX1RGY1ZPZHdXWXFqQkktS1dReDlUbUNDT2RualdSZDExTkZ0VmlSbWJvYVlSZ3NrRXVVNkRSdDZINkdmVzYtX0hLVFlEOWRaUXU2anYyVFBfcm90OGdUVXpabnRCQmw?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMi3AFBVV95cUxOYTBPTFUzMUI4RWJfcTNycDY1Y01GYjc0YjV2ZGt5T0xfenZZZF8yYXM0WE1pSy1xMzZzY1ROSFdMZ1Mzd05IU0J2bGo2VFYxRVROMjRzYUFyU1hiVzQyMW9jcjJmSkl4R3JBRmdzOEJxZl9VOW1QNmtBU3R1U1BTM0R0azlOMC1HaV9WOXpZTWxidVdVVi1sc3huRTh6N1hBd3dvM3VONzQ1bFJLZWRlOG9aakRoOGNZSzUzRGVucEd3RlI5ZVpCZzM5VXZzZk9lTGlJckZqTkpTT19w?oc=5" target="_blank" rel="noopener noreferrer">Serasa Experian: apenas 13% dos valores contestados por fraudes no Pix são devolvidos, autor alerta</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Times Brasil | CNBC</span>
+                    <span class="separador">•</span>
+                    <span class="data">Qui, 03 Dec 2026 12:41:00 GMT</span>
+                </div>
+                <p class="resumo">Um levantamento da Serasa Experian aponta que apenas uma pequena parcela dos valores contestados por golpes no Pix é recuperada pelas vítimas. O dado reforça os desafios de segurança e prevenção a fraudes no sistema de pagamentos instantâneos.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMi3AFBVV95cUxOYTBPTFUzMUI4RWJfcTNycDY1Y01GYjc0YjV2ZGt5T0xfenZZZF8yYXM0WE1pSy1xMzZzY1ROSFdMZ1Mzd05IU0J2bGo2VFYxRVROMjRzYUFyU1hiVzQyMW9jcjJmSkl4R3JBRmdzOEJxZl9VOW1QNmtBU3R1U1BTM0R0azlOMC1HaV9WOXpZTWxidVdVVi1sc3huRTh6N1hBd3dvM3VONzQ1bFJLZWRlOG9aakRoOGNZSzUzRGVucEd3RlI5ZVpCZzM5VXZzZk9lTGlJckZqTkpTT19w?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMixwFBVV95cUxQSTNXUFl4b09Bdlo1eG1YYS1KeVliYU9GN0tHaGRhck9JRWV6OXJUaTk5dXptSFJ5aEI1aFFNYXZOak9xZENsZEhWVy01YzlwX1p6Rk1oZl95bkdZUm1ZeGVEY1hDb1BJcTJmc3o3bmdQLVE3RXNmTldIeDFGblBGN1ExckpySUR5OTlrUy16WE4wUkVBOHFWbXRlVmJKWGF4YWZUanUySlN4WDhwdlAyVzRZazJvZVJ6cFNOVWg0ZHVYTDh4bXhr?oc=5" target="_blank" rel="noopener noreferrer">Polícia Civil faz operação contra golpe de Pix que causou prejuízo de R$ 2,5 milhões</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Click Guarulhos</span>
+                    <span class="separador">•</span>
+                    <span class="data">Qui, 03 Dec 2026 13:22:59 GMT</span>
+                </div>
+                <p class="resumo">Operação policial desarticula esquema de fraude envolvendo transferências via Pix que gerou milhões em prejuízos. A ação destaca o combate a golpes direcionados a sistemas de pagamentos instantâneos.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMixwFBVV95cUxQSTNXUFl4b09Bdlo1eG1YYS1KeVliYU9GN0tHaGRhck9JRWV6OXJUaTk5dXptSFJ5aEI1aFFNYXZOak9xZENsZEhWVy01YzlwX1p6Rk1oZl95bkdZUm1ZeGVEY1hDb1BJcTJmc3o3bmdQLVE3RXNmTldIeDFGblBGN1ExckpySUR5OTlrUy16WE4wUkVBOHFWbXRlVmJKWGF4YWZUanUySlN4WDhwdlAyVzRZazJvZVJ6cFNOVWg0ZHVYTDh4bXhr?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMizgFBVV95cUxOZ28zWXE0NXFrZ2hZZEFVTkVFX0xTYjB5WFRqZ1Rrbm1CNDJiOUtlQVY0UEg4Z3NqdHRrUlE1QTl3b1RxY29GeFkyU2ppYXFWZm56dnR5SlBzaTRCOXF0bjM5T0E1cU1tUTdpMWlwclA4NjdCNlZRZmQ3SGJ6cmF6WTljY1ozV3pOUEtSTmZ5X2VNWDdPS1lFNU1mclRQX2k1SHF0X0R2YWR3UFJfNjhVbWhhQVJlbnhFUVVLVFFrQ0h0SkVuZkc4MDcyeGVjdw?oc=5" target="_blank" rel="noopener noreferrer">Caiu em um golpe ou fez um Pix errado? Saiba o que fazer para tentar recuperar o dinheiro</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Jornal Correio</span>
+                    <span class="separador">•</span>
+                    <span class="data">Qui, 03 Dec 2026 08:10:00 GMT</span>
+                </div>
+                <p class="resumo">Matéria orienta consumidores sobre os procedimentos adequados para tentar reaver valores perdidos em fraudes ou transferências incorretas via Pix.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMizgFBVV95cUxOZ28zWXE0NXFrZ2hZZEFVTkVFX0xTYjB5WFRqZ1Rrbm1CNDJiOUtlQVY0UEg4Z3NqdHRrUlE1QTl3b1RxY29GeFkyU2ppYXFWZm56dnR5SlBzaTRCOXF0bjM5T0E1cU1tUTdpMWlwclA4NjdCNlZRZmQ3SGJ6cmF6WTljY1ozV3pOUEtSTmZ5X2VNWDdPS1lFNU1mclRQX2k1SHF0X0R2YWR3UFJfNjhVbWhhQVJlbnhFUVVLVFFrQ0h0SkVuZkc4MDcyeGVjdw?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMirgFBVV95cUxNQXFCckd3Uy04Z251SDVKTkVDVVlJN1k3ZlkwZUdBajY0ZEZSU2FoQjFhQzNVSnI2Tk9tXzJQM3QxVEd4V2t4dGNYS2JGMFpsMlExVWZ3UnBTcW1TdktkQzh0RV9iNUQ2bmQ1Y2M0cUJWN05kTTRuM3BpclVSb3hBSWRFdGtsbnV1VUtOZWxXMWxJVTF3WklBTHdiUGloWWJQbWZiVENEM3RWaTJESFE?oc=5" target="_blank" rel="noopener noreferrer">Resgate de aplicações e limite ampliado: os sinais do golpe antes do Pix</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">panoramagocomunicacao.com.br</span>
+                    <span class="separador">•</span>
+                    <span class="data">Qui, 03 Dec 2026 17:15:38 GMT</span>
+                </div>
+                <p class="resumo">Especialistas alertam sobre padrões suspeitos e sinais de alerta em fraudes financeiras e golpes que precedem transferências via Pix.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMirgFBVV95cUxNQXFCckd3Uy04Z251SDVKTkVDVVlJN1k3ZlkwZUdBajY0ZEZSU2FoQjFhQzNVSnI2Tk9tXzJQM3QxVEd4V2t4dGNYS2JGMFpsMlExVWZ3UnBTcW1TdktkQzh0RV9iNUQ2bmQ1Y2M0cUJWN05kTTRuM3BpclVSb3hBSWRFdGtsbnV1VUtOZWxXMWxJVTF3WklBTHdiUGloWWJQbWZiVENEM3RWaTJESFE?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMi1AFBVV95cUxOT2JPUG5wcDFaM1pobmhNTF9BNDRFRUNEUk80V0hTT3pHLS1UMldxamJBcjkxZU1UaW1lZkxlRXYtVG1IclJ6di1qNnZMMGlta1ZOYklaYllpSnZpWmFUcVBhYTFJY3RoMklJN2RqT1ExR05BUVFLR1lvcXVtV0pOaUtmN3FnTTlxbjUteVZ1Q29mbGV2Z2pUODBtaWs0TXQ1T01pbVBuS09ybVhuVXZKUUU1X1RhSC1Nck01T2JfeDU1UGE5M3dZam1ORkUxaEhnQm1LRA?oc=5" target="_blank" rel="noopener noreferrer">Operação Falsa Origem desarticula esquema de estelionato digital que movimentou milhões via Pix</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Jornal Digital da Região Oeste</span>
+                    <span class="separador">•</span>
+                    <span class="data">Qui, 03 Dec 2026 12:28:49 GMT</span>
+                </div>
+                <p class="resumo">Autoridades policiais desarticularam um esquema criminoso especializado em fraudes digitais e lavagem de dinheiro utilizando transferências via Pix. A operação visa combater crimes cibernéticos que movimentaram milhões de reais ilicitamente.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMi1AFBVV95cUxOT2JPUG5wcDFaM1pobmhNTF9BNDRFRUNEUk80V0hTT3pHLS1UMldxamJBcjkxZU1UaW1lZkxlRXYtVG1IclJ6di1qNnZMMGlta1ZOYklaYllpSnZpWmFUcVBhYTFJY3RoMklJN2RqT1ExR05BUVFLR1lvcXVtV0pOaUtmN3FnTTlxbjUteVZ1Q29mbGV2Z2pUODBtaWs0TXQ1T01pbVBuS09ybVhuVXZKUUU1X1RhSC1Nck01T2JfeDU1UGE5M3dZam1ORkUxaEhnQm1LRA?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+        </section>
+        </main>
+
+            <footer class="rodape-pagina">Monitoramento automatizado de imprensa • Abecs</footer>
+        </div>
+    </div>
+</body>
+</html>
