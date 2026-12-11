@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clipping Executivo — Abecs</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f4f7f5;
+            color: #575756;
+            margin: 0;
+            padding: 28px 16px;
+            line-height: 1.65;
+        }
+        .layout-geral {
+            max-width: 1180px;
+            margin: 0 auto;
+            display: flex;
+            gap: 24px;
+            align-items: flex-start;
+        }
+        .sidebar {
+            width: 280px;
+            flex-shrink: 0;
+            position: sticky;
+            top: 24px;
+            max-height: calc(100vh - 48px);
+            overflow-y: auto;
+            background-color: #ffffff;
+            border: 1px solid #dfe6e2;
+            border-top: 4px solid #225334;
+            border-radius: 10px;
+            padding: 18px;
+        }
+        .sidebar-titulo {
+            margin: 0 0 12px 0;
+            font-size: 15px;
+            font-weight: 700;
+            color: #225334;
+            border-bottom: 1px solid #dfe6e2;
+            padding-bottom: 8px;
+        }
+        .grupo-ano > summary,
+        .grupo-mes > summary,
+        .grupo-dia > summary {
+            cursor: pointer;
+            list-style: none;
+            user-select: none;
+        }
+        .rotulo-ano {
+            font-weight: 700;
+            font-size: 14px;
+            color: #225334;
+            padding: 6px 4px;
+        }
+        .conteudo-ano {
+            padding-left: 10px;
+            border-left: 2px solid #dfe6e2;
+            margin-bottom: 8px;
+        }
+        .rotulo-mes {
+            font-weight: 700;
+            font-size: 13px;
+            color: #047c46;
+            padding: 5px 4px;
+        }
+        .conteudo-mes {
+            padding-left: 10px;
+            margin-bottom: 6px;
+        }
+        .rotulo-dia {
+            font-weight: 600;
+            font-size: 12.5px;
+            color: #575756;
+            padding: 4px 2px;
+        }
+        .lista-edicoes {
+            padding-left: 10px;
+            margin: 4px 0 8px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .link-edicao {
+            font-size: 12px;
+            color: #575756;
+            text-decoration: none;
+            padding: 4px 8px;
+            border-radius: 5px;
+            background-color: #f8faf9;
+        }
+        .link-edicao:hover,
+        .link-edicao.ativo {
+            background-color: #ffde0c;
+            color: #225334;
+            font-weight: 700;
+        }
+        .qtd-mini {
+            opacity: 0.8;
+        }
+        .conteudo-principal {
+            flex: 1;
+            min-width: 0;
+        }
+        .cabecalho {
+            background-color: #ffffff;
+            border: 1px solid #dfe6e2;
+            border-top: 5px solid #047c46;
+            border-radius: 10px;
+            padding: 24px 28px;
+            margin-bottom: 18px;
+        }
+        .barra-logo {
+            margin-bottom: 14px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #ffde0c;
+        }
+        .cabecalho h1 {
+            margin: 0 0 6px 0;
+            font-size: 21px;
+            font-weight: 700;
+            line-height: 1.35;
+            color: #225334;
+        }
+        .subtitulo {
+            margin: 0;
+            font-size: 13px;
+            color: #575756;
+        }
+        .aviso-topo {
+            font-size: 12.5px;
+            background-color: #ffffff;
+            border: 1px solid #dfe6e2;
+            border-left: 4px solid #9c9b52;
+            border-radius: 8px;
+            padding: 10px 16px;
+            margin-bottom: 24px;
+        }
+        .aviso-topo a {
+            color: #047c46;
+            font-weight: 700;
+            text-decoration: none;
+        }
+        .bloco-tema {
+            margin-bottom: 32px;
+        }
+        .bloco-cabecalho {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 2px solid #047c46;
+            padding-bottom: 8px;
+            margin-bottom: 18px;
+        }
+        .bloco-cabecalho h2 {
+            margin: 0;
+            font-size: 18px;
+            color: #225334;
+        }
+        .card {
+            background-color: #ffffff;
+            border: 1px solid #dfe6e2;
+            border-left: 5px solid #047c46;
+            border-radius: 8px;
+            padding: 20px 24px;
+            margin-bottom: 18px;
+        }
+        .manchete {
+            margin: 0 0 8px 0;
+            font-size: 17px;
+            font-weight: 700;
+            line-height: 1.42;
+        }
+        .manchete a {
+            color: #225334;
+            text-decoration: none;
+        }
+        .meta-linha {
+            font-size: 12.5px;
+            color: #575756;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+        .veiculo {
+            font-weight: 700;
+            color: #047c46;
+        }
+        .separador {
+            color: #9c9b52;
+            margin: 0 6px;
+        }
+        .resumo {
+            margin: 0 0 14px 0;
+            font-size: 14px;
+            line-height: 1.68;
+            color: #575756;
+        }
+        .card-rodape {
+            padding-top: 10px;
+            border-top: 1px solid #dfe6e2;
+        }
+        .link-materia {
+            font-size: 13px;
+            font-weight: 700;
+            color: #047c46;
+            text-decoration: none;
+        }
+        .vazio {
+            background-color: #ffffff;
+            border: 1px solid #dfe6e2;
+            border-radius: 8px;
+            padding: 28px;
+            text-align: center;
+            color: #575756;
+        }
+        .rodape-pagina {
+            margin-top: 28px;
+            padding-top: 14px;
+            border-top: 1px solid #dfe6e2;
+            text-align: center;
+            font-size: 12px;
+            color: #575756;
+        }
+        @media (max-width: 900px) {
+            .layout-geral {
+                flex-direction: column;
+            }
+            .sidebar {
+                position: static;
+                max-height: none;
+                overflow-y: visible;
+                width: 100%;
+                box-sizing: border-box;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="layout-geral">
+        <aside class="sidebar">
+            <h2 class="sidebar-titulo">Histórico de Edições</h2>
+            
+        <details class="grupo-ano" open>
+            <summary class="rotulo-ano">2026</summary>
+            <div class="conteudo-ano">
+                
+            <details class="grupo-mes" open>
+                <summary class="rotulo-mes">12 - Dezembro</summary>
+                <div class="conteudo-mes">
+                    
+                <details class="grupo-dia" open>
+                    <summary class="rotulo-dia">11/12/2026</summary>
+                    <div class="lista-edicoes">
+                        <a class="link-edicao" href="index.html">Atual 01:20 <span class="qtd-mini">(20)</span></a><a class="link-edicao ativo" href="clipping_2026-12-11_01-20.html">Edição 01:20 <span class="qtd-mini">(20)</span></a>
+                    </div>
+                </details>
+                
+                <details class="grupo-dia" open>
+                    <summary class="rotulo-dia">10/12/2026</summary>
+                    <div class="lista-edicoes">
+                        <a class="link-edicao" href="clipping_2026-12-10_13-08.html">Edição 13:08 <span class="qtd-mini">(34)</span></a>
+                    </div>
+                </details>
+                
+                <details class="grupo-dia" open>
+                    <summary class="rotulo-dia">08/12/2026</summary>
+                    <div class="lista-edicoes">
+                        <a class="link-edicao" href="clipping_2026-12-08_19-01.html">Edição 19:01 <span class="qtd-mini">(14)</span></a><a class="link-edicao" href="clipping_2026-12-08_15-08.html">Edição 15:08 <span class="qtd-mini">(12)</span></a><a class="link-edicao" href="clipping_2026-12-08_14-52.html">Edição 14:52 <span class="qtd-mini">(21)</span></a><a class="link-edicao" href="clipping_2026-12-08_13-08.html">Edição 13:08 <span class="qtd-mini">(32)</span></a>
+                    </div>
+                </details>
+                
+                <details class="grupo-dia" open>
+                    <summary class="rotulo-dia">07/12/2026</summary>
+                    <div class="lista-edicoes">
+                        <a class="link-edicao" href="clipping_2026-12-07_19-03.html">Edição 19:03 <span class="qtd-mini">(37)</span></a><a class="link-edicao" href="clipping_2026-12-07_13-13.html">Edição 13:13 <span class="qtd-mini">(38)</span></a>
+                    </div>
+                </details>
+                
+                <details class="grupo-dia" open>
+                    <summary class="rotulo-dia">04/12/2026</summary>
+                    <div class="lista-edicoes">
+                        <a class="link-edicao" href="clipping_2026-12-04_19-02.html">Edição 19:02 <span class="qtd-mini">(2)</span></a><a class="link-edicao" href="clipping_2026-12-04_17-17.html">Edição 17:17 <span class="qtd-mini">(37)</span></a><a class="link-edicao" href="clipping_2026-12-04_17-14.html">Edição 17:14 <span class="qtd-mini">(33)</span></a>
+                    </div>
+                </details>
+                
+                <details class="grupo-dia" open>
+                    <summary class="rotulo-dia">02/12/2026</summary>
+                    <div class="lista-edicoes">
+                        <a class="link-edicao" href="clipping_2026-12-02_17-07.html">Edição 17:07 <span class="qtd-mini">(4)</span></a><a class="link-edicao" href="clipping_2026-12-02_15-25.html">Edição 15:25 <span class="qtd-mini">(63)</span></a>
+                    </div>
+                </details>
+                
+                <details class="grupo-dia" open>
+                    <summary class="rotulo-dia">01/12/2026</summary>
+                    <div class="lista-edicoes">
+                        <a class="link-edicao" href="clipping_2026-12-01_09-11.html">Edição 09:11 <span class="qtd-mini">(26)</span></a>
+                    </div>
+                </details>
+                
+                </div>
+            </details>
+            
+            <details class="grupo-mes" open>
+                <summary class="rotulo-mes">11 - Novembro</summary>
+                <div class="conteudo-mes">
+                    
+                <details class="grupo-dia" open>
+                    <summary class="rotulo-dia">30/11/2026</summary>
+                    <div class="lista-edicoes">
+                        <a class="link-edicao" href="clipping_2026-11-30_16-59.html">Edição 16:59 <span class="qtd-mini">(7)</span></a><a class="link-edicao" href="clipping_2026-11-30_16-16.html">Edição 16:16 <span class="qtd-mini">(6)</span></a><a class="link-edicao" href="clipping_2026-11-30_15-44.html">Edição 15:44 <span class="qtd-mini">(7)</span></a><a class="link-edicao" href="clipping_2026-11-30_15-28.html">Edição 15:28 <span class="qtd-mini">(21)</span></a><a class="link-edicao" href="clipping_2026-11-30_15-05.html">Edição 15:05 <span class="qtd-mini">(80)</span></a><a class="link-edicao" href="clipping_2026-11-30_14-40.html">Edição 14:40 <span class="qtd-mini">(2)</span></a><a class="link-edicao" href="clipping_2026-11-30_13-15.html">Edição 13:15 <span class="qtd-mini">(10)</span></a><a class="link-edicao" href="clipping_2026-11-30_11-13.html">Edição 11:13 <span class="qtd-mini">(40)</span></a>
+                    </div>
+                </details>
+                
+                </div>
+            </details>
+            
+            </div>
+        </details>
+        
+        </aside>
+
+        <div class="conteudo-principal">
+            <header class="cabecalho">
+                <div class="barra-logo"><img src="assets/logo_abecs.png" alt="Logo Abecs" style="height: 42px; width: auto; display: block;" /></div>
+                <h1>Clipping Abecs</h1>
+                <p class="subtitulo">Gerado em 11/12/2026 às 01:20</p>
+            </header>
+
+            <div class="aviso-topo"><a href="index.html">Ir para a edição mais recente</a></div>
+
+            <main>
+        <section class="bloco-tema">
+            <div class="bloco-cabecalho">
+                <h2>Meios de pagamento</h2>
+            </div>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/financas/2026/12/ue-chega-a-acordo-para-criacao-do-euro-digital-como-opcao-a-cartoes-dos-eua-saiba-como-funcionara.shtml" target="_blank" rel="noopener noreferrer">UE chega a acordo para criação do euro digital como opção a cartões dos EUA; saiba como funcionará</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Folha de S.Paulo</span>
+                    <span class="separador">•</span>
+                    <span class="data">10 Dec 2026 08:26:00 -0300</span>
+                </div>
+                <p class="resumo">A União Europeia chegou a um acordo para a criação do euro digital, que funcionará como uma alternativa aos cartões de pagamento tradicionais baseados nos Estados Unidos.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/financas/2026/12/ue-chega-a-acordo-para-criacao-do-euro-digital-como-opcao-a-cartoes-dos-eua-saiba-como-funcionara.shtml" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://g1.globo.com/economia/noticia/2026/12/10/ue-alcanca-acordo-sobre-o-euro-digital.ghtml" target="_blank" rel="noopener noreferrer">União Europeia fecha acordo para criar euro digital e reduzir dependência dos EUA</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">G1 Economia</span>
+                    <span class="separador">•</span>
+                    <span class="data">Qui, 10 Dec 2026 10:29:32 -0000</span>
+                </div>
+                <p class="resumo">A União Europeia alcançou um acordo para avançar na criação do euro digital, buscando modernizar os pagamentos na região e diminuir a dependência de infraestruturas estrangeiras. A iniciativa impacta o ecossistema global de pagamentos digitais e moedas de banco central.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://g1.globo.com/economia/noticia/2026/12/10/ue-alcanca-acordo-sobre-o-euro-digital.ghtml" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://economia.uol.com.br/noticias/redacao/2026/12/10/fez-o-pix-e-o-valor-nao-chegou-na-hora-entenda-o-que-fazer.ghtm" target="_blank" rel="noopener noreferrer">Fez o Pix e o valor năo chegou na hora? Entenda o que fazer</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">UOL Economia</span>
+                    <span class="separador">•</span>
+                    <span class="data">Qui, 10 Dez 2026 16:04:34 -0200</span>
+                </div>
+                <p class="resumo">Matéria orienta os usuários sobre os procedimentos a serem adotados quando uma transferência via Pix apresenta atraso na compensação. Explica as causas mais comuns para a retenção temporária e como proceder junto às instituições financeiras.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://economia.uol.com.br/noticias/redacao/2026/12/10/fez-o-pix-e-o-valor-nao-chegou-na-hora-entenda-o-que-fazer.ghtm" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMigAFBVV95cUxPbFFSbmUybEUtZWlBemU1bkotNVVLQ1d0MndlUmdGdHdmYTRrMW0yQVRiblBOa1FZcWFNTTVsNWRRN2JqclJXdnJSVFJ2cDhjcmtqOGlOMmdjekhraEFjNGh4RGVON2lYZVR1ZHFncGY3MThnaUlaenZPSDQ1LUc2UA?oc=5" target="_blank" rel="noopener noreferrer">Mais de 65% dos adolescentes de 12 a 15 anos têm cartão de débito, diz Visa</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Mobile Time</span>
+                    <span class="separador">•</span>
+                    <span class="data">Qui, 10 Dec 2026 18:26:41 GMT</span>
+                </div>
+                <p class="resumo">Levantamento da Visa aponta que mais de 65% dos adolescentes entre 12 e 15 anos já possuem cartão de débito. O dado reflete a digitalização financeira precoce e a inclusão desse público no ecossistema de pagamentos.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMigAFBVV95cUxPbFFSbmUybEUtZWlBemU1bkotNVVLQ1d0MndlUmdGdHdmYTRrMW0yQVRiblBOa1FZcWFNTTVsNWRRN2JqclJXdnJSVFJ2cDhjcmtqOGlOMmdjekhraEFjNGh4RGVON2lYZVR1ZHFncGY3MThnaUlaenZPSDQ1LUc2UA?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMijgFBVV95cUxQZTJuTEwzQ0tTbFZLdUVHSUF5N2g3Z2d1Z0h2ZlNBdGZxSzJjM1NvYnlQeWJaSDJVMzNjbFpCa3U0d1hlaXJPZ0FFZkFyckVGem0tRE1ROUM0Y0RQeU9QZ1lmSGZZMWNjLTlDT01OdlBEWnBSMzBKWElaUDMtSGRQY24xdmU0dDZpTTN3VXRn?oc=5" target="_blank" rel="noopener noreferrer">Pix no exterior: pagamentos na Rendix sobem 62,65% no 3º tri</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Let&#x27;s Money</span>
+                    <span class="separador">•</span>
+                    <span class="data">Qui, 10 Dec 2026 10:56:53 GMT</span>
+                </div>
+                <p class="resumo">Os pagamentos internacionais utilizando o Pix registraram um crescimento expressivo de 62,65% no terceiro trimestre. A expansão reflete a adoção crescente de soluções de pagamento instantâneo transfronteiriças.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMijgFBVV95cUxQZTJuTEwzQ0tTbFZLdUVHSUF5N2g3Z2d1Z0h2ZlNBdGZxSzJjM1NvYnlQeWJaSDJVMzNjbFpCa3U0d1hlaXJPZ0FFZkFyckVGem0tRE1ROUM0Y0RQeU9QZ1lmSGZZMWNjLTlDT01OdlBEWnBSMzBKWElaUDMtSGRQY24xdmU0dDZpTTN3VXRn?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMijgFBVV95cUxONm9ndEptX08xZXE1WFB2QUY5Rm1GSnl2Z3BlTkYyb2tkaWU0YlR0TjNtakh1NGVmOGk1ZUkxd0xISE5rUW80ZmJocUlUZzQzclZGYXNxdWhMM0hxdnBtelpGaGl0eERWemUwaFRxQzhKVWxIajdHUUp4bUh0VkVzRzF5dXREbzdXSnM5Q1Bn?oc=5" target="_blank" rel="noopener noreferrer">Pix bate recorde histórico de transações em um dia</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Maringa.Com</span>
+                    <span class="separador">•</span>
+                    <span class="data">Qui, 10 Dec 2026 17:25:41 GMT</span>
+                </div>
+                <p class="resumo">O sistema de pagamentos instantâneos Pix registrou um novo recorde histórico no volume de transações processadas em um único dia. A marca reforça a consolidação da ferramenta no ecossistema de pagamentos brasileiro.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMijgFBVV95cUxONm9ndEptX08xZXE1WFB2QUY5Rm1GSnl2Z3BlTkYyb2tkaWU0YlR0TjNtakh1NGVmOGk1ZUkxd0xISE5rUW80ZmJocUlUZzQzclZGYXNxdWhMM0hxdnBtelpGaGl0eERWemUwaFRxQzhKVWxIajdHUUp4bUh0VkVzRzF5dXREbzdXSnM5Q1Bn?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMipwFBVV95cUxOa0NSbFdzeVN6UWRSbDRUYnRBVlRUeV9jQjRldXdFeW1ZQUR2QzNnQ3NpcF9ROC1iMS1MTEM5Zks1UU1ldGMyRkNfelVNZjVGcmdTS1JmQmR3RGd0VDZscGZyR2V5eklqUTUyODNadXRiakFfZjRmNzlmV0haSUY5TnpHT0hmUVRMYl9qLXdmZlFSN1Jwd2YyOUFTTmhlZmZDR0pIUzJ3TQ?oc=5" target="_blank" rel="noopener noreferrer">Inter libera Pix com pontos Loop e dá pontos no agendamento de boletos</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Passageiro de Primeira</span>
+                    <span class="separador">•</span>
+                    <span class="data">Qui, 10 Dec 2026 21:50:23 GMT</span>
+                </div>
+                <p class="resumo">O Banco Inter anunciou novas funcionalidades para o seu programa de recompensas, permitindo o uso de pontos Loop em transações via Pix e concedendo pontuação em agendamentos de boletos. A iniciativa integra estratégias de fidelização ao ecossistema de pagamentos.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMipwFBVV95cUxOa0NSbFdzeVN6UWRSbDRUYnRBVlRUeV9jQjRldXdFeW1ZQUR2QzNnQ3NpcF9ROC1iMS1MTEM5Zks1UU1ldGMyRkNfelVNZjVGcmdTS1JmQmR3RGd0VDZscGZyR2V5eklqUTUyODNadXRiakFfZjRmNzlmV0haSUY5TnpHT0hmUVRMYl9qLXdmZlFSN1Jwd2YyOUFTTmhlZmZDR0pIUzJ3TQ?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMilwFBVV95cUxQUnJSbkdQWGtNb2hIMENsbGoxYVBseDRHeGFUSUxXZkxWOXc3SktTVmJyWGFKZVJUd1Z4YzlRb0hzbFdMTUNQLUIwRzdGTFNSVVJxckd1em96WUVXVHZIdFY4MEhUQ1ZRT3lLLUxUellnZWZDd2x3NUZfZUZpQmU1TXhJVGRnVjViSmY2b04tQy1GMGpkTUxB?oc=5" target="_blank" rel="noopener noreferrer">Nubank planeja ações tokenizadas e Pix global</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">ativovirtual.com.br</span>
+                    <span class="separador">•</span>
+                    <span class="data">Qui, 10 Dec 2026 16:18:33 GMT</span>
+                </div>
+                <p class="resumo">O Nubank anunciou planos para expandir sua atuação com o desenvolvimento de ações tokenizadas e iniciativas voltadas para o Pix global.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMilwFBVV95cUxQUnJSbkdQWGtNb2hIMENsbGoxYVBseDRHeGFUSUxXZkxWOXc3SktTVmJyWGFKZVJUd1Z4YzlRb0hzbFdMTUNQLUIwRzdGTFNSVVJxckd1em96WUVXVHZIdFY4MEhUQ1ZRT3lLLUxUellnZWZDd2x3NUZfZUZpQmU1TXhJVGRnVjViSmY2b04tQy1GMGpkTUxB?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMikAFBVV95cUxPMF9CU3FhYzRWZUE0azNWN1o0dTJrYmY1WFFlQ2l4TklCNml5cEgzeEFHRnRNaE9neUR1UXVlcTFFX2d0dXRVZXdJdUVFYU5odUdVRWEyMWpwdUJMOV9zelhBbDRUSmxicHZvQWF5MVRqWnFyZU9Xd01hLXY3WjdxNng0dldWbmNJRTl5aWlabjE?oc=5" target="_blank" rel="noopener noreferrer">Mesh compra Aurex para conectar stablecoins ao Pix do Brasil</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">CoinMarketCap</span>
+                    <span class="separador">•</span>
+                    <span class="data">Qui, 10 Dec 2026 20:45:00 GMT</span>
+                </div>
+                <p class="resumo">A aquisição da Aurex pela Mesh visa integrar transações com stablecoins diretamente ao sistema de pagamentos instantâneos brasileiro, o Pix. A iniciativa conecta criptoativos à infraestrutura de pagamentos nacional.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMikAFBVV95cUxPMF9CU3FhYzRWZUE0azNWN1o0dTJrYmY1WFFlQ2l4TklCNml5cEgzeEFHRnRNaE9neUR1UXVlcTFFX2d0dXRVZXdJdUVFYU5odUdVRWEyMWpwdUJMOV9zelhBbDRUSmxicHZvQWF5MVRqWnFyZU9Xd01hLXY3WjdxNng0dldWbmNJRTl5aWlabjE?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMixwFBVV95cUxPMHktWXRxMERWLTFVY2o2cUd6RkJKbk0wTFNmNk8yNUxqUU80eEJONlljbTA3OXZQSVB2ZFJENkJFQXJwNndkTTRySXB3YkdmRE1waGxsVjl6elpuR3ZlTkxLOUVkU3U0aHJwU2lQY2FxSy1qZmZlVmkycVhLaGJXSUtBM0xYQXo5d1l1UkEwTmNoWTVlcVg0R2lBTmM2R2xhazVPcEE3WEtMUVZ4ZkVGMWZBRU5MbTdBRVFmeHA3MkdOVWVzVW5z0gHMAUFVX3lxTFBJVkFyU3JTZ1lrRm9MTElZQ2dQUV9fS3EyNTAxbmU2eHhiazFPd252NFlnX2RaLUJqLWZzZV9PSWFBVWZrZUQzcml5MDFDaXl1bnByZjJISlpzZlhFcVRyekRDN3g3R0UxdzlPcVM0QndXZDZ5XzJMdDc3VXlxaHB0bXhsM2d3VTZIcHk0VmdKUVhyNkJCZG15R01FSWpiQld3eURBenQ5M0RLRnEzS2VmbTlQYngzRkhLcElxZ2FzdEdvN25FVXRyT0RMNQ?oc=5" target="_blank" rel="noopener noreferrer">CEO do Nubank compara stablecoins ao Pix após banco alcançar 143 milhões de clientes em 5 anos na NYSE</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Livecoins</span>
+                    <span class="separador">•</span>
+                    <span class="data">Qui, 10 Dec 2026 11:42:23 GMT</span>
+                </div>
+                <p class="resumo">O CEO do Nubank comparou o uso de stablecoins ao impacto do Pix durante balanço de crescimento do banco digital, que atingiu 143 milhões de clientes. A declaração reforça o debate sobre a evolução dos meios de pagamento e novas tecnologias financeiras.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMixwFBVV95cUxPMHktWXRxMERWLTFVY2o2cUd6RkJKbk0wTFNmNk8yNUxqUU80eEJONlljbTA3OXZQSVB2ZFJENkJFQXJwNndkTTRySXB3YkdmRE1waGxsVjl6elpuR3ZlTkxLOUVkU3U0aHJwU2lQY2FxSy1qZmZlVmkycVhLaGJXSUtBM0xYQXo5d1l1UkEwTmNoWTVlcVg0R2lBTmM2R2xhazVPcEE3WEtMUVZ4ZkVGMWZBRU5MbTdBRVFmeHA3MkdOVWVzVW5z0gHMAUFVX3lxTFBJVkFyU3JTZ1lrRm9MTElZQ2dQUV9fS3EyNTAxbmU2eHhiazFPd252NFlnX2RaLUJqLWZzZV9PSWFBVWZrZUQzcml5MDFDaXl1bnByZjJISlpzZlhFcVRyekRDN3g3R0UxdzlPcVM0QndXZDZ5XzJMdDc3VXlxaHB0bXhsM2d3VTZIcHk0VmdKUVhyNkJCZG15R01FSWpiQld3eURBenQ5M0RLRnEzS2VmbTlQYngzRkhLcElxZ2FzdEdvN25FVXRyT0RMNQ?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMirAFBVV95cUxOWnNLZ05kT3F4U013VkJBUllLblZvR1N0bmlKbHFibHFzeHhRMUZzbEMtT1J1SmlfcDkxeC04cl83dTJjRVY3d3J0QXhHcDZuZWFsXzMwTURwQmRhNlpxTFp5dFA4dmgtOHgzMkV4WmpVdUNmRGdSQlJyc2N2eW1OSGFpT3NrTGpLQkQzeVBtOVA4OE5Ja1psOU1KMjlSV0xVN2hIdlNMOG9GNm5C0gGsAUFVX3lxTE5ac0tnTmRPcXhTTXdWQkFSWUtuVm9HU3RuaUpscWJscXN4eFExFnNsQy1PUnVKaV9wOTF4LThyXzd1MmNFVjd3cnRBeEdwNm5lYWxfMzBNRHBCZGE2WnFMWnl0UDh2aC04eDMyRXhaalV1Q2ZEZ1JCUnJzY3Z5bU5IYWlPc2tMaktCRDN5UG05UDg4TklrWmw5TUoyOVJXTFU3aEh2U0w4b0Y2bkI?oc=5" target="_blank" rel="noopener noreferrer">Vital Card permite adicionar voucher do seguro à carteira digital</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">SEGS Portal Nacional</span>
+                    <span class="separador">•</span>
+                    <span class="data">Qua, 09 Dec 2026 17:46:44 GMT</span>
+                </div>
+                <p class="resumo">A Vital Card anunciou a integração de seus vouchers de seguro para armazenamento em carteiras digitais. A medida facilita o acesso dos clientes aos serviços por meio de dispositivos móveis.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMirAFBVV95cUxOWnNLZ05kT3F4U013VkJBUllLblZvR1N0bmlKbHFibHFzeHhRMUZzbEMtT1J1SmlfcDkxeC04cl83dTJjRVY3d3J0QXhHcDZuZWFsXzMwTURwQmRhNlpxTFp5dFA4dmgtOHgzMkV4WmpVdUNmRGdSQlJyc2N2eW1OSGFpT3NrTGpLQkQzeVBtOVA4OE5Ja1psOU1KMjlSV0xVN2hIdlNMOG9GNm5C0gGsAUFVX3lxTE5ac0tnTmRPcXhTTXdWQkFSWUtuVm9HU3RuaUpscWJscXN4eFExFnNsQy1PUnVKaV9wOTF4LThyXzd1MmNFVjd3cnRBeEdwNm5lYWxfMzBNRHBCZGE2WnFMWnl0UDh2aC04eDMyRXhaalV1Q2ZEZ1JCUnJzY3Z5bU5IYWlPc2tMaktCRDN5UG05UDg4TklrWmw5TUoyOVJXTFU3aEh2U0w4b0Y2bkI?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMihAFBVV95cUxQM1ViVk9nbjhXZE1tRHBsbFd1Y0t0dHZoUDJqSXBWS0U4UkpHVWdWNjIxaDRjNTlBR1V5YjNRNmV0cHJjNGJjbkVRa19Ea2JWTmlvWFpraFJZSXdwTjNvUFZTX2tjUHFCLU9aZGRqSHU3b21hN0p6TUxUdzRmcW9Zbm96a3k?oc=5" target="_blank" rel="noopener noreferrer">Nubank anuncia que quer criar &#x27;Pix global&#x27; com stablecoins e expandir operação para mais de 100 países</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">BitNotícias</span>
+                    <span class="separador">•</span>
+                    <span class="data">Qua, 09 Dec 2026 09:29:17 GMT</span>
+                </div>
+                <p class="resumo">O Nubank revelou planos de desenvolver um sistema de pagamentos global baseado em stablecoins, com o objetivo de expandir sua atuação para mais de 100 países. A iniciativa busca conectar transações instantâneas em escala internacional.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMihAFBVV95cUxQM1ViVk9nbjhXZE1tRHBsbFd1Y0t0dHZoUDJqSXBWS0U4UkpHVWdWNjIxaDRjNTlBR1V5YjNRNmV0cHJjNGJjbkVRa19Ea2JWTmlvWFpraFJZSXdwTjNvUFZTX2tjUHFCLU9aZGRqSHU3b21hN0p6TUxUdzRmcW9Zbm96a3k?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMipwFBVV95cUxQR1pJOEFUbTJzVjVieERtMFhaMnVrd0x4N0NCeFVkbWZXNkVyR1Bxa1c5TFVmOEwyQ0JWR0Z0N1N3Ni04NGhpeVJXb1dqMUFWMllfWDQyZFJ6Rjh4MTZ1akU2RGJyaFQ4d3RfUXc3MWotZ0ZsUTlVLUNXcFVFQzBkTk01Z3dsNUdDVnBwREF0MkhLY0xjNkViMEx4bjY2SEdzNDFxeEJIQQ?oc=5" target="_blank" rel="noopener noreferrer">Pix bate recorde e supera 330 milhões de transações em um dia</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Sobral em Revista</span>
+                    <span class="separador">•</span>
+                    <span class="data">Qua, 09 Dec 2026 19:00:05 GMT</span>
+                </div>
+                <p class="resumo">O sistema de pagamentos instantâneos do Banco Central registrou um novo recorde histórico, ultrapassando 330 milhões de transações processadas em um único dia.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMipwFBVV95cUxQR1pJOEFUbTJzVjVieERtMFhaMnVrd0x4N0NCeFVkbWZXNkVyR1Bxa1c5TFVmOEwyQ0JWR0Z0N1N3Ni04NGhpeVJXb1dqMUFWMllfWDQyZFJ6Rjh4MTZ1akU2RGJyaFQ4d3RfUXc3MWotZ0ZsUTlVLUNXcFVFQzBkTk01Z3dsNUdDVnBwREF0MkhLY0xjNkViMEx4bjY2SEdzNDFxeEJIQQ?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMiRkFVX3lxTFBIcjNiNjJFQ25veV9lLXAtUVNqcWFaM3BTeFdaNFhTcm9MYkVST0FURXpEUHp3UGNGNVU1aUdyVy16NlVRLXc?oc=5" target="_blank" rel="noopener noreferrer">Inter libera Pix com pontos Loop e transforma boletos em recompensas</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">gamepad.com.br</span>
+                    <span class="separador">•</span>
+                    <span class="data">Qui, 10 Dec 2026 23:10:09 GMT</span>
+                </div>
+                <p class="resumo">O Banco Inter lançou uma funcionalidade que permite utilizar pontos do seu programa de recompensas para realizar transações via Pix e pagar boletos.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMiRkFVX3lxTFBIcjNiNjJFQ25veV9lLXAtUVNqcWFaM3BTeFdaNFhTcm9MYkVST0FURXpEUHp3UGNGNVU1aUdyVy16NlVRLXc?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMivgFBVV95cUxPZVBVVDRGdXRIVnRJOGJwU2JIUzA0UHZ4bzFuY3B1dEQ3dWEtU0RPVVFHcy00eG1XVEd5eHdQVE9sNVhLQmRPYVY1Z3dkRG1GeVJYWnNvQUF0RDV4aUdxUUJod2lWZ2ZyWDdHcWNaNzA4V1ZXNDdnZGhMbzJFY0RVUkhXNTJGRTBIUFVzUExrR1NFS2owb084SDN6aUNkM25lemNEaGpNb2o0NTNLQUFhS19DelVhZlhWMmdac1Bn?oc=5" target="_blank" rel="noopener noreferrer">Pix registra recorde histórico e supera 330 milhões de transações em 24 horas</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Bonde</span>
+                    <span class="separador">•</span>
+                    <span class="data">Qua, 09 Dec 2026 13:17:00 GMT</span>
+                </div>
+                <p class="resumo">O sistema de pagamentos instantâneos do Banco Central atingiu uma marca histórica de volume transacional em um único dia. A alta demonstra a contínua consolidação do Pix como principal meio de pagamento no país.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMivgFBVV95cUxPZVBVVDRGdXRIVnRJOGJwU2JIUzA0UHZ4bzFuY3B1dEQ3dWEtU0RPVVFHcy00eG1XVEd5eHdQVE9sNVhLQmRPYVY1Z3dkRG1GeVJYWnNvQUF0RDV4aUdxUUJod2lWZ2ZyWDdHcWNaNzA4V1ZXNDdnZGhMbzJFY0RVUkhXNTJGRTBIUFVzUExrR1NFS2owb084SDN6aUNkM25lemNEaGpNb2o0NTNLQUFhS19DelVhZlhWMmdac1Bn?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMiygFBVV95cUxPd0U0N3JlQ1NOWGlPaHZFVWxXTExXX05LWVdTaEZNUmMzTXJNd0ZNZU5INjNxV0loQXdfcFBxNkdNRV83Q1FxTDV4cGNLUnNkVjhyOWZlbktlX1hzc0RybnZBa3cySU5aNEtadkRIMXJJbTMzQmlocGE5N3lxa2NkSml0SnA3Um0zM2dzdGtKejFoVU1xRUJsUXl3Y1c3UzJyMU5qeDBlaFlFNjZSS1dxaVFTQklYeWs3RDc3WGU5dF9yM1AtTTlGb3Vn0gHPAUFVX3lxTE1lc0o4RHpJblN3S0k3bzVtVF9PMjBTbzZvQUVuV2RPMGd0NzJkMzBkV21YUEh6UG50Nk1nYXFiYnRpR21YRkVQdTNTYjJHSkN2M2ctX0pQaU1qTUxwR2dFZ2JHMDI2c3hPU0J5X2gyU01ZRW5Kb1Z5bXRvb0ZudmxLWVY5Q3UzdlhzajdOeWIyLWF0TUYtall1T0Y0NTU5Ry1GaGpHcXZQbGpFSnJWLU9EblNlcmdrVXpwaDI0by15MEFYX3J6b1BacmtESWxFbw?oc=5" target="_blank" rel="noopener noreferrer">Nubank planeja oferecer ações e ETFs tokenizados, ampliar uso de stablecoins e criar “Pix global”</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Portal do Bitcoin</span>
+                    <span class="separador">•</span>
+                    <span class="data">Qui, 10 Dec 2026 16:06:00 GMT</span>
+                </div>
+                <p class="resumo">A fintech anunciou planos estratégicos para expandir sua atuação em ativos digitais, tokenização e soluções de pagamentos internacionais. A iniciativa reforça a corrida das instituições financeiras por inovação na infraestrutura de pagamentos.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMiygFBVV95cUxPd0U0N3JlQ1NOWGlPaHZFVWxXTExXX05LWVdTaEZNUmMzTXJNd0ZNZU5INjNxV0loQXdfcFBxNkdNRV83Q1FxTDV4cGNLUnNkVjhyOWZlbktlX1hzc0RybnZBa3cySU5aNEtadkRIMXJJbTMzQmlocGE5N3lxa2NkSml0SnA3Um0zM2dzdGtKejFoVU1xRUJsUXl3Y1c3UzJyMU5qeDBlaFlFNjZSS1dxaVFTQklYeWs3RDc3WGU5dF9yM1AtTTlGb3Vn0gHPAUFVX3lxTE1lc0o4RHpJblN3S0k3bzVtVF9PMjBTbzZvQUVuV2RPMGd0NzJkMzBkV21YUEh6UG50Nk1nYXFiYnRpR21YRkVQdTNTYjJHSkN2M2ctX0pQaU1qTUxwR2dFZ2JHMDI2c3hPU0J5X2gyU01ZRW5Kb1Z5bXRvb0ZudmxLWVY5Q3UzdlhzajdOeWIyLWF0TUYtall1T0Y0NTU5Ry1GaGpHcXZQbGpFSnJWLU9EblNlcmdrVXpwaDI0by15MEFYX3J6b1BacmtESWxFbw?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMioAFBVV95cUxNa2JLYnI5OFpJdWttV1NZNlpTX3hzOVk2clEzYjlFZDh6ekp5X3dpSl9NU2pJLWJ1ZVFMaDlOMWhkc0FwR01qQ3BKRUV3MUxXT2hXaV8zMjE1Wm9pbVk1UERuTWpnODRqSjZJci1XNldoUFpKWWxfSGszb2RfZzIycWZfclc4OGRZOWFmQ2ROWGJ6d2NWbTBoeGxuQTl3cnhN?oc=5" target="_blank" rel="noopener noreferrer">Detran da Paraíba adota Pix como opção de pagamento do Licenciamento</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Paraíba dia a dia</span>
+                    <span class="separador">•</span>
+                    <span class="data">Qua, 09 Dec 2026 15:26:04 GMT</span>
+                </div>
+                <p class="resumo">O Departamento Estadual de Trânsito da Paraíba passou a aceitar o Pix como forma de pagamento para taxas de licenciamento de veículos. A medida visa agilizar a arrecadação e oferecer mais comodidade aos contribuintes.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMioAFBVV95cUxNa2JLYnI5OFpJdWttV1NZNlpTX3hzOVk2clEzYjlFZDh6ekp5X3dpSl9NU2pJLWJ1ZVFMaDlOMWhkc0FwR01qQ3BKRUV3MUxXT2hXaV8zMjE1Wm9pbVk1UERuTWpnODRqSjZJci1XNldoUFpKWWxfSGszb2RfZzIycWZfclc4OGRZOWFmQ2ROWGJ6d2NWbTBoeGxuQTl3cnhN?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMi6gFBVV95cUxQSGJNWHl6OXJwRVlFSXB1azRnVFJDSzgxR2VPdl9nbHZPLVpoSU9JcHpJcF94YTU2NGRsX0NaX29DOWtLVkFWd3JZNXZkUWRSTTZTWGdETGgyOEVhN0Z6NzR3NHgxMy1CNUdibVE0VF9kaDJrRmRpRFJCX3VneDlWSk9qX0xGYXctc0ZGbWZhcHMyYk9udHFRdnExVDZuOWJxeVhaQVRWc1pGemtibk1fZkFyNWRCQWRDV0dfbWNQM1hFRWdnenNFdXlGQUd1TzdDRzI2Z19SNXZtcTF0RkkxWk9vX2Z0VlhqQkE?oc=5" target="_blank" rel="noopener noreferrer">Pagamentos de brasileiros no exterior via Pix avançam 62,65% no 3º trimestre, diz empresa</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Repórter PB</span>
+                    <span class="separador">•</span>
+                    <span class="data">Qua, 09 Dec 2026 19:58:00 GMT</span>
+                </div>
+                <p class="resumo">Dados divulgados indicam um crescimento expressivo de mais de 60% no uso do Pix por brasileiros em transações internacionais no terceiro trimestre. O avanço reflete a expansão das opções de pagamentos instantâneos fora do país.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMi6gFBVV95cUxQSGJNWHl6OXJwRVlFSXB1azRnVFJDSzgxR2VPdl9nbHZPLVpoSU9JcHpJcF94YTU2NGRsX0NaX29DOWtLVkFWd3JZNXZkUWRSTTZTWGdETGgyOEVhN0Z6NzR3NHgxMy1CNUdibVE0VF9kaDJrRmRpRFJCX3VneDlWSk9qX0xGYXctc0ZGbWZhcHMyYk9udHFRdnExVDZuOWJxeVhaQVRWc1pGemtibk1fZkFyNWRCQWRDV0dfbWNQM1hFRWdnenNFdXlGQUd1TzdDRzI2Z19SNXZtcTF0RkkxWk9vX2Z0VlhqQkE?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+        </section>
+        
+
+        <section class="bloco-tema">
+            <div class="bloco-cabecalho">
+                <h2>Segurança</h2>
+            </div>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMib0FVX3lxTFAxT3Nkbmt2dm5vc0ZuY0prQlNtUkF1RFM1OU82aUlOZDN1a0xEX3RZNW9LWGZGYTlZUWY3MkRJNWlzdkJjNzViZGltUkNjcnFTM25GQy1MUDFHMlNsbHE5NE1hSEIyQnZnRmpnd1lnNA?oc=5" target="_blank" rel="noopener noreferrer">Golpe do falso aluguel com Pix causa prejuízo médio de R$ 3.215, 70% acima da média das fraudes</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">portas.com.br</span>
+                    <span class="separador">•</span>
+                    <span class="data">Qui, 10 Dec 2026 09:00:00 GMT</span>
+                </div>
+                <p class="resumo">Levantamento aponta que o golpe do falso aluguel utilizando o Pix gera prejuízos financeiros significativamente superiores à média de outras fraudes no sistema.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMib0FVX3lxTFAxT3Nkbmt2dm5vc0ZuY0prQlNtUkF1RFM1OU82aUlOZDN1a0xEX3RZNW9LWGZGYTlZUWY3MkRJNWlzdkJjNzViZGltUkNjcnFTM25GQy1MUDFHMlNsbHE5NE1hSEIyQnZnRmpnd1lnNA?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMilAJBVV95cUxPSlFad0d1M2x3aDB5dDNPOVVybXNMeVRfeUxhQ3paY3VySjlnRkFYal9Ta3dkbkFTSDE4VFc3R2cxbkt2d3AyWjRLLUUxZG4zU1lNQUVKY1RKTnF4aDRZS1JIWGRtUmg1eXFwV0dNcE50NV9pTHdnYVhRck1ETzJKY25CbEdOVnR3ZWlHWGFFTEs2UkRiNzlsUE5ZNjVUaW1DYkRUaTgtM3pSSkpwNjNla3VEY2huR3NHSWpqTmlUa2c1cUFZRGREeXhnQi1pdzhjaW12ZDNLYzZnWnlyaTF4XzM4SDBsZnZGMlNiajNrZVR1MFJrZmJNWC1pMGpXOG44WGxtNmt3QzF4bk5IRURSQXBFNEI?oc=5" target="_blank" rel="noopener noreferrer">Deixar Pix errado parado pode encarecer a devolução e virar processo: veja como agir sem cair em golpe</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Terra</span>
+                    <span class="separador">•</span>
+                    <span class="data">Qui, 10 Dec 2026 23:11:00 GMT</span>
+                </div>
+                <p class="resumo">Matéria orienta sobre os procedimentos corretos ao receber um Pix por engano, alertando para riscos de golpes e custos de devolução. A discussão aborda a segurança e a operação de transações instantâneas.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMilAJBVV95cUxPSlFad0d1M2x3aDB5dDNPOVVybXNMeVRfeUxhQ3paY3VySjlnRkFYal9Ta3dkbkFTSDE4VFc3R2cxbkt2d3AyWjRLLUUxZG4zU1lNQUVKY1RKTnF4aDRZS1JIWGRtUmg1eXFwV0dNcE50NV9pTHdnYVhRck1ETzJKY25CbEdOVnR3ZWlHWGFFTEs2UkRiNzlsUE5ZNjVUaW1DYkRUaTgtM3pSSkpwNjNla3VEY2huR3NHSWpqTmlUa2c1cUFZRGREeXhnQi1pdzhjaW12ZDNLYzZnWnlyaTF4XzM4SDBsZnZGMlNiajNrZVR1MFJrZmJNWC1pMGpXOG44WGxtNmt3QzF4bk5IRURSQXBFNEI?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+        </section>
+        </main>
+
+            <footer class="rodape-pagina">Monitoramento automatizado de imprensa • Abecs</footer>
+        </div>
+    </div>
+</body>
+</html>
