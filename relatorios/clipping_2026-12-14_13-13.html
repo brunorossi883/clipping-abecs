@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clipping Executivo — Abecs</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f4f7f5;
+            color: #575756;
+            margin: 0;
+            padding: 28px 16px;
+            line-height: 1.65;
+        }
+        .layout-geral {
+            max-width: 1180px;
+            margin: 0 auto;
+            display: flex;
+            gap: 24px;
+            align-items: flex-start;
+        }
+        .sidebar {
+            width: 280px;
+            flex-shrink: 0;
+            position: sticky;
+            top: 24px;
+            max-height: calc(100vh - 48px);
+            overflow-y: auto;
+            background-color: #ffffff;
+            border: 1px solid #dfe6e2;
+            border-top: 4px solid #225334;
+            border-radius: 10px;
+            padding: 18px;
+        }
+        .sidebar-titulo {
+            margin: 0 0 12px 0;
+            font-size: 15px;
+            font-weight: 700;
+            color: #225334;
+            border-bottom: 1px solid #dfe6e2;
+            padding-bottom: 8px;
+        }
+        .grupo-ano > summary,
+        .grupo-mes > summary,
+        .grupo-dia > summary {
+            cursor: pointer;
+            list-style: none;
+            user-select: none;
+        }
+        .rotulo-ano {
+            font-weight: 700;
+            font-size: 14px;
+            color: #225334;
+            padding: 6px 4px;
+        }
+        .conteudo-ano {
+            padding-left: 10px;
+            border-left: 2px solid #dfe6e2;
+            margin-bottom: 8px;
+        }
+        .rotulo-mes {
+            font-weight: 700;
+            font-size: 13px;
+            color: #047c46;
+            padding: 5px 4px;
+        }
+        .conteudo-mes {
+            padding-left: 10px;
+            margin-bottom: 6px;
+        }
+        .rotulo-dia {
+            font-weight: 600;
+            font-size: 12.5px;
+            color: #575756;
+            padding: 4px 2px;
+        }
+        .lista-edicoes {
+            padding-left: 10px;
+            margin: 4px 0 8px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .link-edicao {
+            font-size: 12px;
+            color: #575756;
+            text-decoration: none;
+            padding: 4px 8px;
+            border-radius: 5px;
+            background-color: #f8faf9;
+        }
+        .link-edicao:hover,
+        .link-edicao.ativo {
+            background-color: #ffde0c;
+            color: #225334;
+            font-weight: 700;
+        }
+        .qtd-mini {
+            opacity: 0.8;
+        }
+        .conteudo-principal {
+            flex: 1;
+            min-width: 0;
+        }
+        .cabecalho {
+            background-color: #ffffff;
+            border: 1px solid #dfe6e2;
+            border-top: 5px solid #047c46;
+            border-radius: 10px;
+            padding: 24px 28px;
+            margin-bottom: 18px;
+        }
+        .barra-logo {
+            margin-bottom: 14px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #ffde0c;
+        }
+        .cabecalho h1 {
+            margin: 0 0 6px 0;
+            font-size: 21px;
+            font-weight: 700;
+            line-height: 1.35;
+            color: #225334;
+        }
+        .subtitulo {
+            margin: 0;
+            font-size: 13px;
+            color: #575756;
+        }
+        .aviso-topo {
+            font-size: 12.5px;
+            background-color: #ffffff;
+            border: 1px solid #dfe6e2;
+            border-left: 4px solid #9c9b52;
+            border-radius: 8px;
+            padding: 10px 16px;
+            margin-bottom: 24px;
+        }
+        .aviso-topo a {
+            color: #047c46;
+            font-weight: 700;
+            text-decoration: none;
+        }
+        .bloco-tema {
+            margin-bottom: 32px;
+        }
+        .bloco-cabecalho {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 2px solid #047c46;
+            padding-bottom: 8px;
+            margin-bottom: 18px;
+        }
+        .bloco-cabecalho h2 {
+            margin: 0;
+            font-size: 18px;
+            color: #225334;
+        }
+        .card {
+            background-color: #ffffff;
+            border: 1px solid #dfe6e2;
+            border-left: 5px solid #047c46;
+            border-radius: 8px;
+            padding: 20px 24px;
+            margin-bottom: 18px;
+        }
+        .manchete {
+            margin: 0 0 8px 0;
+            font-size: 17px;
+            font-weight: 700;
+            line-height: 1.42;
+        }
+        .manchete a {
+            color: #225334;
+            text-decoration: none;
+        }
+        .meta-linha {
+            font-size: 12.5px;
+            color: #575756;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+        .veiculo {
+            font-weight: 700;
+            color: #047c46;
+        }
+        .separador {
+            color: #9c9b52;
+            margin: 0 6px;
+        }
+        .resumo {
+            margin: 0 0 14px 0;
+            font-size: 14px;
+            line-height: 1.68;
+            color: #575756;
+        }
+        .card-rodape {
+            padding-top: 10px;
+            border-top: 1px solid #dfe6e2;
+        }
+        .link-materia {
+            font-size: 13px;
+            font-weight: 700;
+            color: #047c46;
+            text-decoration: none;
+        }
+        .vazio {
+            background-color: #ffffff;
+            border: 1px solid #dfe6e2;
+            border-radius: 8px;
+            padding: 28px;
+            text-align: center;
+            color: #575756;
+        }
+        .rodape-pagina {
+            margin-top: 28px;
+            padding-top: 14px;
+            border-top: 1px solid #dfe6e2;
+            text-align: center;
+            font-size: 12px;
+            color: #575756;
+        }
+        @media (max-width: 900px) {
+            .layout-geral {
+                flex-direction: column;
+            }
+            .sidebar {
+                position: static;
+                max-height: none;
+                overflow-y: visible;
+                width: 100%;
+                box-sizing: border-box;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="layout-geral">
+        <aside class="sidebar">
+            <h2 class="sidebar-titulo">Histórico de Edições</h2>
+            
+        <details class="grupo-ano" open>
+            <summary class="rotulo-ano">2026</summary>
+            <div class="conteudo-ano">
+                
+            <details class="grupo-mes" open>
+                <summary class="rotulo-mes">12 - Dezembro</summary>
+                <div class="conteudo-mes">
+                    
+                <details class="grupo-dia" open>
+                    <summary class="rotulo-dia">14/12/2026</summary>
+                    <div class="lista-edicoes">
+                        <a class="link-edicao" href="index.html">Atual 13:13 <span class="qtd-mini">(47)</span></a><a class="link-edicao ativo" href="clipping_2026-12-14_13-13.html">Edição 13:13 <span class="qtd-mini">(47)</span></a>
+                    </div>
+                </details>
+                
+                <details class="grupo-dia" open>
+                    <summary class="rotulo-dia">11/12/2026</summary>
+                    <div class="lista-edicoes">
+                        <a class="link-edicao" href="clipping_2026-12-11_19-01.html">Edição 19:01 <span class="qtd-mini">(22)</span></a><a class="link-edicao" href="clipping_2026-12-11_16-34.html">Edição 16:34 <span class="qtd-mini">(26)</span></a><a class="link-edicao" href="clipping_2026-12-11_01-20.html">Edição 01:20 <span class="qtd-mini">(20)</span></a>
+                    </div>
+                </details>
+                
+                <details class="grupo-dia" open>
+                    <summary class="rotulo-dia">10/12/2026</summary>
+                    <div class="lista-edicoes">
+                        <a class="link-edicao" href="clipping_2026-12-10_13-08.html">Edição 13:08 <span class="qtd-mini">(34)</span></a>
+                    </div>
+                </details>
+                
+                <details class="grupo-dia" open>
+                    <summary class="rotulo-dia">08/12/2026</summary>
+                    <div class="lista-edicoes">
+                        <a class="link-edicao" href="clipping_2026-12-08_19-01.html">Edição 19:01 <span class="qtd-mini">(14)</span></a><a class="link-edicao" href="clipping_2026-12-08_15-08.html">Edição 15:08 <span class="qtd-mini">(12)</span></a><a class="link-edicao" href="clipping_2026-12-08_14-52.html">Edição 14:52 <span class="qtd-mini">(21)</span></a><a class="link-edicao" href="clipping_2026-12-08_13-08.html">Edição 13:08 <span class="qtd-mini">(32)</span></a>
+                    </div>
+                </details>
+                
+                <details class="grupo-dia" open>
+                    <summary class="rotulo-dia">07/12/2026</summary>
+                    <div class="lista-edicoes">
+                        <a class="link-edicao" href="clipping_2026-12-07_19-03.html">Edição 19:03 <span class="qtd-mini">(37)</span></a><a class="link-edicao" href="clipping_2026-12-07_13-13.html">Edição 13:13 <span class="qtd-mini">(38)</span></a>
+                    </div>
+                </details>
+                
+                <details class="grupo-dia" open>
+                    <summary class="rotulo-dia">04/12/2026</summary>
+                    <div class="lista-edicoes">
+                        <a class="link-edicao" href="clipping_2026-12-04_19-02.html">Edição 19:02 <span class="qtd-mini">(2)</span></a><a class="link-edicao" href="clipping_2026-12-04_17-17.html">Edição 17:17 <span class="qtd-mini">(37)</span></a><a class="link-edicao" href="clipping_2026-12-04_17-14.html">Edição 17:14 <span class="qtd-mini">(33)</span></a>
+                    </div>
+                </details>
+                
+                <details class="grupo-dia" open>
+                    <summary class="rotulo-dia">02/12/2026</summary>
+                    <div class="lista-edicoes">
+                        <a class="link-edicao" href="clipping_2026-12-02_17-07.html">Edição 17:07 <span class="qtd-mini">(4)</span></a><a class="link-edicao" href="clipping_2026-12-02_15-25.html">Edição 15:25 <span class="qtd-mini">(63)</span></a>
+                    </div>
+                </details>
+                
+                <details class="grupo-dia" open>
+                    <summary class="rotulo-dia">01/12/2026</summary>
+                    <div class="lista-edicoes">
+                        <a class="link-edicao" href="clipping_2026-12-01_09-11.html">Edição 09:11 <span class="qtd-mini">(26)</span></a>
+                    </div>
+                </details>
+                
+                </div>
+            </details>
+            
+            <details class="grupo-mes" open>
+                <summary class="rotulo-mes">11 - Novembro</summary>
+                <div class="conteudo-mes">
+                    
+                <details class="grupo-dia" open>
+                    <summary class="rotulo-dia">30/11/2026</summary>
+                    <div class="lista-edicoes">
+                        <a class="link-edicao" href="clipping_2026-11-30_16-59.html">Edição 16:59 <span class="qtd-mini">(7)</span></a><a class="link-edicao" href="clipping_2026-11-30_16-16.html">Edição 16:16 <span class="qtd-mini">(6)</span></a><a class="link-edicao" href="clipping_2026-11-30_15-44.html">Edição 15:44 <span class="qtd-mini">(7)</span></a><a class="link-edicao" href="clipping_2026-11-30_15-28.html">Edição 15:28 <span class="qtd-mini">(21)</span></a><a class="link-edicao" href="clipping_2026-11-30_15-05.html">Edição 15:05 <span class="qtd-mini">(80)</span></a><a class="link-edicao" href="clipping_2026-11-30_14-40.html">Edição 14:40 <span class="qtd-mini">(2)</span></a><a class="link-edicao" href="clipping_2026-11-30_13-15.html">Edição 13:15 <span class="qtd-mini">(10)</span></a><a class="link-edicao" href="clipping_2026-11-30_11-13.html">Edição 11:13 <span class="qtd-mini">(40)</span></a>
+                    </div>
+                </details>
+                
+                </div>
+            </details>
+            
+            </div>
+        </details>
+        
+        </aside>
+
+        <div class="conteudo-principal">
+            <header class="cabecalho">
+                <div class="barra-logo"><img src="assets/logo_abecs.png" alt="Logo Abecs" style="height: 42px; width: auto; display: block;" /></div>
+                <h1>Clipping Abecs</h1>
+                <p class="subtitulo">Gerado em 14/12/2026 às 13:13</p>
+            </header>
+
+            <div class="aviso-topo"><a href="index.html">Ir para a edição mais recente</a></div>
+
+            <main>
+        <section class="bloco-tema">
+            <div class="bloco-cabecalho">
+                <h2>Meios de pagamento</h2>
+            </div>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMirwFBVV95cUxQZ3VYaGtvNjJyWV9CRUtidVdyZ0dpcmFRWWl4SlRBM0hLSEtFM0NNOEEtWW84VUR6WDBBeGJ1N0RRNWI3NkI5aTJnVjk0OFNnTTNDVWx3eXBoNDZhekx4X1k4c3FxTVgxNVgzRDdISEVSejFXWFVsOXZjQlFqTnlZR3ppLWhnSVRHMW9CM2hDeXdxQm10OFVOc0VHc0cyZGduWUlxOE5nMmZWRUNuc3VB0gG0AUFVX3lxTE9UVFlobWlGVXVtdHNhMlR5VGVSNm82VlBIU2tyY20wSU5LUTkxSFJaVjBaRjNLT2tEdkRYR2R3b0xRNzNKaVllY0RTSV9WV0p1eG42NFkzNTdpVDc0WXh0LUVRRFNpR2ZUSlhDallxMFBydks4OTBXS1VmZ1NMQURRTlMxQlZ6MUdZVGt1emRDQTY2elNEaFZXTGRTT2hKVGZTSnp1dTBXMzFDcU1MRXRORjlGdQ?oc=5" target="_blank" rel="noopener noreferrer">Bancos se mobilizam para barrar teto de juros do cartão de crédito nos EUA</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">InfoMoney</span>
+                    <span class="separador">•</span>
+                    <span class="data">Dom, 13 Dec 2026 19:41:00 GMT</span>
+                </div>
+                <p class="resumo">Instituições financeiras nos Estados Unidos articulam ações para impedir a implementação de limites legais às taxas de juros cobradas no cartão de crédito. O setor alega que a medida pode restringir a oferta de crédito e afetar a rentabilidade dos emissores.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMirwFBVV95cUxQZ3VYaGtvNjJyWV9CRUtidVdyZ0dpcmFRWWl4SlRBM0hLSEtFM0NNOEEtWW84VUR6WDBBeGJ1N0RRNWI3NkI5aTJnVjk0OFNnTTNDVWx3eXBoNDZhekx4X1k4c3FxTVgxNVgzRDdISEVSejFXWFVsOXZjQlFqTnlZR3ppLWhnSVRHMW9CM2hDeXdxQm10OFVOc0VHc0cyZGduWUlxOE5nMmZWRUNuc3VB0gG0AUFVX3lxTE9UVFlobWlGVXVtdHNhMlR5VGVSNm82VlBIU2tyY20wSU5LUTkxSFJaVjBaRjNLT2tEdkRYR2R3b0xRNzNKaVllY0RTSV9WV0p1eG42NFkzNTdpVDc0WXh0LUVRRFNpR2ZUSlhDallxMFBydks4OTBXS1VmZ1NMQURRTlMxQlZ6MUdZVGt1emRDQTY2elNEaFZXTGRTT2hKVGZTSnp1dTBXMzFDcU1MRXRORjlGdQ?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMi6gFBVV95cUxOWkRjU1NCMjlheDh4T1hMX1ZZNDRmM0syQ2dOSGVpcXFsbG9UUlNuY2xaSVkzdTJ1NktBSlRReGFpMkhiUDd0d25GYzVpUmVzeml0aWpFRlVNTm1kb1lsSHdqTkptdEpHM1BvLVNhek83REd6S0YxU0k3NnVySlRYOGZGMlRHQ2h2QllnNmE2VE5YVW1haTNMMVhXZGVSRDRxb3B4cU1ydEdRS0l1d0FjMFZGMVMxV3hUVW9zQ1VWR3JsbDdjZlMwTFpRcFg2aXkzUloydFRpNjAzSnlaLXFrcUw3NERqNVF6UnfSAfgBQVVfeXFMUEZTdm9pWkJRQlB5MWF4YnhlTmNRVFdKcTRqRnFUWGVSWXFrbTF1N2hyc2RtVlE2S1VYdFkya3dfLVVZdGQ3eUxhN0xsZlY3UzdrNjFqWnVFSGp6ZmQ4LWdzTGZaNmpxMm9hY2lzTjl6RVZpOG4xbkdNdFZkcmFwNXZGWGZHdUJXZDExSVB6WnB3SFY5MTFJbHNQUVlBY1haaVVFemF1NkdUSFVhalVrZ1pLb20xczllZ2JJREppMmpoUmNLTkRCU3kyWEtXWmZMcDh5a3RkRXVXSmpRVTNRU0x0azZjdWNmRUNXdDN0eHFlbVZLTkhESXY?oc=5" target="_blank" rel="noopener noreferrer">Transporte coletivo de Sorocaba passa a aceitar pagamentos por Pix em ônibus e terminais</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">G1</span>
+                    <span class="separador">•</span>
+                    <span class="data">Dom, 13 Dec 2026 21:30:10 GMT</span>
+                </div>
+                <p class="resumo">A cidade de Sorocaba implementa o pagamento de passagens de transporte público utilizando o Pix nos ônibus e terminais.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMi6gFBVV95cUxOWkRjU1NCMjlheDh4T1hMX1ZZNDRmM0syQ2dOSGVpcXFsbG9UUlNuY2xaSVkzdTJ1NktBSlRReGFpMkhiUDd0d25GYzVpUmVzeml0aWpFRlVNTm1kb1lsSHdqTkptdEpHM1BvLVNhek83REd6S0YxU0k3NnVySlRYOGZGMlRHQ2h2QllnNmE2VE5YVW1haTNMMVhXZGVSRDRxb3B4cU1ydEdRS0l1d0FjMFZGMVMxV3hUVW9zQ1VWR3JsbDdjZlMwTFpRcFg2aXkzUloydFRpNjAzSnlaLXFrcUw3NERqNVF6UnfSAfgBQVVfeXFMUEZTdm9pWkJRQlB5MWF4YnhlTmNRVFdKcTRqRnFUWGVSWXFrbTF1N2hyc2RtVlE2S1VYdFkya3dfLVVZdGQ3eUxhN0xsZlY3UzdrNjFqWnVFSGp6ZmQ4LWdzTGZaNmpxMm9hY2lzTjl6RVZpOG4xbkdNdFZkcmFwNXZGWGZHdUJXZDExSVB6WnB3SFY5MTFJbHNQUVlBY1haaVVFemF1NkdUSFVhalVrZ1pLb20xczllZ2JJREppMmpoUmNLTkRCU3kyWEtXWmZMcDh5a3RkRXVXSmpRVTNRU0x0azZjdWNmRUNXdDN0eHFlbVZLTkhESXY?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMilwFBVV95cUxQMVhJWjgwTzgtbGlFeXVtTGtObTRCWm1ESGZYekx4RTZrUkQ1eFdna2tlQmFLV01wQy1ZS2QtV0w4TVRLejhqZlBPbWdjZjkxdU5LbkFaSVg2OFdPVzhpUFlXVjRLN3pYdTNkai1taXFsYWxTYUprQTdJNkhaVVg5cVhJRnJ5eEVVZ2pkS0wtOGlWLUJDZF8w?oc=5" target="_blank" rel="noopener noreferrer">Quatro em cada 10 brasileiros usaram Pix no crédito em 2026</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Monitor Mercantil</span>
+                    <span class="separador">•</span>
+                    <span class="data">Seg, 14 Dec 2026 15:50:18 GMT</span>
+                </div>
+                <p class="resumo">Levantamento aponta que 40% dos consumidores brasileiros já recorreram à modalidade de Pix parcelado ou financiado no cartão de crédito em 2026. A funcionalidade ganha adesão ao combinar a agilidade do pagamento instantâneo com a conveniência do parcelamento.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMilwFBVV95cUxQMVhJWjgwTzgtbGlFeXVtTGtObTRCWm1ESGZYekx4RTZrUkQ1eFdna2tlQmFLV01wQy1ZS2QtV0w4TVRLejhqZlBPbWdjZjkxdU5LbkFaSVg2OFdPVzhpUFlXVjRLN3pYdTNkai1taXFsYWxTYUprQTdJNkhaVVg5cVhJRnJ5eEVVZ2pkS0wtOGlWLUJDZF8w?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMivwFBVV95cUxNaXgzMFRqVXpObHFzLWtxYnBCTnNaZUY4X2ZDVWJtUmpPSUdtNVBaQVo5LU9PbC1lTVNaZ3gwN1R5LWNYWFhXUW8yRjluZUdXT0hJclk3ZDd1VWtHNXljVUI5X216WGFSeTdHdzd5VXZMdy1jc29aU3FQdkI5NVRMQVJpZklBRW1pUFIyTDh1aTdKR0kwQmhoX1B2Ynplei1OUHVUeTh6VjJ3ckFDNVo4cWF6dFFBMS0tU2lYRGtONA?oc=5" target="_blank" rel="noopener noreferrer">Bancos dos EUA se mobilizam contra proposta de teto de 10% nos juros do cartão de crédito</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Times Brasil | CNBC</span>
+                    <span class="separador">•</span>
+                    <span class="data">Dom, 13 Dec 2026 18:52:00 GMT</span>
+                </div>
+                <p class="resumo">Instituições financeiras norte-americanas intensificam a pressão contra a proposta de fixar um teto de 10% nas taxas de juros do cartão de crédito. Os bancos alertam que a medida pode restringir drasticamente o acesso ao crédito para milhões de consumidores.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMivwFBVV95cUxNaXgzMFRqVXpObHFzLWtxYnBCTnNaZUY4X2ZDVWJtUmpPSUdtNVBaQVo5LU9PbC1lTVNaZ3gwN1R5LWNYWFhXUW8yRjluZUdXT0hJclk3ZDd1VWtHNXljVUI5X216WGFSeTdHdzd5VXZMdy1jc29aU3FQdkI5NVRMQVJpZklBRW1pUFIyTDh1aTdKR0kwQmhoX1B2Ynplei1OUHVUeTh6VjJ3ckFDNVo4cWF6dFFBMS0tU2lYRGtONA?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMifkFVX3lxTFAxR1RvZ3NpWVVIbm1ic2h6dDFOeGJQdkEwQWJEc0FSbERHUG05V09HanAtdWtrYjk5T185NHlMaDBqV0s4YkI3amwtUDhKWDhwX203UEMyRi02dnFKNXF0UU0yRm1BVWlXS3lpZ1JzSEs5LUpTTU45YlVpVmYtZw?oc=5" target="_blank" rel="noopener noreferrer">Pix passa de 18,5% para 40,2% das vendas da Privalia em 2026</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Let&#x27;s Money</span>
+                    <span class="separador">•</span>
+                    <span class="data">Sáb, 12 Dec 2026 17:46:15 GMT</span>
+                </div>
+                <p class="resumo">A fatia do Pix no total de transações da Privalia mais que dobrou, saltando de 18,5% para 40,2% das vendas em 2026. Os dados ilustram a consolidação e o avanço acelerado dos pagamentos instantâneos no comércio eletrônico brasileiro.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMifkFVX3lxTFAxR1RvZ3NpWVVIbm1ic2h6dDFOeGJQdkEwQWJEc0FSbERHUG05V09HanAtdWtrYjk5T185NHlMaDBqV0s4YkI3amwtUDhKWDhwX203UEMyRi02dnFKNXF0UU0yRm1BVWlXS3lpZ1JzSEs5LUpTTU45YlVpVmYtZw?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMiX0FVX3lxTE5UdjZIaE40YmlwT095Z1A4bkkwQ0g4SV9ZZVpHX3lqYVdRY1lrSmdEcnBvSkdzRHl0QnlaWklIUGVtWXYtdmFXQ0pTM21wc2g1dTJSY3o4UmtDV094ZzRR?oc=5" target="_blank" rel="noopener noreferrer">O pix e a soberania</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">A Terra e Redonda</span>
+                    <span class="separador">•</span>
+                    <span class="data">Seg, 14 Dec 2026 15:09:31 GMT</span>
+                </div>
+                <p class="resumo">Análise sobre o impacto do Pix na soberania financeira e no ecossistema de pagamentos nacional.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMiX0FVX3lxTE5UdjZIaE40YmlwT095Z1A4bkkwQ0g4SV9ZZVpHX3lqYVdRY1lrSmdEcnBvSkdzRHl0QnlaWklIUGVtWXYtdmFXQ0pTM21wc2g1dTJSY3o4UmtDV094ZzRR?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMixwFBVV95cUxPLTZHQ3h0S0dDQWZhZlI1dkl5dkpLWGtqOFg1RVFGbHZPQWZ2OXNDVGNIWGM4ZTM0bE9KLV84WXFlS1VXNFM1NGU3Ym5oV21nVHZaOTBTaUo5M2xoQUxnbHc5MFlmcXFxWkNOOVNON3RtN2N6ZFN3UWtGY1Z6ZUdza2p3MGNxX1hTdzdDSk5BeDFaQnJXOE4xenBpdXhLUy1tWGlQZ3J5TVZ1LWJuTWlIUXdwVmtBVUU4YkNQV3NaNmJXVlY2dTRR?oc=5" target="_blank" rel="noopener noreferrer">Pix MEI: o que é, quem terá direito e como receber até R$ 5 mil</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Contadores.cnt.br</span>
+                    <span class="separador">•</span>
+                    <span class="data">Seg, 14 Dec 2026 11:59:00 GMT</span>
+                </div>
+                <p class="resumo">Explicação detalhada sobre a modalidade Pix MEI, suas regras de elegibilidade e funcionamento para microempreendedores.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMixwFBVV95cUxPLTZHQ3h0S0dDQWZhZlI1dkl5dkpLWGtqOFg1RVFGbHZPQWZ2OXNDVGNIWGM4ZTM0bE9KLV84WXFlS1VXNFM1NGU3Ym5oV21nVHZaOTBTaUo5M2xoQUxnbHc5MFlmcXFxWkNOOVNON3RtN2N6ZFN3UWtGY1Z6ZUdza2p3MGNxX1hTdzdDSk5BeDFaQnJXOE4xenBpdXhLUy1tWGlQZ3J5TVZ1LWJuTWlIUXdwVmtBVUU4YkNQV3NaNmJXVlY2dTRR?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMimgFBVV95cUxQZzdHYTZDbi0zb1pjbGpzQlNkazlPVWVxam9kNEY4WWZSVkN0Z0szLVBfVkswWmJyUmJENDM0TWxWTHRiWU91TTdrRUxTVWZlc2g5TTRyMGNIMUFLT2hGMkZTbTk4N1VrazJyZ0txWk1YeHZZb1diMXJFRkFfU3ZMaWtVS1NhQVhRaDlkbDFuckdDMEJ6d2lzRm5n?oc=5" target="_blank" rel="noopener noreferrer">Pix passa a se conectar ao Alipay+ e ao WeChat Pay e aceita pagamentos em yuan no Brasil</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Acia Araçatuba</span>
+                    <span class="separador">•</span>
+                    <span class="data">Seg, 14 Dec 2026 04:23:25 GMT</span>
+                </div>
+                <p class="resumo">A integração viabiliza a aceitação de pagamentos com as carteiras chinesas Alipay+ e WeChat Pay conectadas ao ecossistema do Pix no Brasil, permitindo liquidações em yuan. O movimento reforça o avanço da interoperabilidade transfronteiriça nos meios eletrônicos de pagamento.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMimgFBVV95cUxQZzdHYTZDbi0zb1pjbGpzQlNkazlPVWVxam9kNEY4WWZSVkN0Z0szLVBfVkswWmJyUmJENDM0TWxWTHRiWU91TTdrRUxTVWZlc2g5TTRyMGNIMUFLT2hGMkZTbTk4N1VrazJyZ0txWk1YeHZZb1diMXJFRkFfU3ZMaWtVS1NhQVhRaDlkbDFuckdDMEJ6d2lzRm5n?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMivwFBVV95cUxNZml1dXZQLS02T20zLTliTVdDSHl4TGdlU3o2RlpDUktXMEhCbnN4QUtqM1lnYTR6dFY0d1BrbHVTT1dDbEJPbFk1UWVNZ0s2QkZBaWpKVkdNQ1kteUVfTzdsZzU1S1pBQVc1bjRDUENlM19vWGlvVVZHUnBKYmZMVjJtbWZJdHQ3YkROcG1GQ3VoV1F0d1dtRHIyQ2pxSEw2c2VoekdnQ3ZRal9GVVBQRmc2cVVTVjFxWEFSeENBbw?oc=5" target="_blank" rel="noopener noreferrer">Pix movimenta quase R$ 400 bilhões em empresas de MT em 11 meses</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Gazeta Digital</span>
+                    <span class="separador">•</span>
+                    <span class="data">Seg, 14 Dec 2026 12:04:00 GMT</span>
+                </div>
+                <p class="resumo">Transações corporativas via Pix movimentaram cerca de R$ 400 bilhões em Mato Grosso ao longo de 11 meses, segundo dados do Banco Central. O volume evidencia a ampla adesão e consolidação do meio instantâneo nos fluxos financeiros entre pessoas jurídicas.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMivwFBVV95cUxNZml1dXZQLS02T20zLTliTVdDSHl4TGdlU3o2RlpDUktXMEhCbnN4QUtqM1lnYTR6dFY0d1BrbHVTT1dDbEJPbFk1UWVNZ0s2QkZBaWpKVkdNQ1kteUVfTzdsZzU1S1pBQVc1bjRDUENlM19vWGlvVVZHUnBKYmZMVjJtbWZJdHQ3YkROcG1GQ3VoV1F0d1dtRHIyQ2pxSEw2c2VoekdnQ3ZRal9GVVBQRmc2cVVTVjFxWEFSeENBbw?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMiqgFBVV95cUxQb1hWWFBDQVQ1X3JKZ212V2pyOEphVTI2WDhfbDBKcUlmN2QyU05LRnBSOF9ISktvMU0wOGV5SVkzV2lhYmJBVDhLNmxveHU2Ym9iN2s3ZUJULUx5Z2R3ZzRtWS1hRVVFZWNFeXEzWktnNTRIX2RfWTZaVC1yUXhobF81Ni1neW1pTE50Qnp0amJ0SlZHQldMVTE4VHAzVHAtQzF3aTFDMkNwZw?oc=5" target="_blank" rel="noopener noreferrer">Ônibus da Grande Natal passam a aceitar pagamento de passagem via Pix em duas linhas</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">O POTI</span>
+                    <span class="separador">•</span>
+                    <span class="data">Seg, 14 Dec 2026 13:13:40 GMT</span>
+                </div>
+                <p class="resumo">Duas linhas de ônibus da Grande Natal passaram a aceitar o Pix como forma de pagamento de passagens, ampliando o uso dos pagamentos instantâneos no transporte público.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMiqgFBVV95cUxQb1hWWFBDQVQ1X3JKZ212V2pyOEphVTI2WDhfbDBKcUlmN2QyU05LRnBSOF9ISktvMU0wOGV5SVkzV2lhYmJBVDhLNmxveHU2Ym9iN2s3ZUJULUx5Z2R3ZzRtWS1hRVVFZWNFeXEzWktnNTRIX2RfWTZaVC1yUXhobF81Ni1neW1pTE50Qnp0amJ0SlZHQldMVTE4VHAzVHAtQzF3aTFDMkNwZw?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMiswFBVV95cUxNS2lYQW9uRkpJMDFsb1pJeVUxQ19Fd0wzN0RnbERnN1hyX3pxM1phOVhsVUYwRlJtcWZLVGcwQ3VyUGZQNjlBZHViUW40dmJOUlk3MlNlaTNLMS04OV9SNkFDWHNXWXZOSWlvZUlTU005VldkN0Q4MEtzUGFRTXpZa3oxV05lZkt3Rm1iaG44bTRubFBOWlNZMko5anJYbEJWT05lWlZ5YlVpNlNwZ0hLY0lqYw?oc=5" target="_blank" rel="noopener noreferrer">Empresas de MT movimentam R$ 398,6 bilhões via Pix em 11 meses de 2026, aponta Fecomércio</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">CircuitoMT</span>
+                    <span class="separador">•</span>
+                    <span class="data">Seg, 14 Dec 2026 13:18:12 GMT</span>
+                </div>
+                <p class="resumo">Levantamento da Fecomércio indica que as empresas de Mato Grosso movimentaram R$ 398,6 bilhões por meio do Pix nos primeiros onze meses de 2026.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMiswFBVV95cUxNS2lYQW9uRkpJMDFsb1pJeVUxQ19Fd0wzN0RnbERnN1hyX3pxM1phOVhsVUYwRlJtcWZLVGcwQ3VyUGZQNjlBZHViUW40dmJOUlk3MlNlaTNLMS04OV9SNkFDWHNXWXZOSWlvZUlTU005VldkN0Q4MEtzUGFRTXpZa3oxV05lZkt3Rm1iaG44bTRubFBOWlNZMko5anJYbEJWT05lWlZ5YlVpNlNwZ0hLY0lqYw?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMihwFBVV95cUxPNEo2WF9SYXNJZkxLWHpwcnlQTG56SkpQYXE4NjlWQzhNUmw2cy1SaDlvOGdRbDNPUmFnQTAwWXVmSU81aUNJZzYzbS1NNnJDU3FpNkVibVRLTVBrTXJYLXhpVVdXb3YyWkh5NXVPVklobjM5TlZoN1VfazRlNjVDaHBtOTk2U0E?oc=5" target="_blank" rel="noopener noreferrer">Pix no crédito chega a 44,8% dos brasileiros em 2026</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Jornal do Commercio do Amazonas</span>
+                    <span class="separador">•</span>
+                    <span class="data">Dom, 13 Dec 2026 20:35:01 GMT</span>
+                </div>
+                <p class="resumo">A modalidade de pagamento Pix no crédito expandiu sua base e alcançou quase 45% da população brasileira. O crescimento reflete a adesão a novas funcionalidades de pagamento instantâneo.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMihwFBVV95cUxPNEo2WF9SYXNJZkxLWHpwcnlQTG56SkpQYXE4NjlWQzhNUmw2cy1SaDlvOGdRbDNPUmFnQTAwWXVmSU81aUNJZzYzbS1NNnJDU3FpNkVibVRLTVBrTXJYLXhpVVdXb3YyWkh5NXVPVklobjM5TlZoN1VfazRlNjVDaHBtOTk2U0E?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMipgFBVV95cUxNWFNmb2kxUGp1S083cGNMbTgyQmR2TEZrOWJLNnlpUE41VVFOWm1JZjNZdkU0clFOUzZjWGVsNC1SbVgtcWtIM3VSRmRTRkFGOG5SOGoxYVpfa2pQRkxEYlliTURzcGVoQWhPcGJMV0ZVN1RIa0FFSEhWNnJkUWNfQTFmaEFMWGZiYnluVkFUYm4xLUlDYlRGVXcxVzA5c2RuQzBoWGh3?oc=5" target="_blank" rel="noopener noreferrer">Transporte coletivo de Sorocaba passa a aceitar pagamento por Pix</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Portal Sorocaba.com</span>
+                    <span class="separador">•</span>
+                    <span class="data">Seg, 14 Dec 2026 08:53:00 GMT</span>
+                </div>
+                <p class="resumo">O sistema de transporte público de Sorocaba integrou o Pix como forma de pagamento de passagens. A iniciativa amplia o uso de meios eletrônicos instantâneos no transporte urbano.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMipgFBVV95cUxNWFNmb2kxUGp1S083cGNMbTgyQmR2TEZrOWJLNnlpUE41VVFOWm1JZjNZdkU0clFOUzZjWGVsNC1SbVgtcWtIM3VSRmRTRkFGOG5SOGoxYVpfa2pQRkxEYlliTURzcGVoQWhPcGJMV0ZVN1RIa0FFSEhWNnJkUWNfQTFmaEFMWGZiYnluVkFUYm4xLUlDYlRGVXcxVzA5c2RuQzBoWGh3?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMi5AFBVV95cUxPUnZwSVlmcThYek9lSEI5VHl6Ty1pUF84YzZVanYyUG9pdWc4NVYyR0R3U2R6ZmlFMXdoODJXZkcwRTBHb2NnN2UwLWhJZW5FQU56S0IwUEE4TUdIVUdsbXFxN08tZksxa21iSi0zYmRJZDlPcFNUUmY5RGt4dXlFWjRwMUxhT2tzLWduWkFsWDJSUHFOVHZXYUx2UVRzZUZyN3RzNVNMUTZTdEJIOVFfT3dvRHNINGhWdlp1QUhlRGNqVHF6UGY1d3pBdTI2dmFmUEstTGw1WjFmU0FmWWgyVXFjd1g?oc=5" target="_blank" rel="noopener noreferrer">Pix MEI de até R$ 5 mil: governo reserva valor no Orçamento de 2027 para pequenos negócios</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">www.jornalcruzeiro.com.br</span>
+                    <span class="separador">•</span>
+                    <span class="data">Seg, 14 Dec 2026 10:36:00 GMT</span>
+                </div>
+                <p class="resumo">O governo federal reservou recursos no Orçamento de 2027 para viabilizar linhas de crédito associadas ao Pix para microempreendedores individuais. A medida visa facilitar o acesso a financiamentos para pequenos negócios.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMi5AFBVV95cUxPUnZwSVlmcThYek9lSEI5VHl6Ty1pUF84YzZVanYyUG9pdWc4NVYyR0R3U2R6ZmlFMXdoODJXZkcwRTBHb2NnN2UwLWhJZW5FQU56S0IwUEE4TUdIVUdsbXFxN08tZksxa21iSi0zYmRJZDlPcFNUUmY5RGt4dXlFWjRwMUxhT2tzLWduWkFsWDJSUHFOVHZXYUx2UVRzZUZyN3RzNVNMUTZTdEJIOVFfT3dvRHNINGhWdlp1QUhlRGNqVHF6UGY1d3pBdTI2dmFmUEstTGw1WjFmU0FmWWgyVXFjd1g?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMi5wFBVV95cUxOMXBscl90MEdpRndwQUFfdEtpQ0RfTWZSSlJoUUt6UGd2WjFqS0wwekRNeHJDMGhuX0lCRi11cnB3WmxSX0I0a1hwQURaMGRBVktUeVJqZVNseUNoMG1OeG1BQ09jWEVmZlNacl93eG1KVkI4dWx3SGFweTByV2Zyb3BBNHJLZG1vSFh4S0FsSUtRWDg5MXdiempNUEJtT2Vpa1hkTENmYnVvVTNDekR1OXN5dXVkZ2tYbEluTTZpUEdrU0hzSDJiWTB4MnVLY0hoUHRRWFJaUDhKRnp5YWUyaWdhUlhjbE0?oc=5" target="_blank" rel="noopener noreferrer">Caixa enfrenta desgaste político após ataque via Pix de R$ 140 milhões; veja outros destaques</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Midiamax</span>
+                    <span class="separador">•</span>
+                    <span class="data">Seg, 14 Dec 2026 09:00:00 GMT</span>
+                </div>
+                <p class="resumo">A Caixa Econômica Federal sofreu repercussão política negativa após um ataque cibernético e fraude envolvendo transações via Pix que somaram milhões de reais.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMi5wFBVV95cUxOMXBscl90MEdpRndwQUFfdEtpQ0RfTWZSSlJoUUt6UGd2WjFqS0wwekRNeHJDMGhuX0lCRi11cnB3WmxSX0I0a1hwQURaMGRBVktUeVJqZVNseUNoMG1OeG1BQ09jWEVmZlNacl93eG1KVkI4dWx3SGFweTByV2Zyb3BBNHJLZG1vSFh4S0FsSUtRWDg5MXdiempNUEJtT2Vpa1hkTENmYnVvVTNDekR1OXN5dXVkZ2tYbEluTTZpUEdrU0hzSDJiWTB4MnVLY0hoUHRRWFJaUDhKRnp5YWUyaWdhUlhjbE0?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMitgFBVV95cUxNLTVjMnBuT1FYdDR6YUxpRmJLS0ZNbjdOS1ZqQmtzeU5zc2U0RVN1Rk5iem9aYWxyMkFWUUVlZFVrMGNrcXFWb3dmdTEyMEJMUUJRbTBHMVFMWlRxSzJIdUNZVTE3SGpKanFTZVRvM05KZTFjOUVsNExtZDcwR2dvY2FtMXNUNmlKWWMxdXpjYTJzM0xqVzEzb096Z1V2NUhmcDBoVmxCdnU0dFJpeWplai1uQ2dYUQ?oc=5" target="_blank" rel="noopener noreferrer">Ônibus da Grande Natal começam a aceitar pagamento de passagens via Pix; veja as linhas</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Blog do BG</span>
+                    <span class="separador">•</span>
+                    <span class="data">Seg, 14 Dec 2026 12:43:41 GMT</span>
+                </div>
+                <p class="resumo">O sistema de transporte público da Grande Natal integrou o Pix como modalidade de pagamento de passagens em linhas selecionadas.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMitgFBVV95cUxNLTVjMnBuT1FYdDR6YUxpRmJLS0ZNbjdOS1ZqQmtzeU5zc2U0RVN1Rk5iem9aYWxyMkFWUUVlZFVrMGNrcXFWb3dmdTEyMEJMUUJRbTBHMVFMWlRxSzJIdUNZVTE3SGpKanFTZVRvM05KZTFjOUVsNExtZDcwR2dvY2FtMXNUNmlKWWMxdXpjYTJzM0xqVzEzb096Z1V2NUhmcDBoVmxCdnU0dFJpeWplai1uQ2dYUQ?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMiigFBVV95cUxNR1ZZSjRjQzFYTjQ4Yll4NWtWQWg4T2F0ZmY2bXdLQnROdm03WXFOa2VoNXFFSzNHN2MzUU93TGJmV0R4YW9tMTF3di1sVllQWEM1Q1lfLTl4Tzc3b202bmdqTGVPNXJpcEZkQmhlQ3ZKUjF5VkdpOER5U2hUdXlLclBkWkd0XzZJUVE?oc=5" target="_blank" rel="noopener noreferrer">Pix completa seis anos com recordes e novidades</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Radio Shiga</span>
+                    <span class="separador">•</span>
+                    <span class="data">Dom, 13 Dec 2026 23:00:34 GMT</span>
+                </div>
+                <p class="resumo">O meio de pagamento instantâneo do Banco Central completa seis anos acumulando recordes de transações e novas funcionalidades. A ferramenta segue consolidada como um dos principais pilares do ecossistema de pagamentos no país.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMiigFBVV95cUxNR1ZZSjRjQzFYTjQ4Yll4NWtWQWg4T2F0ZmY2bXdLQnROdm03WXFOa2VoNXFFSzNHN2MzUU93TGJmV0R4YW9tMTF3di1sVllQWEM1Q1lfLTl4Tzc3b202bmdqTGVPNXJpcEZkQmhlQ3ZKUjF5VkdpOER5U2hUdXlLclBkWkd0XzZJUVE?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMizgFBVV95cUxPVmpzOWVDcloxd3E5VWVlbk5TLWViQXdUZ2xwZnRlUmdMbm95c0JkblpIeHhxNTRzVDBSQlR2akdaOWxMd2lZTjdkYVEteTFiUkVESl9UZ3JCcXo0MjBCcG55VVVGZ2JLejNINFJ6aDVOVVJqNVVwZHdleVpFUmdURHRNVWN0X1VLTUhQMmpHdkVPMktzUUs3SU03N01ueGhBYkllWDFFb2tfTW1iRy1qRkQ5TVNJYlpHVXZ6VWt5NlNHb2kxM1hvN2dKaTdVUQ?oc=5" target="_blank" rel="noopener noreferrer">Estudo aponta aumento atípico de Pix em municípios do Amazonas e da Amazônia Legal</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Portal do Holanda</span>
+                    <span class="separador">•</span>
+                    <span class="data">Seg, 14 Dec 2026 04:38:00 GMT</span>
+                </div>
+                <p class="resumo">Análise recente identifica movimentações atípicas no uso do Pix em cidades da região amazônica. O fenômeno chama a atenção para a expansão dos pagamentos instantâneos na região.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMizgFBVV95cUxPVmpzOWVDcloxd3E5VWVlbk5TLWViQXdUZ2xwZnRlUmdMbm95c0JkblpIeHhxNTRzVDBSQlR2akdaOWxMd2lZTjdkYVEteTFiUkVESl9UZ3JCcXo0MjBCcG55VVVGZ2JLejNINFJ6aDVOVVJqNVVwZHdleVpFUmdURHRNVWN0X1VLTUhQMmpHdkVPMktzUUs3SU03N01ueGhBYkllWDFFb2tfTW1iRy1qRkQ5TVNJYlpHVXZ6VWt5NlNHb2kxM1hvN2dKaTdVUQ?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMivAFBVV95cUxPT2JJblM0SGEzTzBMQzN3eVFZVDBieUFNYWZNV245Z1lDODg2T2RVWXZwZi0yWmZWNFM3S2E0c2Y3NUdYU3E0U1A5RFVQX25TYWRhWHRENjRmUTA3OFJOYzdfd3RzcWs1WG1rYVUtcEFmTTFUbG9jTG5IdGJJOFFOWnl2Q2g0azBITWIzY1hPRE1ZSU8xNVRSRmZXUlB0Y3NtMGdHQUtucTVmNEhXVmdKWEJPTFNIU1VlV0kzNQ?oc=5" target="_blank" rel="noopener noreferrer">Pix sem fronteiras: chineses já podem fazer compras no Brasil pagando em yuan</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Ultima Hora Online</span>
+                    <span class="separador">•</span>
+                    <span class="data">Dom, 13 Dec 2026 14:51:09 GMT</span>
+                </div>
+                <p class="resumo">Inovação nos arranjos de pagamento internacionais permite que turistas e consumidores chineses realizem transações comerciais no Brasil utilizando o Pix integrado ao yuan.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMivAFBVV95cUxPT2JJblM0SGEzTzBMQzN3eVFZVDBieUFNYWZNV245Z1lDODg2T2RVWXZwZi0yWmZWNFM3S2E0c2Y3NUdYU3E0U1A5RFVQX25TYWRhWHRENjRmUTA3OFJOYzdfd3RzcWs1WG1rYVUtcEFmTTFUbG9jTG5IdGJJOFFOWnl2Q2g0azBITWIzY1hPRE1ZSU8xNVRSRmZXUlB0Y3NtMGdHQUtucTVmNEhXVmdKWEJPTFNIU1VlV0kzNQ?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMiogFBVV95cUxPRWRsN1RMZG00em9OVVI1LWlNNEdjb0lUVktUeDdmZkpUMHlQQi1aUDRpaFAyaFE4dG9DNldCV25iSWRvVFJoUXZMS3k4bGZKSXFTdHhhRi1IVy1jZmtVY1lfMWl4TlM1cDhzVlFRS3Z4NlhoMEFJZGN2OGpFTDRsRHV0ZTZGTkwwRVhSS252bmN1QVZUTWxwM3dFUUpwUTFTVkE?oc=5" target="_blank" rel="noopener noreferrer">Ônibus da Grande Natal começam a aceitar pagamento de passagens por Pix</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">O Potiguar</span>
+                    <span class="separador">•</span>
+                    <span class="data">Dom, 13 Dec 2026 04:41:45 GMT</span>
+                </div>
+                <p class="resumo">O sistema de transporte público da Grande Natal passa a integrar o Pix como modalidade de pagamento para passagens de ônibus. A iniciativa expande os pagamentos instantâneos para a mobilidade urbana.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMiogFBVV95cUxPRWRsN1RMZG00em9OVVI1LWlNNEdjb0lUVktUeDdmZkpUMHlQQi1aUDRpaFAyaFE4dG9DNldCV25iSWRvVFJoUXZMS3k4bGZKSXFTdHhhRi1IVy1jZmtVY1lfMWl4TlM1cDhzVlFRS3Z4NlhoMEFJZGN2OGpFTDRsRHV0ZTZGTkwwRVhSS252bmN1QVZUTWxwM3dFUUpwUTFTVkE?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMimAFBVV95cUxQUzFfSXRQWmY3SmFRSl9SNGpkUTBVcWg5UFdzeEx1RzZLdEp2X1pmX3FYTnI0cXR5SGNyNWRoLVNvUWxkTllQNFlyWUJaMjRMN1J4WGpQdEJsTDZub1R3X0hsVW1HZm05YnI5STNPenlsbFlKUG5CNlc2d081QVZMZlVodE5rdk9YZXV2N1UxYWx0amhLVjBrTg?oc=5" target="_blank" rel="noopener noreferrer">Pix de R$ 5 mil para MEI em 2027: veja o que se sabe sobre la proposta</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Transmissão Política</span>
+                    <span class="separador">•</span>
+                    <span class="data">Sáb, 12 Dec 2026 17:47:49 GMT</span>
+                </div>
+                <p class="resumo">Discussões e propostas regulatórias e tecnológicas preveem novas funcionalidades para o Pix voltadas a microempreendedores individuais (MEIs) com limite específico previsto para 2027.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMimAFBVV95cUxQUzFfSXRQWmY3SmFRSl9SNGpkUTBVcWg5UFdzeEx1RzZLdEp2X1pmX3FYTnI0cXR5SGNyNWRoLVNvUWxkTllQNFlyWUJaMjRMN1J4WGpQdEJsTDZub1R3X0hsVW1HZm05YnI5STNPenlsbFlKUG5CNlc2d081QVZMZlVodE5rdk9YZXV2N1UxYWx0amhLVjBrTg?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMimAFBVV95cUxOR0F3MmdsZ29CdFpxVkV4RkMwdV9Jc2RwT3k0OXIyOWxScnNwOXZtdEluRU5zTjViSHhuU3MwSVh3NFlZWXdLYnU0R2dPMERCVG5RZENpeWNRSllyUEdlT1ZYRm9OblI1TkxsMExsLVlfUTdna2dGUkpDTm53a3pRMzVFWDJ4MWZLOFZJVEFmTXJES2pxdEdpdw?oc=5" target="_blank" rel="noopener noreferrer">A partir do dia 15, BC soma TED ao Pix em dados de pagamento</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Let&#x27;s Money</span>
+                    <span class="separador">•</span>
+                    <span class="data">Sáb, 12 Dec 2026 17:47:08 GMT</span>
+                </div>
+                <p class="resumo">O Banco Central do Brasil atualiza a metodologia de consolidação de estatísticas, passando a agregar dados de TED e Pix para monitoramento do ecossistema de pagamentos.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMimAFBVV95cUxOR0F3MmdsZ29CdFpxVkV4RkMwdV9Jc2RwT3k0OXIyOWxScnNwOXZtdEluRU5zTjViSHhuU3MwSVh3NFlZWXdLYnU0R2dPMERCVG5RZENpeWNRSllyUEdlT1ZYRm9OblI1TkxsMExsLVlfUTdna2dGUkpDTm53a3pRMzVFWDJ4MWZLOFZJVEFmTXJES2pxdEdpdw?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMixAFBVV95cUxOUXhQMWMwSGNhLXRoa2pkNTlHUHMxNFR1bkprR1B2eU9VdVZHLVBqTHl2TDZhcy1JbFpjUmhGd0Rjb1ZZZTk3M2VIcGFGM0Z1Sld3SXBfeG02ZGZsbHRMSk53REhodEN6b29pOUJzWHBvbEhfMzJwXzNyRlVxU0xaZGRRMzVnYUNfVlp2LXp0TzA4aXE3b0ZPLVRpZHZrZDI5cXlwNU9Oa3hjY09QZ3hYMnlGZUxDRWNIT1dvOERUY0VhSUJm0gHKAUFVX3lxTE1qbkZfZjZDX0hfZ203dmxSSjNyV1g0WlBGNklLOWVXYU5vZ1B6QW1DTkZHbDc5Z3lnR3Myb3JnTG5sT3ViRHBnOVVhcndBY0tFYzR1T3RnbXlYYlVDamtsd1VmSW4xQjQ0Qi14Ry1EQWJsc290bEtkMUlxaXo3d2pKbXhqZVhfdlJUMTV0aU0xdW1HZVlORVpCeld0NzczSjZTVXlINEZEUnBoLUplVTdXc0VVRjZheDhJRy1GWmVsZU1tT1hRYWFzanc?oc=5" target="_blank" rel="noopener noreferrer">Ônibus e terminais de Sorocaba (SP) passam a aceitar pagamento de passagem por Pix</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Diário do Transporte</span>
+                    <span class="separador">•</span>
+                    <span class="data">Seg, 14 Dec 2026 00:02:24 GMT</span>
+                </div>
+                <p class="resumo">O sistema de transporte público de Sorocaba passou a aceitar o Pix como meio de pagamento para passagens em ônibus e terminais. A medida amplia as opções de pagamento instantâneo na mobilidade urbana.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMixAFBVV95cUxOUXhQMWMwSGNhLXRoa2pkNTlHUHMxNFR1bkprR1B2eU9VdVZHLVBqTHl2TDZhcy1JbFpjUmhGd0Rjb1ZZZTk3M2VIcGFGM0Z1Sld3SXBfeG02ZGZsbHRMSk53REhodEN6b29pOUJzWHBvbEhfMzJwXzNyRlVxU0xaZGRRMzVnYUNfVlp2LXp0TzA4aXE3b0ZPLVRpZHZrZDI5cXlwNU9Oa3hjY09QZ3hYMnlGZUxDRWNIT1dvOERUY0VhSUJm0gHKAUFVX3lxTE1qbkZfZjZDX0hfZ203dmxSSjNyV1g0WlBGNklLOWVXYU5vZ1B6QW1DTkZHbDc5Z3lnR3Myb3JnTG5sT3ViRHBnOVVhcndBY0tFYzR1T3RnbXlYYlVDamtsd1VmSW4xQjQ0Qi14Ry1EQWJsc290bEtkMUlxaXo3d2pKbXhqZVhfdlJUMTV0aU0xdW1HZVlORVpCeld0NzczSjZTVXlINEZEUnBoLUplVTdXc0VVRjZheDhJRy1GWmVsZU1tT1hRYWFzanc?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMib0FVX3lxTFA1LUpDenp5cXhlek5nMG5hMVRBZjZ3TnZPVm5ZRktmckVwbXp6N2YtWkdJbU13VlB1TTM1SFR1OFRvalFOa3FqSFdHd0pkZk52MUxaelFSNnpBSHNjdXFqQkc3ZllhcVRGV0V1bTR1NA?oc=5" target="_blank" rel="noopener noreferrer">Ônibus de duas linhas da Grande Natal começam a aceitar Pix no pagamento da passagem em teste</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Agora RN</span>
+                    <span class="separador">•</span>
+                    <span class="data">Sáb, 12 Dec 2026 20:55:24 GMT</span>
+                </div>
+                <p class="resumo">Duas linhas de ônibus na Grande Natal iniciaram testes para aceitar pagamentos de tarifas via Pix. A iniciativa busca avaliar a viabilidade de adotar os pagamentos instantâneos no transporte da região.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMib0FVX3lxTFA1LUpDenp5cXhlek5nMG5hMVRBZjZ3TnZPVm5ZRktmckVwbXp6N2YtWkdJbU13VlB1TTM1SFR1OFRvalFOa3FqSFdHd0pkZk52MUxaelFSNnpBSHNjdXFqQkc3ZllhcVRGV0V1bTR1NA?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMirwFBVV95cUxNNGtTaERhdXdSejNyZEh1MGN2TnJiOGRoMUFzV0hQQjhQMzdRVXE3aUVpYmxNcFpDSzBkZVc5VjdfUXhGU2RIZ05HMjlkN0ZITS10M2ZLTGFvcndaRGNLdTNUNGFvZVBYU3ZEWmVrMEI3N2hjcHNQVDQzcmxMT0piT0h2TXZEdkc5NFBJMjg0NlpWQUdrbS1DRXFvUHB3R2V6SDNCZ01jaU05RUNDTWhJ0gG0AUFVX3lxTE1NeG1tSlFzVUZfNHBvYlowSlJzUVFnZEhYSjJyaTFidndpTFh4dlBuQUI4S1J4Tl9HOUJEMFJfcFNXWl9lTVpGTF9IY0QyZFhLYnZBMU9ndm9RT2lkdVlRM3M1S3ZfeURZZHc1aDQ0akFKdnQtYmFycUVscElLYTNJMHItNUdIUmZVaHA0bDFzWEt1bFh4b3hpMzRHR1d3dDJoQXZWenlObGZWWVhWQy1wWGRqVw?oc=5" target="_blank" rel="noopener noreferrer">Transporte público passa a aceitar Pix</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Jornal Cruzeiro do Sul</span>
+                    <span class="separador">•</span>
+                    <span class="data">Dom, 13 Dec 2026 01:30:00 GMT</span>
+                </div>
+                <p class="resumo">O sistema de transporte público passa a incorporar o Pix como modalidade de pagamento de passagens, facilitando a mobilidade urbana. A novidade amplia os casos de uso dos pagamentos instantâneos para o setor.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMirwFBVV95cUxNNGtTaERhdXdSejNyZEh1MGN2TnJiOGRoMUFzV0hQQjhQMzdRVXE3aUVpYmxNcFpDSzBkZVc5VjdfUXhGU2RIZ05HMjlkN0ZITS10M2ZLTGFvcndaRGNLdTNUNGFvZVBYU3ZEWmVrMEI3N2hjcHNQVDQzcmxMT0piT0h2TXZEdkc5NFBJMjg0NlpWQUdrbS1DRXFvUHB3R2V6SDNCZ01jaU05RUNDTWhJ0gG0AUFVX3lxTE1NeG1tSlFzVUZfNHBvYlowSlJzUVFnZEhYSjJyaTFidndpTFh4dlBuQUI4S1J4Tl9HOUJEMFJfcFNXWl9lTVpGTF9IY0QyZFhLYnZBMU9ndm9RT2lkdVlRM3M1S3ZfeURZZHc1aDQ0akFKdnQtYmFycUVscElLYTNJMHItNUdIUmZVaHA0bDFzWEt1bFh4b3hpMzRHR1d3dDJoQXZWenlObGZWWVhWQy1wWGRqVw?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMisAFBVV95cUxPTkhZc2RBWHBSZU9PV3V6dmNyNjZKRFBYN3RtUnNiQTdYMVVnaXlpTEg2bWl5UmF1VmRGRzIwZDZRdHFKOTQ5VkttYVkwX3VBek1zM2Jya0ZORE5adVFxbW9HbTVDQzhJa1Q1Q1lSMmd6anc0elpkRF90STEtVU9CYTVMT0RFc1EyaW5xbVBwMHlpNmFHVExHdTlqeEZUTnVSa1hxZlljWTktRDM4RnhaVtIBuAFBVV95cUxPX1NnZlJtdktXN3hzOXNJWEJ1QmVXMXpMcEtSVFU2bXNOOU1sbG9IQ3R1Ym5BSjIzUGZmaHF2dzNxNk1OYTZZY3BtR2tJdlVqVWxtME93X2E0ajNzYVZEMUE0X0hGZVRUNUtkdlEtQ3FrN3dDbjA3SHpjMDIxRnBvaDhaaFBQVjN6OXBScUR6dkZWVEZtalhBb09UbUdlV1dtZ3lTNXBQLUVMUWJFY1VSVDgya2pwSWhi?oc=5" target="_blank" rel="noopener noreferrer">Brasileiros já podem usar Pix no exterior. Saiba como pagar e as taxas!</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">DOL</span>
+                    <span class="separador">•</span>
+                    <span class="data">Sáb, 12 Dec 2026 21:35:37 GMT</span>
+                </div>
+                <p class="resumo">A utilização do Pix em transações internacionais já está disponível para consumidores brasileiros. A matéria detalha o funcionamento do serviço e as taxas aplicadas.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMisAFBVV95cUxPTkhZc2RBWHBSZU9PV3V6dmNyNjZKRFBYN3RtUnNiQTdYMVVnaXlpTEg2bWl5UmF1VmRGRzIwZDZRdHFKOTQ5VkttYVkwX3VBek1zM2Jya0ZORE5adVFxbW9HbTVDQzhJa1Q1Q1lSMmd6anc0elpkRF90STEtVU9CYTVMT0RFc1EyaW5xbVBwMHlpNmFHVExHdTlqeEZUTnVSa1hxZlljWTktRDM4RnhaVtIBuAFBVV95cUxPX1NnZlJtdktXN3hzOXNJWEJ1QmVXMXpMcEtSVFU2bXNOOU1sbG9IQ3R1Ym5BSjIzUGZmaHF2dzNxNk1OYTZZY3BtR2tJdlVqVWxtME93X2E0ajNzYVZEMUE0X0hGZVRUNUtkdlEtQ3FrN3dDbjA3SHpjMDIxRnBvaDhaaFBQVjN6OXBScUR6dkZWVEZtalhBb09UbUdlV1dtZ3lTNXBQLUVMUWJFY1VSVDgya2pwSWhi?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMizwFBVV95cUxPTEhpXzU3dExycmZLZUxIZzNyc19BS184bU91UFZETk1uYlFJQ29TS2VzbFBTbVhCb0ZnbDhmNk8wVFBYaTJtbnh3WmkxY28wV2xpTkRnem1IckhWOWJRSzJuM2EyVF9aMEdaX1p3VjJiYWRSUE0zUnZleGlaM0l4aGpTTnRFbW9Md0lFalRjLVJyLWUwdjREcEdDTExNZFdwUkd5dWFBV3ptWi1VbmJpVFZYUGxHcHNpa3BVU0NjSkVRVlpEd0lPX1VDM3VLWE3SAdQBQVVfeXFMUEo4YlIyYXdRa1lmSHdnNVh4OUphSFBINVMyaGwxNXFhTF8xOEUtbllIZXIxeDE5SVI0LVNERUZJNklNbVZjaHNobF9sSDZHdDB0UVhpTUJXOHRiVUtvQmRFTmtPZGFJZFBhUS03akFKMGowUFdxOFp6Nk43cUw2TEctUEowdk1oN1Y0SlpYYmFyVW9RcFN1WGR6NC1TMkNKZ081ZlFaSWpLNmZpUzJkUlM1ZDlNWlBYYXp0bUZjc1NPTHBxVGtwYTBKa194cHlWWHFRR3c?oc=5" target="_blank" rel="noopener noreferrer">Ônibus da Grande Natal começam a aceitar pagamento de passagem por Pix; veja as linhas</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">BNews RN</span>
+                    <span class="separador">•</span>
+                    <span class="data">Dom, 13 Dec 2026 11:21:38 GMT</span>
+                </div>
+                <p class="resumo">O sistema de transporte público da Grande Natal passou a aceitar o Pix como meio de pagamento para passagens de ônibus. A novidade amplia a utilização de pagamentos instantâneos no setor de mobilidade urbana.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMizwFBVV95cUxPTEhpXzU3dExycmZLZUxIZzNyc19BS184bU91UFZETk1uYlFJQ29TS2VzbFBTbVhCb0ZnbDhmNk8wVFBYaTJtbnh3WmkxY28wV2xpTkRnem1IckhWOWJRSzJuM2EyVF9aMEdaX1p3VjJiYWRSUE0zUnZleGlaM0l4aGpTTnRFbW9Md0lFalRjLVJyLWUwdjREcEdDTExNZFdwUkd5dWFBV3ptWi1VbmJpVFZYUGxHcHNpa3BVU0NjSkVRVlpEd0lPX1VDM3VLWE3SAdQBQVVfeXFMUEo4YlIyYXdRa1lmSHdnNVh4OUphSFBINVMyaGwxNXFhTF8xOEUtbllIZXIxeDE5SVI0LVNERUZJNklNbVZjaHNobF9sSDZHdDB0UVhpTUJXOHRiVUtvQmRFTmtPZGFJZFBhUS03akFKMGowUFdxOFp6Nk43cUw2TEctUEowdk1oN1Y0SlpYYmFyVW9RcFN1WGR6NC1TMkNKZ081ZlFaSWpLNmZpUzJkUlM1ZDlNWlBYYXp0bUZjc1NPTHBxVGtwYTBKa194cHlWWHFRR3c?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMi1gFBVV95cUxNenFPaERabjZVZ1U4YVhhaWE2NTRjaVQ5QzhFbG5QVXhVejI5RWpCaEtWZ2dNUXJZeGNlckY2bzIta0VZblp4QlprampPLWlGOGdKdlktWXJFZGFMZFZweXUxV0YwR3BPN0J6bjBrTFlIOG12NkczS1NVVS1aVVRBNGltZDB1QTBNSjV4QWktWkFNUkdpQU00bjF5c3l4OVpyOVBiMWNELW02N0pqU2lmUWlEUlJKY25sQVd4NXJPRjB6ODJ6VEF3SmpXR3c3NHo2dlZ6VWlB?oc=5" target="_blank" rel="noopener noreferrer">Nota de R$ 2 Completa 25 Anos, Mas Perde Espaço para Pagamentos Digitais e Novas Gerações em Meio à Era do Pix</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Repórter Maceió</span>
+                    <span class="separador">•</span>
+                    <span class="data">Dom, 13 Dec 2026 18:04:00 GMT</span>
+                </div>
+                <p class="resumo">A tradicional nota de R$ 2 completa 25 anos enquanto o papel-moeda perde espaço para meios de pagamento digitais e instantâneos como o Pix. O avanço reflete a mudança de hábito das novas gerações no ecossistema financeiro.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMi1gFBVV95cUxNenFPaERabjZVZ1U4YVhhaWE2NTRjaVQ5QzhFbG5QVXhVejI5RWpCaEtWZ2dNUXJZeGNlckY2bzIta0VZblp4QlprampPLWlGOGdKdlktWXJFZGFMZFZweXUxV0YwR3BPN0J6bjBrTFlIOG12NkczS1NVVS1aVVRBNGltZDB1QTBNSjV4QWktWkFNUkdpQU00bjF5c3l4OVpyOVBiMWNELW02N0pqU2lmUWlEUlJKY25sQVd4NXJPRjB6ODJ6VEF3SmpXR3c3NHo2dlZ6VWlB?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMiigFBVV95cUxOSXJBWDZ4QkRzc18yWnJlSDR4bmRNOWFvb2lycXRESTNGTXBuRFhSQ0JmUWxGOXRaMjZwS1k4MW5aMmJETUF0a3JfOGliSi1zaGwzWF9taURpaWEyMzZaNkpqWUw1bHhuY3BxVGo2eW9UaWRfcXZFRGJvd3ZRbG9oSFpIbjVnY2R3anc?oc=5" target="_blank" rel="noopener noreferrer">Com novas regras do Banco Central para exchanges, carteiras de autocustódia avançam na integração de criptomoedas com Pix</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">BitNotícias</span>
+                    <span class="separador">•</span>
+                    <span class="data">Sáb, 12 Dec 2026 17:30:52 GMT</span>
+                </div>
+                <p class="resumo">Novas regulamentações do Banco Central impulsionam a integração entre carteiras de criptomoedas e o sistema Pix. A medida visa facilitar transações e ampliar o uso de ativos digitais no ecossistema de pagamentos nacional.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMiigFBVV95cUxOSXJBWDZ4QkRzc18yWnJlSDR4bmRNOWFvb2lycXRESTNGTXBuRFhSQ0JmUWxGOXRaMjZwS1k4MW5aMmJETUF0a3JfOGliSi1zaGwzWF9taURpaWEyMzZaNkpqWUw1bHhuY3BxVGo2eW9UaWRfcXZFRGJvd3ZRbG9oSFpIbjVnY2R3anc?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMirAFBVV95cUxONElzR3FPVE9FWk5TUHJhbjlRNmU5SEFvcVhVaGViWnVrbUM2T0N6b3VPQTlUenBRVUJQaTVuSzYwdEl6NnVfdFlUWlpXem5pZ2ZlN09tZFJEUzF5QnFkWnEyUEtUeGNQdTYyRlZVZW1lZ3BFemZYNmg3ZC1YNERpR1hsaTJnblpWcTlFaVhJRHMxdms5cjF6anc1TG5nMTJUc0NNLVRaMkZYZHhx?oc=5" target="_blank" rel="noopener noreferrer">Ônibus da Grande Natal começam teste de pagamento via Pix neste sábado</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Blog do Anthony Medeiros</span>
+                    <span class="separador">•</span>
+                    <span class="data">Sáb, 12 Dec 2026 16:47:48 GMT</span>
+                </div>
+                <p class="resumo">O sistema de transporte público da Grande Natal iniciou testes para aceitar pagamentos de passagens via Pix. A iniciativa amplia as opções de pagamento instantâneo na mobilidade urbana.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMirAFBVV95cUxONElzR3FPVE9FWk5TUHJhbjlRNmU5SEFvcVhVaGViWnVrbUM2T0N6b3VPQTlUenBRVUJQaTVuSzYwdEl6NnVfdFlUWlpXem5pZ2ZlN09tZFJEUzF5QnFkWnEyUEtUeGNQdTYyRlZVZW1lZ3BFemZYNmg3ZC1YNERpR1hsaTJnblpWcTlFaVhJRHMxdms5cjF6anc1TG5nMTJUc0NNLVRaMkZYZHhx?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMikwFBVV95cUxPZ0R2T2xjUGM3OHFUS3dwYWprQ3dSVS1ZZlc1NENnVTJhRGVuTlN5d3ZQYVVnTGM3SURleDVQRE5oaFpIbUVObm5KVS1iNUZUWll1OS0zU3k0VjQ1SFE1RTFCZ1RzRUFiTEk4cG5PblBoNWJTQWdLNXdUUm1JSmdvN1JfRjdfZnRpNFNrVWp6UTR2Rjg?oc=5" target="_blank" rel="noopener noreferrer">Carteira digital do CadÚnico chega com novas funções</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Fala Oeste</span>
+                    <span class="separador">•</span>
+                    <span class="data">Sáb, 12 Dec 2026 20:00:04 GMT</span>
+                </div>
+                <p class="resumo">A carteira digital voltada aos beneficiários do Cadastro Único foi atualizada com novas funcionalidades financeiras. A ferramenta busca ampliar a inclusão digital e o acesso a serviços de pagamento para a população de baixa renda.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMikwFBVV95cUxPZ0R2T2xjUGM3OHFUS3dwYWprQ3dSVS1ZZlc1NENnVTJhRGVuTlN5d3ZQYVVnTGM3SURleDVQRE5oaFpIbUVObm5KVS1iNUZUWll1OS0zU3k0VjQ1SFE1RTFCZ1RzRUFiTEk4cG5PblBoNWJTQWdLNXdUUm1JSmdvN1JfRjdfZnRpNFNrVWp6UTR2Rjg?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMiRkFVX3lxTFBlRVV2YUJWVkI0NXUwazhpVFNKMkVRR1FZQmFLMmRjTjRHeVlnUHdfNEVRU21vSmJ4dXhFU1lpNlFQc0FLVmc?oc=5" target="_blank" rel="noopener noreferrer">Nu Global do Nubank quer transformar stablecoins em um Pix global para mais de 100 países</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">gamepad.com.br</span>
+                    <span class="separador">•</span>
+                    <span class="data">Seg, 14 Dec 2026 02:10:14 GMT</span>
+                </div>
+                <p class="resumo">O Nubank planeja utilizar stablecoins por meio da sua plataforma Nu Global para viabilizar transações internacionais comparáveis ao Pix em mais de 100 países. A iniciativa busca expandir soluções de pagamentos instantâneos globais para seus clientes.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMiRkFVX3lxTFBlRVV2YUJWVkI0NXUwazhpVFNKMkVRR1FZQmFLMmRjTjRHeVlnUHdfNEVRU21vSmJ4dXhFU1lpNlFQc0FLVmc?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMimAFBVV95cUxOV1Q5U2VmWFB3SXRxSnh4eXF2a29jZjJDLTA4WDFXelRxZjF5T2dPbl9zWVlkTk5mRUYxTmRlOU5tVzhZRHhBX19zQ2hZRUw1M2xkMmJzLTd4ajVYd0FwS2F3Um1pUjJSMllCY0RjNVBhNVA5NGRQV0xvdnIwM280SnNMdS0zc2FGc2NqQnNmNnBPdi1WeTYxZA?oc=5" target="_blank" rel="noopener noreferrer">Passageiros já podem pagar passagem de ônibus por Pix em Sorocaba</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">TVS+ SBT</span>
+                    <span class="separador">•</span>
+                    <span class="data">Seg, 14 Dec 2026 13:33:32 GMT</span>
+                </div>
+                <p class="resumo">O transporte público de Sorocaba passou a aceitar o Pix como forma de pagamento para passagens de ônibus. A novidade amplia a capilaridade dos pagamentos instantâneos em serviços cotidianos de mobilidade urbana.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMimAFBVV95cUxOV1Q5U2VmWFB3SXRxSnh4eXF2a29jZjJDLTA4WDFXelRxZjF5T2dPbl9zWVlkTk5mRUYxTmRlOU5tVzhZRHhBX19zQ2hZRUw1M2xkMmJzLTd4ajVYd0FwS2F3Um1pUjJSMllCY0RjNVBhNVA5NGRQV0xvdnIwM280SnNMdS0zc2FGc2NqQnNmNnBPdi1WeTYxZA?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMilAFBVV95cUxNbHRjSHJrTldLNXZyZDk4QUZYOVlkVVdJSmNhZEthTFhrT002M21HcDg0YlJGY0JySzYzdExYY3FiTWp0MzZraUk2RWVoTUlUdGtoTTdYSFRNQ3lBSUotVUVCMURPWWUxbXl2RnNhTXBpekpwUGlrUThISnRySnItMWVwR0FPTUU4MlVzMUhGaVQ0Y3Js?oc=5" target="_blank" rel="noopener noreferrer">Banco Central prevê novos recursos do Pix em 2027</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Terra Brasil Notícias</span>
+                    <span class="separador">•</span>
+                    <span class="data">Seg, 14 Dec 2026 14:00:49 GMT</span>
+                </div>
+                <p class="resumo">O Banco Central anunciou projeções para a implementação de novas funcionalidades e atualizações no ecossistema do Pix. As mudanças buscam continuar impulsionando os pagamentos instantâneos no país.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMilAFBVV95cUxNbHRjSHJrTldLNXZyZDk4QUZYOVlkVVdJSmNhZEthTFhrT002M21HcDg0YlJGY0JySzYzdExYY3FiTWp0MzZraUk2RWVoTUlUdGtoTTdYSFRNQ3lBSUotVUVCMURPWWUxbXl2RnNhTXBpekpwUGlrUThISnRySnItMWVwR0FPTUU4MlVzMUhGaVQ0Y3Js?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMifkFVX3lxTE5vNzkyd080a2tFTlJ1RnlBLVVsVDhQMF9UR3FCUjQyQ3lRUnFyQzFlS25xbGNQUEFUeHhrZzB0bFJFX3NlRHRQYTd4SnNkMWphdEREZEE1ZDBfZHFXOFFRWXBKSUE3bW5Sa180Y2Zhc2IzVGdWellCYnRZM01zUQ?oc=5" target="_blank" rel="noopener noreferrer">Conta de água de Penápolis terá Pix Automático em janeiro</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">RP10</span>
+                    <span class="separador">•</span>
+                    <span class="data">Seg, 14 Dec 2026 13:45:11 GMT</span>
+                </div>
+                <p class="resumo">A concessionária de água em Penápolis passará a aceitar pagamentos por meio da modalidade Pix Automático a partir de janeiro. A novidade facilita a quitação recorrente de contas pelos usuários.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMifkFVX3lxTE5vNzkyd080a2tFTlJ1RnlBLVVsVDhQMF9UR3FCUjQyQ3lRUnFyQzFlS25xbGNQUEFUeHhrZzB0bFJFX3NlRHRQYTd4SnNkMWphdEREZEE1ZDBfZHFXOFFRWXBKSUE3bW5Sa180Y2Zhc2IzVGdWellCYnRZM01zUQ?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+        </section>
+        
+
+        <section class="bloco-tema">
+            <div class="bloco-cabecalho">
+                <h2>Segurança</h2>
+            </div>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMilgFBVV95cUxQMTMwVk1MLVVsOHgtcUxLWjNiVlhfRUNaX1U3RWRuSU5FU1BtNHpuUUdJaXpWR1lxY3FiWENTV2QxQjlyNUJHT2EyZ0QxR0kxTHlqaDZlNEc2VWoxTHp4RVMwdzdpNFRwd2N0VzJkaVkxaDdXd1QtWmZnOEc2MG5HMkQ1NG5ybjhBeGZyT3lCYWx0TkxXS3c?oc=5" target="_blank" rel="noopener noreferrer">A explosão dos pedidos de devolução de dinheiro via Pix</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">VEJA</span>
+                    <span class="separador">•</span>
+                    <span class="data">Seg, 14 Dec 2026 15:00:51 GMT</span>
+                </div>
+                <p class="resumo">Reportagem aborda o crescimento expressivo nas solicitações de devolução de valores por meio do Pix, frequentemente ligadas a fraudes e golpes.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMilgFBVV95cUxQMTMwVk1MLVVsOHgtcUxLWjNiVlhfRUNaX1U3RWRuSU5FU1BtNHpuUUdJaXpWR1lxY3FiWENTV2QxQjlyNUJHT2EyZ0QxR0kxTHlqaDZlNEc2VWoxTHp4RVMwdzdpNFRwd2N0VzJkaVkxaDdXd1QtWmZnOEc2MG5HMkQ1NG5ybjhBeGZyT3lCYWx0TkxXS3c?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMixgFBVV95cUxPTzVDNVF4c0tLRG42eFZjZUVuakx3YnNkZFJoT1RQeUV1MGNVYlVzdDZ4WkxQQ0stczZMVHlKYWJINXB6OUJXZ1N3eUdUVGFiTWFCTk1uTHJUTVN4QmRNSGZQa1hwaVpwSV9VM2JhZWRVaEVUNkVpNlFNR25jNVZGRW94SklaTHREdVZrLTBrTHRwZjNONmM0QXpHSVFvRFhwcWVjNDZvVHlZSFV0ZDZsbWFzdlBlMm85RlphYjh5bzFNVzN3UlE?oc=5" target="_blank" rel="noopener noreferrer">Sites falsos simulam canais oficiais e desviam pagamentos do IPVA por Pix no RS</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Grupo A Hora</span>
+                    <span class="separador">•</span>
+                    <span class="data">Seg, 14 Dec 2026 14:25:00 GMT</span>
+                </div>
+                <p class="resumo">Golpistas utilizam páginas fraudulentas que copiam o portal da Receita Estadual para desviar recursos de contribuintes gerando chaves Pix e QR Codes falsos. O caso ressalta a necessidade de atenção a fraudes na liquidação de tributos por canais eletrônicos.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMixgFBVV95cUxPTzVDNVF4c0tLRG42eFZjZUVuakx3YnNkZFJoT1RQeUV1MGNVYlVzdDZ4WkxQQ0stczZMVHlKYWJINXB6OUJXZ1N3eUdUVGFiTWFCTk1uTHJUTVN4QmRNSGZQa1hwaVpwSV9VM2JhZWRVaEVUNkVpNlFNR25jNVZGRW94SklaTHREdVZrLTBrTHRwZjNONmM0QXpHSVFvRFhwcWVjNDZvVHlZSFV0ZDZsbWFzdlBlMm85RlphYjh5bzFNVzN3UlE?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMipAFBVV95cUxQY1kwd2QwY3VSSURwcHB0VklvaDNGT2dJWHE3Z2d1Y1lsald6OUdSRlg1QTBTWVROQjM4RWp5RWl2R0d2V2lyTFpEdnJIaGMwSWxjWF9qaXN2X2JYTWxfS1FEU2E5U0l1VFpRWU5CRGVhRWJlR2sxV1RkNDZQLV9fa2xUV084ZUJ6WUFac0lLZXB3dllaYk51QllGeW1OaS15OVA0Mw?oc=5" target="_blank" rel="noopener noreferrer">Caixa: ataque hacker desvia R$ 140 milhões por Pix e banco reage; entenda</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">TudoCelular.com</span>
+                    <span class="separador">•</span>
+                    <span class="data">Dom, 13 Dec 2026 13:07:30 GMT</span>
+                </div>
+                <p class="resumo">A Caixa Econômica Federal foi alvo de um ataque cibernético que resultou no desvio de valores expressivos por meio do Pix. A instituição financeira adotou medidas de resposta e segurança para mitigar as falhas.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMipAFBVV95cUxQY1kwd2QwY3VSSURwcHB0VklvaDNGT2dJWHE3Z2d1Y1lsald6OUdSRlg1QTBTWVROQjM4RWp5RWl2R0d2V2lyTFpEdnJIaGMwSWxjWF9qaXN2X2JYTWxfS1FEU2E5U0l1VFpRWU5CRGVhRWJlR2sxV1RkNDZQLV9fa2xUV084ZUJ6WUFac0lLZXB3dllaYk51QllGeW1OaS15OVA0Mw?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMi0gFBVV95cUxPZkZTWS1hUzhmZjBZam5MYUZaak1QTWRGWWhJU0hCUlZlZ3lLM21PWVhLWnF6OFFocDBNdGwwWjFVdDRHT0lCTTJxVW9DdUpld3pnQWlNVG1fNHJnanpPTVlqVkZJdG9Id2N2cnlWX0NVcS1YOFZjMXl4SmpPMjlYQzR2S29XZkE0allRZDZuQ3BGYkhkSFNDQjNVcHVwM1N4NVVoWWNFNkdIbFUydDZ3c2x0eGZqbzdyTWRnbjZrSTRNRWs5Q043UDl0SVd5Q1BacXc?oc=5" target="_blank" rel="noopener noreferrer">Golpe no Pix dispara e contestações mais que dobram em 2026, reaching 31,7 milhões de pedidos</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">www.bra1.com.br</span>
+                    <span class="separador">•</span>
+                    <span class="data">Seg, 14 Dec 2026 11:39:36 GMT</span>
+                </div>
+                <p class="resumo">O volume de golpes e contestações relacionados a transações via Pix apresentou forte crescimento, superando a marca de dezenas de milhões de solicitações no período.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMi0gFBVV95cUxPZkZTWS1hUzhmZjBZam5MYUZaak1QTWRGWWhJU0hCUlZlZ3lLM21PWVhLWnF6OFFocDBNdGwwWjFVdDRHT0lCTTJxVW9DdUpld3pnQWlNVG1fNHJnanpPTVlqVkZJdG9Id2N2cnlWX0NVcS1YOFZjMXl4SmpPMjlYQzR2S29XZkE0allRZDZuQ3BGYkhkSFNDQjNVcHVwM1N4NVVoWWNFNkdIbFUydDZ3c2x0eGZqbzdyTWRnbjZrSTRNRWs5Q043UDl0SVd5Q1BacXc?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMi5AFBVV95cUxNTzIxU2xoSVpZV3VfR0pnNkxGTEROelZkclFjMzVtLVVTcE82TjBJb3psVjZzNGJ2czZOaEY5dEhSd0s0RHNJU0x6SFd2LTJieW9Jelo4Ui0xczM1dG53UnNWMjB3bmFyckdkT05IdjJBVDBMU3UyMG16RlpoUDVfQnNLMG91LXZPbG9KNlFxM1ptNk5TWGJBdkFqUDNLMWpmYW1UOW81aFNzakNTNlZRNll0NEI3OWQybEpZR1Rfd0RSTWtNTl9kYmRJQkh6c09hLTAweWNBOGRJQUtJeTZIWnNsWng?oc=5" target="_blank" rel="noopener noreferrer">Pix lidera intenção de pagamento nas compras de Natal, mas 69% já desistiram de utilizá-lo por medo de golpe, aponta Serasa Experian</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">AJN1</span>
+                    <span class="separador">•</span>
+                    <span class="data">Dom, 13 Dec 2026 18:14:00 GMT</span>
+                </div>
+                <p class="resumo">Pesquisa da Serasa Experian revela que, apesar da alta intenção de uso do Pix no Natal, o medo de golpes fez com que 69% dos entrevistados desistissem de utilizá-lo. O levantamento destaca os desafios de segurança associados aos pagamentos instantâneos.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMi5AFBVV95cUxNTzIxU2xoSVpZV3VfR0pnNkxGTEROelZkclFjMzVtLVVTcE82TjBJb3psVjZzNGJ2czZOaEY5dEhSd0s0RHNJU0x6SFd2LTJieW9Jelo4Ui0xczM1dG53UnNWMjB3bmFyckdkT05IdjJBVDBMU3UyMG16RlpoUDVfQnNLMG91LXZPbG9KNlFxM1ptNk5TWGJBdkFqUDNLMWpmYW1UOW81aFNzakNTNlZRNll0NEI3OWQybEpZR1Rfd0RSTWtNTl9kYmRJQkh6c09hLTAweWNBOGRJQUtJeTZIWnNsWng?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMi3wFBVV95cUxQRm1RU1hVYzNPNnVkZ3poSktOMVEyQWt2NUdTVV9BbXZmX3JZWG5mR0NCQnhlRXpCeFVlSjR2M25wRTNhUEFycUYweXZKZElZMzlSZXNxVEhEbkcxa0tlaVd4VFdTeW03SXRwcll0MXRQeEY4WlFEbHdaZlpBZm1PNVFwb0l3a1BMdkVZRzE4TTJzTFNiM3dxWW1fdUJCWnZXdklhMU9FTmQtbF82Nmt3STREaHNSYkVKWkpqcUJHc2tPQ1lsR1daVkVuYWdYTTBHcFJVVXZtNm9mcWJ3RmhF?oc=5" target="_blank" rel="noopener noreferrer">Criminosos invadem sistemas da Caixa e desviam R$ 140 milhões via Pix; banco já recuperou cerca de 90% do valor</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Pinga Fogo Notícias</span>
+                    <span class="separador">•</span>
+                    <span class="data">Dom, 13 Dec 2026 23:14:00 GMT</span>
+                </div>
+                <p class="resumo">Uma invasão aos sistemas da Caixa resultou no desvio de milhões de reais por meio do Pix. A instituição financeira informou que conseguiu recuperar a maior parte dos recursos subtraídos.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMi3wFBVV95cUxQRm1RU1hVYzNPNnVkZ3poSktOMVEyQWt2NUdTVV9BbXZmX3JZWG5mR0NCQnhlRXpCeFVlSjR2M25wRTNhUEFycUYweXZKZElZMzlSZXNxVEhEbkcxa0tlaVd4VFdTeW03SXRwcll0MXRQeEY4WlFEbHdaZlpBZm1PNVFwb0l3a1BMdkVZRzE4TTJzTFNiM3dxWW1fdUJCWnZXdklhMU9FTmQtbF82Nmt3STREaHNSYkVKWkpqcUJHc2tPQ1lsR1daVkVuYWdYTTBHcFJVVXZtNm9mcWJ3RmhF?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMi0wFBVV95cUxQQUVjeUxUdUtwdzZvbEhLY3JSMHFseWY2OWdLa2pLYkJPR1dsV1A2M2QyYlMybkZjWHZ0LWo1RFRMa2JtblNJdEs1NVJ4ZzFXN29NSnZWNzRERGNzRGpuMVl6SGxJelNkbXN6dV9lU0JEbXh6RGluYmltZUIwWlRQQlJvdTVXTzJjRHNOa2hBeWI0VlZpcVlOM2MxWmFkRzBIYmFjU3Bxc2M2M3B5cXhVMDZxNnZMNnh5V1laMlBCdGU3VUZ0UlRJQmhNRG9lTldBR21Z?oc=5" target="_blank" rel="noopener noreferrer">Mulher cai no golpe do falso advogado e tem dois Pix feitos de suas contas em Sabáudia</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Dia a Dia Arapongas</span>
+                    <span class="separador">•</span>
+                    <span class="data">Seg, 14 Dec 2026 13:34:41 GMT</span>
+                </div>
+                <p class="resumo">Caso de fraude financeira envolvendo engenharia social e transferências via Pix. A ocorrência ilustra os riscos de golpes aplicados contra correntistas.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMi0wFBVV95cUxQQUVjeUxUdUtwdzZvbEhLY3JSMHFseWY2OWdLa2pLYkJPR1dsV1A2M2QyYlMybkZjWHZ0LWo1RFRMa2JtblNJdEs1NVJ4ZzFXN29NSnZWNzRERGNzRGpuMVl6SGxJelNkbXN6dV9lU0JEbXh6RGluYmltZUIwWlRQQlJvdTVXTzJjRHNOa2hBeWI0VlZpcVlOM2MxWmFkRzBIYmFjU3Bxc2M2M3B5cXhVMDZxNnZMNnh5V1laMlBCdGU3VUZ0UlRJQmhNRG9lTldBR21Z?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMi3wFBVV95cUxPY1F0WnFidWxHMWktRGxPSHZ2MmZBdXZJU2xHNFNJWWY3eVNLOUpwVmRLX3l6Qm9qYjBPUWMtWXdFWkFPMUk2dHBHcmFJMjhkLUdVbDNieVpwVVY4NE5mRmwxQmdRSEU5TWJNUFBBOGFKcGc0cFdDQmFjeVNyQWN2OUJTVm5YbFpiV0hGQ20yMWF0Q19zM2NpMnY3QkhvbklvT2dDUG1fZjJ4LUVrTkJiWHhFeV9rSEVnaGVReTRZc0RGYVUxTDNvcmlFcFpvOGJPeTFoQmphNURJWkVoQzVR?oc=5" target="_blank" rel="noopener noreferrer">Abono natalino do Bolsa Família não existe em 2026; mensagens com promessa de Pix e pagamento extra são golpe</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Gazeta de São Paulo</span>
+                    <span class="separador">•</span>
+                    <span class="data">Dom, 13 Dec 2026 23:12:59 GMT</span>
+                </div>
+                <p class="resumo">Autoridades alertam que mensagens falsas prometendo abono natalino ou pagamentos extras via Pix pelo Bolsa Família são golpes. O objetivo dos criminosos é enganar beneficiários por meio de engenharia social.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMi3wFBVV95cUxPY1F0WnFidWxHMWktRGxPSHZ2MmZBdXZJU2xHNFNJWWY3eVNLOUpwVmRLX3l6Qm9qYjBPUWMtWXdFWkFPMUk2dHBHcmFJMjhkLUdVbDNieVpwVVY4NE5mRmwxQmdRSEU5TWJNUFBBOGFKcGc0cFdDQmFjeVNyQWN2OUJTVm5YbFpiV0hGQ20yMWF0Q19zM2NpMnY3QkhvbklvT2dDUG1fZjJ4LUVrTkJiWHhFeV9rSEVnaGVReTRZc0RGYVUxTDNvcmlFcFpvOGJPeTFoQmphNURJWkVoQzVR?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMitAFBVV95cUxNbFBxQU1BOW14QkRkVUhrN2NicjFzSWVJVHN1c2JsdENodVIzRnBDZ0lRUnpEUktQcUJPMmY2bmtyT1NhdmF4Z2pUVWdVTlU1SGc3aWhrNF9qOTkxMURyMEozY3ViZHRYZVpybHZSZDEtODhoNTc4MjhsbTB3aXllSl9fdlRDWVZvLWNhU0lkTzI1MllPeWlNeXdSZUVmdUpadE4zRE1VbTZjNE5PeEtUX0l6SFg?oc=5" target="_blank" rel="noopener noreferrer">Vai comprar presentes de Natal pela internet? Veja cuidados para evitar golpes com Pix e lojas falsas</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">THMais</span>
+                    <span class="separador">•</span>
+                    <span class="data">Dom, 13 Dec 2026 14:00:23 GMT</span>
+                </div>
+                <p class="resumo">Especialistas alertam sobre os cuidados essenciais para evitar fraudes em transações com Pix e golpes em e-commerce durante o período festivo. O texto reforça medidas de prevenção a fraudes no ecossistema de pagamentos.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMitAFBVV95cUxNbFBxQU1BOW14QkRkVUhrN2NicjFzSWVJVHN1c2JsdENodVIzRnBDZ0lRUnpEUktQcUJPMmY2bmtyT1NhdmF4Z2pUVWdVTlU1SGc3aWhrNF9qOTkxMURyMEozY3ViZHRYZVpybHZSZDEtODhoNTc4MjhsbTB3aXllSl9fdlRDWVZvLWNhU0lkTzI1MllPeWlNeXdSZUVmdUpadE4zRE1VbTZjNE5PeEtUX0l6SFg?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMimwFBVV95cUxOSFQ3RkRsQzh3UFNFY2VwOHY2U2hZa2Q4NVFOc3JtR184QkN5aThfdnR0UGFrSUc1djN3UDBBaTVDa3hWSFpoUWdSN0hGdEZtdlk3QmU5M3RpYThpYWMtdU9vWVlRYjQxYWxybXdFV2p2cnpuU2RTbUtWdjhEWkdvRVpmU190SlVvNGRNd0tMcjk4M0cwUGczeG80UdIBowFBVV95cUxOWFNoOHlUaVUtQndvbTc3U09rclJYVEI0QTdxRm9SNHBmMEVIUzhBd2Yzd2dRNnFWZUpMbmdIRDR4bWxyN1dzMzQwYXU4cGhRX3ZrVXE2SmlqbmdLdy1JTExWdEpZYWVlOFRXSkJiMjBFeXpqQ2lrOGxEM2FybHVUdkZ3N25LRkNibUNjdUlJSXhSaH54S0x6QTBPV3Bla0ROcDI0?oc=5" target="_blank" rel="noopener noreferrer">Ataque hacker à Caixa desvia cerca de R$ 140 milhões via Pix</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">aRede</span>
+                    <span class="separador">•</span>
+                    <span class="data">Dom, 13 Dec 2026 01:49:30 GMT</span>
+                </div>
+                <p class="resumo">Um ataque cibernético direcionado à Caixa Econômica Federal resultou no desvio de aproximadamente R$ 140 milhões por meio de transações via Pix. O incidente reforça a atenção sobre a segurança nas operações de pagamentos instantâneos.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMimwFBVV95cUxOSFQ3RkRsQzh3UFNFY2VwOHY2U2hZa2Q4NVFOc3JtR184QkN5aThfdnR0UGFrSUc1djN3UDBBaTVDa3hWSFpoUWdSN0hGdEZtdlk3QmU5M3RpYThpYWMtdU9vWVlRYjQxYWxybXdFV2p2cnpuU2RTbUtWdjhEWkdvRVpmU190SlVvNGRNd0tMcjk4M0cwUGczeG80UdIBowFBVV95cUxOWFNoOHlUaVUtQndvbTc3U09rclJYVEI0QTdxRm9SNHBmMEVIUzhBd2Yzd2dRNnFWZUpMbmdIRDR4bWxyN1dzMzQwYXU4cGhRX3ZrVXE2SmlqbmdLdy1JTExWdEpZYWVlOFRXSkJiMjBFeXpqQ2lrOGxEM2FybHVUdkZ3N25LRkNibUNjdUlJSXhSaH54S0x6QTBPV3Bla0ROcDI0?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMirwFBVV95cUxQZUdMTXNhR1ZXWjRrZi1qbzh2dXlCRmFzMFVGSzZHVFdBVGpPdUxrdnN3bWt6aEttMmo0WjJzVkZ5MHI0Z3pSeGlsMGRFSndYdEtBTFVfWWQzYndQSE1MWVFmVGo1Y01TOGhNeUJ6cWVGRXBCVnUwNUl4YVdvemU3dnAwU25NVW14MTlGTnBaUW13a0hOMzU1SEpYTXUwaGlOY1FuZ1o1dlJvZTNTY0lF?oc=5" target="_blank" rel="noopener noreferrer">Medo de golpes faz consumidores desistirem de compras via Pix no Natal</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Portal Arauto</span>
+                    <span class="separador">•</span>
+                    <span class="data">Sáb, 12 Dec 2026 19:02:00 GMT</span>
+                </div>
+                <p class="resumo">O receio de fraudes e golpes cibernéticos tem levado consumidores a recuarem em transações via Pix durante o período de compras natalinas. O cenário evidencia desafios de percepção de segurança nos meios de pagamento digitais.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMirwFBVV95cUxQZUdMTXNhR1ZXWjRrZi1qbzh2dXlCRmFzMFVGSzZHVFdBVGpPdUxrdnN3bWt6aEttMmo0WjJzVkZ5MHI0Z3pSeGlsMGRFSndYdEtBTFVfWWQzYndQSE1MWVFmVGo1Y01TOGhNeUJ6cWVGRXBCVnUwNUl4YVdvemU3dnAwU25NVW14MTlGTnBaUW13a0hOMzU1SEpYTXUwaGlOY1FuZ1o1dlJvZTNTY0lF?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMigAFBVV95cUxPLWdZUlZ3WVBtTnA4QUFnR0tkc3NrUWM2S0FRdjQ1RXpONUVIZlVoRkpIOVc5SXZCUWUzX2lKdVZkZjlocmFjbkVRNHhPaU1yWlRzbnlSdFh1TUo5NUhoVUEtVHRyNm05Q0hCRWxfSEdUTzJrOFpoOGs1V2FSbXhQdA?oc=5" target="_blank" rel="noopener noreferrer">Nubank detectou operação suspeita, mas não bloqueou Pix e terá de ressarcir</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">www.brasileirao.com.br</span>
+                    <span class="separador">•</span>
+                    <span class="data">Seg, 14 Dec 2026 10:39:10 GMT</span>
+                </div>
+                <p class="resumo">A Justiça determinou que o Nubank realize o ressarcimento a um cliente após falhar em bloquear uma transação via Pix identificada como suspeita por seus sistemas de segurança. A decisão reforça a responsabilidade das instituições financeiras na prevenção a fraudes.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMigAFBVV95cUxPLWdZUlZ3WVBtTnA4QUFnR0tkc3NrUWM2S0FRdjQ1RXpONUVIZlVoRkpIOVc5SXZCUWUzX2lKdVZkZjlocmFjbkVRNHhPaU1yWlRzbnlSdFh1TUo5NUhoVUEtVHRyNm05Q0hCRWxfSEdUTzJrOFpoOGs1V2FSbXhQdA?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+        </section>
+        </main>
+
+            <footer class="rodape-pagina">Monitoramento automatizado de imprensa • Abecs</footer>
+        </div>
+    </div>
+</body>
+</html>
