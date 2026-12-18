@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clipping Executivo — Abecs</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f4f7f5;
+            color: #575756;
+            margin: 0;
+            padding: 28px 16px;
+            line-height: 1.65;
+        }
+        .layout-geral {
+            max-width: 1180px;
+            margin: 0 auto;
+            display: flex;
+            gap: 24px;
+            align-items: flex-start;
+        }
+        .sidebar {
+            width: 280px;
+            flex-shrink: 0;
+            position: sticky;
+            top: 24px;
+            max-height: calc(100vh - 48px);
+            overflow-y: auto;
+            background-color: #ffffff;
+            border: 1px solid #dfe6e2;
+            border-top: 4px solid #225334;
+            border-radius: 10px;
+            padding: 18px;
+        }
+        .sidebar-titulo {
+            margin: 0 0 12px 0;
+            font-size: 15px;
+            font-weight: 700;
+            color: #225334;
+            border-bottom: 1px solid #dfe6e2;
+            padding-bottom: 8px;
+        }
+        .grupo-ano > summary,
+        .grupo-mes > summary,
+        .grupo-dia > summary {
+            cursor: pointer;
+            list-style: none;
+            user-select: none;
+        }
+        .rotulo-ano {
+            font-weight: 700;
+            font-size: 14px;
+            color: #225334;
+            padding: 6px 4px;
+        }
+        .conteudo-ano {
+            padding-left: 10px;
+            border-left: 2px solid #dfe6e2;
+            margin-bottom: 8px;
+        }
+        .rotulo-mes {
+            font-weight: 700;
+            font-size: 13px;
+            color: #047c46;
+            padding: 5px 4px;
+        }
+        .conteudo-mes {
+            padding-left: 10px;
+            margin-bottom: 6px;
+        }
+        .rotulo-dia {
+            font-weight: 600;
+            font-size: 12.5px;
+            color: #575756;
+            padding: 4px 2px;
+        }
+        .lista-edicoes {
+            padding-left: 10px;
+            margin: 4px 0 8px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .link-edicao {
+            font-size: 12px;
+            color: #575756;
+            text-decoration: none;
+            padding: 4px 8px;
+            border-radius: 5px;
+            background-color: #f8faf9;
+        }
+        .link-edicao:hover,
+        .link-edicao.ativo {
+            background-color: #ffde0c;
+            color: #225334;
+            font-weight: 700;
+        }
+        .qtd-mini {
+            opacity: 0.8;
+        }
+        .conteudo-principal {
+            flex: 1;
+            min-width: 0;
+        }
+        .cabecalho {
+            background-color: #ffffff;
+            border: 1px solid #dfe6e2;
+            border-top: 5px solid #047c46;
+            border-radius: 10px;
+            padding: 24px 28px;
+            margin-bottom: 18px;
+        }
+        .barra-logo {
+            margin-bottom: 14px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #ffde0c;
+        }
+        .cabecalho h1 {
+            margin: 0 0 6px 0;
+            font-size: 21px;
+            font-weight: 700;
+            line-height: 1.35;
+            color: #225334;
+        }
+        .subtitulo {
+            margin: 0;
+            font-size: 13px;
+            color: #575756;
+        }
+        .aviso-topo {
+            font-size: 12.5px;
+            background-color: #ffffff;
+            border: 1px solid #dfe6e2;
+            border-left: 4px solid #9c9b52;
+            border-radius: 8px;
+            padding: 10px 16px;
+            margin-bottom: 24px;
+        }
+        .aviso-topo a {
+            color: #047c46;
+            font-weight: 700;
+            text-decoration: none;
+        }
+        .bloco-tema {
+            margin-bottom: 32px;
+        }
+        .bloco-cabecalho {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 2px solid #047c46;
+            padding-bottom: 8px;
+            margin-bottom: 18px;
+        }
+        .bloco-cabecalho h2 {
+            margin: 0;
+            font-size: 18px;
+            color: #225334;
+        }
+        .card {
+            background-color: #ffffff;
+            border: 1px solid #dfe6e2;
+            border-left: 5px solid #047c46;
+            border-radius: 8px;
+            padding: 20px 24px;
+            margin-bottom: 18px;
+        }
+        .manchete {
+            margin: 0 0 8px 0;
+            font-size: 17px;
+            font-weight: 700;
+            line-height: 1.42;
+        }
+        .manchete a {
+            color: #225334;
+            text-decoration: none;
+        }
+        .meta-linha {
+            font-size: 12.5px;
+            color: #575756;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+        .veiculo {
+            font-weight: 700;
+            color: #047c46;
+        }
+        .separador {
+            color: #9c9b52;
+            margin: 0 6px;
+        }
+        .resumo {
+            margin: 0 0 14px 0;
+            font-size: 14px;
+            line-height: 1.68;
+            color: #575756;
+        }
+        .card-rodape {
+            padding-top: 10px;
+            border-top: 1px solid #dfe6e2;
+        }
+        .link-materia {
+            font-size: 13px;
+            font-weight: 700;
+            color: #047c46;
+            text-decoration: none;
+        }
+        .vazio {
+            background-color: #ffffff;
+            border: 1px solid #dfe6e2;
+            border-radius: 8px;
+            padding: 28px;
+            text-align: center;
+            color: #575756;
+        }
+        .rodape-pagina {
+            margin-top: 28px;
+            padding-top: 14px;
+            border-top: 1px solid #dfe6e2;
+            text-align: center;
+            font-size: 12px;
+            color: #575756;
+        }
+        @media (max-width: 900px) {
+            .layout-geral {
+                flex-direction: column;
+            }
+            .sidebar {
+                position: static;
+                max-height: none;
+                overflow-y: visible;
+                width: 100%;
+                box-sizing: border-box;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="layout-geral">
+        <aside class="sidebar">
+            <h2 class="sidebar-titulo">Histórico de Edições</h2>
+            
+        <details class="grupo-ano" open>
+            <summary class="rotulo-ano">2026</summary>
+            <div class="conteudo-ano">
+                
+            <details class="grupo-mes" open>
+                <summary class="rotulo-mes">12 - Dezembro</summary>
+                <div class="conteudo-mes">
+                    
+                <details class="grupo-dia" open>
+                    <summary class="rotulo-dia">18/12/2026</summary>
+                    <div class="lista-edicoes">
+                        <a class="link-edicao" href="index.html">Atual 19:02 <span class="qtd-mini">(42)</span></a><a class="link-edicao ativo" href="clipping_2026-12-18_19-02.html">Edição 19:02 <span class="qtd-mini">(42)</span></a><a class="link-edicao" href="clipping_2026-12-18_13-38.html">Edição 13:38 <span class="qtd-mini">(54)</span></a>
+                    </div>
+                </details>
+                
+                <details class="grupo-dia" open>
+                    <summary class="rotulo-dia">17/12/2026</summary>
+                    <div class="lista-edicoes">
+                        <a class="link-edicao" href="clipping_2026-12-17_19-04.html">Edição 19:04 <span class="qtd-mini">(64)</span></a>
+                    </div>
+                </details>
+                
+                <details class="grupo-dia" open>
+                    <summary class="rotulo-dia">14/12/2026</summary>
+                    <div class="lista-edicoes">
+                        <a class="link-edicao" href="clipping_2026-12-14_13-13.html">Edição 13:13 <span class="qtd-mini">(47)</span></a>
+                    </div>
+                </details>
+                
+                <details class="grupo-dia" open>
+                    <summary class="rotulo-dia">11/12/2026</summary>
+                    <div class="lista-edicoes">
+                        <a class="link-edicao" href="clipping_2026-12-11_19-01.html">Edição 19:01 <span class="qtd-mini">(22)</span></a><a class="link-edicao" href="clipping_2026-12-11_16-34.html">Edição 16:34 <span class="qtd-mini">(26)</span></a><a class="link-edicao" href="clipping_2026-12-11_01-20.html">Edição 01:20 <span class="qtd-mini">(20)</span></a>
+                    </div>
+                </details>
+                
+                <details class="grupo-dia" open>
+                    <summary class="rotulo-dia">10/12/2026</summary>
+                    <div class="lista-edicoes">
+                        <a class="link-edicao" href="clipping_2026-12-10_13-08.html">Edição 13:08 <span class="qtd-mini">(34)</span></a>
+                    </div>
+                </details>
+                
+                <details class="grupo-dia" open>
+                    <summary class="rotulo-dia">08/12/2026</summary>
+                    <div class="lista-edicoes">
+                        <a class="link-edicao" href="clipping_2026-12-08_19-01.html">Edição 19:01 <span class="qtd-mini">(14)</span></a><a class="link-edicao" href="clipping_2026-12-08_15-08.html">Edição 15:08 <span class="qtd-mini">(12)</span></a><a class="link-edicao" href="clipping_2026-12-08_14-52.html">Edição 14:52 <span class="qtd-mini">(21)</span></a><a class="link-edicao" href="clipping_2026-12-08_13-08.html">Edição 13:08 <span class="qtd-mini">(32)</span></a>
+                    </div>
+                </details>
+                
+                <details class="grupo-dia" open>
+                    <summary class="rotulo-dia">07/12/2026</summary>
+                    <div class="lista-edicoes">
+                        <a class="link-edicao" href="clipping_2026-12-07_19-03.html">Edição 19:03 <span class="qtd-mini">(37)</span></a><a class="link-edicao" href="clipping_2026-12-07_13-13.html">Edição 13:13 <span class="qtd-mini">(38)</span></a>
+                    </div>
+                </details>
+                
+                <details class="grupo-dia" open>
+                    <summary class="rotulo-dia">04/12/2026</summary>
+                    <div class="lista-edicoes">
+                        <a class="link-edicao" href="clipping_2026-12-04_19-02.html">Edição 19:02 <span class="qtd-mini">(2)</span></a><a class="link-edicao" href="clipping_2026-12-04_17-17.html">Edição 17:17 <span class="qtd-mini">(37)</span></a><a class="link-edicao" href="clipping_2026-12-04_17-14.html">Edição 17:14 <span class="qtd-mini">(33)</span></a>
+                    </div>
+                </details>
+                
+                <details class="grupo-dia" open>
+                    <summary class="rotulo-dia">02/12/2026</summary>
+                    <div class="lista-edicoes">
+                        <a class="link-edicao" href="clipping_2026-12-02_17-07.html">Edição 17:07 <span class="qtd-mini">(4)</span></a><a class="link-edicao" href="clipping_2026-12-02_15-25.html">Edição 15:25 <span class="qtd-mini">(63)</span></a>
+                    </div>
+                </details>
+                
+                <details class="grupo-dia" open>
+                    <summary class="rotulo-dia">01/12/2026</summary>
+                    <div class="lista-edicoes">
+                        <a class="link-edicao" href="clipping_2026-12-01_09-11.html">Edição 09:11 <span class="qtd-mini">(26)</span></a>
+                    </div>
+                </details>
+                
+                </div>
+            </details>
+            
+            <details class="grupo-mes" open>
+                <summary class="rotulo-mes">11 - Novembro</summary>
+                <div class="conteudo-mes">
+                    
+                <details class="grupo-dia" open>
+                    <summary class="rotulo-dia">30/11/2026</summary>
+                    <div class="lista-edicoes">
+                        <a class="link-edicao" href="clipping_2026-11-30_16-59.html">Edição 16:59 <span class="qtd-mini">(7)</span></a><a class="link-edicao" href="clipping_2026-11-30_16-16.html">Edição 16:16 <span class="qtd-mini">(6)</span></a><a class="link-edicao" href="clipping_2026-11-30_15-44.html">Edição 15:44 <span class="qtd-mini">(7)</span></a><a class="link-edicao" href="clipping_2026-11-30_15-28.html">Edição 15:28 <span class="qtd-mini">(21)</span></a><a class="link-edicao" href="clipping_2026-11-30_15-05.html">Edição 15:05 <span class="qtd-mini">(80)</span></a><a class="link-edicao" href="clipping_2026-11-30_14-40.html">Edição 14:40 <span class="qtd-mini">(2)</span></a><a class="link-edicao" href="clipping_2026-11-30_13-15.html">Edição 13:15 <span class="qtd-mini">(10)</span></a><a class="link-edicao" href="clipping_2026-11-30_11-13.html">Edição 11:13 <span class="qtd-mini">(40)</span></a>
+                    </div>
+                </details>
+                
+                </div>
+            </details>
+            
+            </div>
+        </details>
+        
+        </aside>
+
+        <div class="conteudo-principal">
+            <header class="cabecalho">
+                <div class="barra-logo"><img src="assets/logo_abecs.png" alt="Logo Abecs" style="height: 42px; width: auto; display: block;" /></div>
+                <h1>Clipping Abecs</h1>
+                <p class="subtitulo">Gerado em 18/12/2026 às 19:02</p>
+            </header>
+
+            <div class="aviso-topo"><a href="index.html">Ir para a edição mais recente</a></div>
+
+            <main>
+        <section class="bloco-tema">
+            <div class="bloco-cabecalho">
+                <h2>Meios de pagamento</h2>
+            </div>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://economia.uol.com.br/noticias/redacao/2026/12/18/pix-vai-ser-taxado-em-2027-entenda-como-vai-funcionar-sistema-de-pagamento.ghtm" target="_blank" rel="noopener noreferrer">Pix vai ser taxado em 2027? O que diz a Receita sobre boatos nas redes</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">UOL Economia</span>
+                    <span class="separador">•</span>
+                    <span class="data">Sex, 18 Dez 2026 18:46:51 -0300</span>
+                </div>
+                <p class="resumo">A Receita Federal esclarece boatos disseminados nas redes sociais a respeito de uma suposta tributação sobre transações via Pix em 2027. O órgão reafirma as regras atuais do sistema de pagamento instantâneo.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://economia.uol.com.br/noticias/redacao/2026/12/18/pix-vai-ser-taxado-em-2027-entenda-como-vai-funcionar-sistema-de-pagamento.ghtm" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMi3gFBVV95cUxQQ3pEaWg2ZGtibDluMGZXZHh4cmdmajc1ZGd4b0xuY0RUSGZjR2tNSFR2eHA2cE95MXZtb1o4WGYwcDMtR3VFMi1QbFlVVGFqaWtnVm1rUVVySFFTdndhQTFyN3FjeXh3WGlLNlpHQlpfaDh2eUxBdndsOFo1VGRvNER3aUFOWDg2RU5zM1pESzdVY1NiZjRWZ3BzbURQbVZBcXd5Nzdic3lIajhaRmFJbVQzaWE4dTdQaHlxQmdiSXl6c3otYkFDenZXZ21Xb3ZGVWdzdkJ0VnlDQXhMenc?oc=5" target="_blank" rel="noopener noreferrer">Pontos no cartão de crédito podem liberar acessos ao Terminal BTG Pactual</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Seu Dinheiro</span>
+                    <span class="separador">•</span>
+                    <span class="data">Sex, 18 Dec 2026 13:00:00 GMT</span>
+                </div>
+                <p class="resumo">A iniciativa conecta o programa de pontos de cartões de crédito aos benefícios de acesso a espaços exclusivos do BTG Pactual. A medida destaca a utilidade dos cartões em ecossistemas de fidelidade e serviços financeiros.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMi3gFBVV95cUxQQ3pEaWg2ZGtibDluMGZXZHh4cmdmajc1ZGd4b0xuY0RUSGZjR2tNSFR2eHA2cE95MXZtb1o4WGYwcDMtR3VFMi1QbFlVVGFqaWtnVm1rUVVySFFTdndhQTFyN3FjeXh3WGlLNlpHQlpfaDh2eUxBdndsOFo1VGRvNER3aUFOWDg2RU5zM1pESzdVY1NiZjRWZ3BzbURQbVZBcXd5Nzdic3lIajhaRmFJbVQzaWE4dTdQaHlxQmdiSXl6c3otYkFDenZXZ21Xb3ZGVWdzdkJ0VnlDQXhMenc?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMiwAFBVV95cUxNQVJ0a0JvTV91eEpOTm4tQzdSdWd4eVIyRkhUWEpmZnFsSzRkYm11aEZ5RkdwVFlzQmxOZkZHR3ROT0Q5RFhhSE56TEx1X2VLOXZCZXl3eTNvdDBZSGt3SkhGVG1UeFNzOFpPeDZsY0Rxb1d5T2JSMzdZbUFHc2tVbEhQdUpaaUJaSmwxVlJxZEsySlh0eUMyVGFZNi1MZ1d4X1dod1dFTmJYZEFiOGxfaGVmV3RiZ2VxdWZfNXNlQU3SAc8BQVVfeXFMTVdfalVJR3lCUWR4b3Z1UmJ0T1RKZ0ZrdjZyb3lUbG5iTnY4c01iZWN1d2h1QlExTDFhYWtyTFZYNHFYZmtHQ2hidkxKaFBXbFpUQlZ6WTBEMFl1d1ZGS0RvTTVPalljTl9adFZpZmxMY0pwX2x6ajNwNTJDWThCdFZRbzVuTTBleXBubURfbUV6M29BWHMxMHJ5aDMwdV9GSXJ0T2h5eFlIbmx5OUFXU3cyM2w2bnpjMVNnQldKVWlZQVFLckJFOVRQMUJtMFZv?oc=5" target="_blank" rel="noopener noreferrer">C6 Bank passa a permitir uso de pontos para transferências via Pix</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Valor Econômico</span>
+                    <span class="separador">•</span>
+                    <span class="data">Sex, 18 Dec 2026 19:24:20 GMT</span>
+                </div>
+                <p class="resumo">O C6 Bank lançou uma nova funcionalidade que possibilita aos clientes resgatarem pontos do programa de fidelidade diretamente em formato de transferências via Pix. A inovação conecta programas de recompensas com o sistema de pagamentos instantâneos.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMiwAFBVV95cUxNQVJ0a0JvTV91eEpOTm4tQzdSdWd4eVIyRkhUWEpmZnFsSzRkYm11aEZ5RkdwVFlzQmxOZkZHR3ROT0Q5RFhhSE56TEx1X2VLOXZCZXl3eTNvdDBZSGt3SkhGVG1UeFNzOFpPeDZsY0Rxb1d5T2JSMzdZbUFHc2tVbEhQdUpaaUJaSmwxVlJxZEsySlh0eUMyVGFZNi1MZ1d4X1dod1dFTmJYZEFiOGxfaGVmV3RiZ2VxdWZfNXNlQU3SAc8BQVVfeXFMTVdfalVJR3lCUWR4b3Z1UmJ0T1RKZ0ZrdjZyb3lUbG5iTnY4c01iZWN1d2h1QlExTDFhYWtyTFZYNHFYZmtHQ2hidkxKaFBXbFpUQlZ6WTBEMFl1d1ZGS0RvTTVPalljTl9adFZpZmxMY0pwX2x6ajNwNTJDWThCdFZRbzVuTTBleXBubURfbUV6M29BWHMxMHJ5aDMwdV9GSXJ0T2h5eFlIbmx5OUFXU3cyM2w2bnpjMVNnQldKVWlZQVFLckJFOVRQMUJtMFZv?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMilwFBVV95cUxQV294RFl4TWM1TjdZdlJISWI1dUZWNEI5bTlaRzZ6NFdTdGt0Y3RTSUMwVUFTNWZLWWNMNWtTbFlGa05vel9wTGU3Uk9JNXZEVW5Ba3pQQ2ZZN01PbENmS2djMjhvTDlEWVdEeWVWWno4czZDc3hnLVBsUUo2ZEJYb1VacTVxTV9nR29HYnFaV2Q2YnVadTVZ0gGmAUFVX3lxTFBIQVl6djNXdEsybzJkRHBEUEFvNFduTXB3NkNyUFNrUm5TZjNKYmNEbXVKakNaWEYtM2RwME9mWXNJSlJyM2xmQnQ0b1RTUVVCd2JhWXQxSy1RNkpTSHFCdGlka2k2SFBMN3A1ZG9HZ1VYSFJJcWtTekhNTEdNbkI1UkxNaXpsZGhVZWZtU3c3LXJVV0ZlanMyTENPVGxvWmtVRjlVVEE?oc=5" target="_blank" rel="noopener noreferrer">Pix em 2027: veja o que muda com as novas regras do Banco Central</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Globo</span>
+                    <span class="separador">•</span>
+                    <span class="data">Sex, 18 Dec 2026 20:40:12 GMT</span>
+                </div>
+                <p class="resumo">Reportagem detalha as mudanças regulatórias e estruturais programadas pelo Banco Central para o Pix no horizonte de 2027.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMilwFBVV95cUxQV294RFl4TWM1TjdZdlJISWI1dUZWNEI5bTlaRzZ6NFdTdGt0Y3RTSUMwVUFTNWZLWWNMNWtTbFlGa05vel9wTGU3Uk9JNXZEVW5Ba3pQQ2ZZN01PbENmS2djMjhvTDlEWVdEeWVWWno4czZDc3hnLVBsUUo2ZEJYb1VacTVxTV9nR29HYnFaV2Q2YnVadTVZ0gGmAUFVX3lxTFBIQVl6djNXdEsybzJkRHBEUEFvNFduTXB3NkNyUFNrUm5TZjNKYmNEbXVKakNaWEYtM2RwME9mWXNJSlJyM2xmQnQ0b1RTUVVCd2JhWXQxSy1RNkpTSHFCdGlka2k2SFBMN3A1ZG9HZ1VYSFJJcWtTekhNTEdNbkI1UkxNaXpsZGhVZWZtU3c3LXJVV0ZlanMyTENPVGxvWmtVRjlVVEE?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMikAFBVV95cUxQakc2ZFoyVGw1aEtGWk9vTmJodGU0ZTBoOUExTmgtNmxMcEZ6cUpNV3JBcmtuREpsdUlZaDhnbmZYUVc3NDdCNXVWVWRKaFdHaWpodzR2Vm1HZnlDWkJrRmFCOHFHZjFIaVdsOUtXRHNUTjRpdjRPNEVMUTJrS3ZpWjJPLTJnazZHRFA0ZDFNMWI?oc=5" target="_blank" rel="noopener noreferrer">EBANX e Booking.com se unem para parcelamento a brasileiros</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Let&#x27;s Money</span>
+                    <span class="separador">•</span>
+                    <span class="data">Sex, 18 Dec 2026 09:58:53 GMT</span>
+                </div>
+                <p class="resumo">A parceria firmada entre a fintech de pagamentos Ebanx e a plataforma Booking.com visa viabilizar opções de parcelamento adaptadas aos consumidores brasileiros. A solução facilita transações no e-commerce de viagens com métodos locais.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMikAFBVV95cUxQakc2ZFoyVGw1aEtGWk9vTmJodGU0ZTBoOUExTmgtNmxMcEZ6cUpNV3JBcmtuREpsdUlZaDhnbmZYUVc3NDdCNXVWVWRKaFdHaWpodzR2Vm1HZnlDWkJrRmFCOHFHZjFIaVdsOUtXRHNUTjRpdjRPNEVMUTJrS3ZpWjJPLTJnazZHRFA0ZDFNMWI?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMivAFBVV95cUxNSi1WdWUxVTdCOHVCMkp6azVYTExXaFI3MHFyV2tFRHQ2SVVaSDR4WWpxbTRHQVBYTnl6M2h0TXdGV19KdE5jaFg1VEh3dkRzeVR4akNrZXVTaW05Z0R6YjJ4cmNhaWtjODQ3WXEyNm9tbXBXUm1BdGg3eU5VelpWSmtydzlKZEliSVVwOUNyNjFVd2pJUG5CYUctazc2S1ZHRFk4Nk8ybDdrUFdNU0F0NmtfQks0UDZTalR0WQ?oc=5" target="_blank" rel="noopener noreferrer">O Pix será taxado em 2027? Entenda as mudanças previstas para o próximo ano</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">InvesTalk</span>
+                    <span class="separador">•</span>
+                    <span class="data">Sex, 18 Dec 2026 16:43:00 GMT</span>
+                </div>
+                <p class="resumo">A matéria esclarece as principais dúvidas e regras sobre o funcionamento e possíveis tributações envolvendo o Pix para o ano de 2027. O conteúdo detalha o impacto regulatório para os usuários do sistema de pagamento instantâneo.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMivAFBVV95cUxNSi1WdWUxVTdCOHVCMkp6azVYTExXaFI3MHFyV2tFRHQ2SVVaSDR4WWpxbTRHQVBYTnl6M2h0TXdGV19KdE5jaFg1VEh3dkRzeVR4akNrZXVTaW05Z0R6YjJ4cmNhaWtjODQ3WXEyNm9tbXBXUm1BdGg3eU5VelpWSmtydzlKZEliSVVwOUNyNjFVd2pJUG5CYUctazc2S1ZHRFk4Nk8ybDdrUFdNU0F0NmtfQks0UDZTalR0WQ?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMi5wFBVV95cUxPbHlfT1VaRndHdWFzU0ctYmdKS1VTcWJjR2poM2tKaFJSOHN6Y21FRHh0czNLWlJ5Q0o3T0xub0hSYUVsZ0FmRERRdXROMk52VDlrYmZ4MXRYa2lETDlqZjlmMWwySXg4YUpnXzBvT1R1RExsNTgwXzFlbmNQWG00b1pPYkRESVQxOGlUWGhERy1yRGZINHRZMlpwVW5nQmlzakZONURvWWt2MmlhLVVVQU5NekdvZTZWd0ZSMVQ0QU5JS3FRbGtaX0xTOEtIYWRNTWgtMDVhZUFabmhWRExsZW00NklHZFU?oc=5" target="_blank" rel="noopener noreferrer">Pix em 2027: quais são as novas regras e o que muda para os usuários</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">GZH</span>
+                    <span class="separador">•</span>
+                    <span class="data">Sex, 18 Dec 2026 19:41:33 GMT</span>
+                </div>
+                <p class="resumo">Análise detalhada sobre as novidades regulatórias e operacionais implementadas para o Pix a partir de 2027. A reportagem aborda as implicações diretas para pessoas físicas e jurídicas no uso do arranjo de pagamentos.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMi5wFBVV95cUxPbHlfT1VaRndHdWFzU0ctYmdKS1VTcWJjR2poM2tKaFJSOHN6Y21FRHh0czNLWlJ5Q0o3T0xub0hSYUVsZ0FmRERRdXROMk52VDlrYmZ4MXRYa2lETDlqZjlmMWwySXg4YUpnXzBvT1R1RExsNTgwXzFlbmNQWG00b1pPYkRESVQxOGlUWGhERy1yRGZINHRZMlpwVW5nQmlzakZONURvWWt2MmlhLVVVQU5NekdvZTZWd0ZSMVQ0QU5JS3FRbGtaX0xTOEtIYWRNTWgtMDVhZUFabmhWRExsZW00NklHZFU?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMigwJBVV95cUxNMGp3YmR0NUlGcEJ2N2FYVTctQUVvNGtkY3dFVGYyWkc2MHI3Qm1pM2s2c2tPX3R3Qi13UFN2RjZiTURVbTM5X1UyQXZpV0c1bkIxMGVhLVpONUxxX1pNYmJ6RmpzUWtnWGtyQUN0ME9nbjE2cEw0WDVQd0t6cTdibnBaZW9FS2hjaER1dFprVGhHTm9hV3VnXzNaY2JtdXppRXZtX184LVdDVmpxZDhnMWxXNmhiR3VaN0dSNGhZY0NMWHJBSW94VWRRQndvcnZpa2t2bHZNdFRzck5vM1VSRi01Y3hUSVRDUG95X2VHZ280VWVaQ3EyMjh5YXRPV0IyWG5n?oc=5" target="_blank" rel="noopener noreferrer">É verdade que o Pix vai ser taxado em 2027? Entenda o que muda com a reforma tributária</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Terra</span>
+                    <span class="separador">•</span>
+                    <span class="data">Sex, 18 Dec 2026 15:59:00 GMT</span>
+                </div>
+                <p class="resumo">Análise esclarece dúvidas sobre a suposta taxação do Pix a partir de 2027 e os impactos reais da reforma tributária sobre o meio de pagamento instantâneo.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMigwJBVV95cUxNMGp3YmR0NUlGcEJ2N2FYVTctQUVvNGtkY3dFVGYyWkc2MHI3Qm1pM2s2c2tPX3R3Qi13UFN2RjZiTURVbTM5X1UyQXZpV0c1bkIxMGVhLVpONUxxX1pNYmJ6RmpzUWtnWGtyQUN0ME9nbjE2cEw0WDVQd0t6cTdibnBaZW9FS2hjaER1dFprVGhHTm9hV3VnXzNaY2JtdXppRXZtX184LVdDVmpxZDhnMWxXNmhiR3VaN0dSNGhZY0NMWHJBSW94VWRRQndvcnZpa2t2bHZNdFRzck5vM1VSRi01Y3hUSVRDUG95X2VHZ280VWVaQ3EyMjh5YXRPV0IyWG5n?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMieEFVX3lxTFBTYU9xc1VKNmo4eHAtb2JDSVhwSk1hZDQ3d2tQNi1fYVNVN09JemV6WTQ0TDRtenFXNkxDTmswMjhuRlBLSmJ2NzRjMXo1N1RtUXNhS3YwbnJDTmd2RzNidlBTWnI4cHdaM3NrS1BDVmhSUFJjajBiSQ?oc=5" target="_blank" rel="noopener noreferrer">Pix já responde por 40% das compras online no Brasil</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Portal ABC do ABC</span>
+                    <span class="separador">•</span>
+                    <span class="data">Sex, 18 Dec 2026 17:39:58 GMT</span>
+                </div>
+                <p class="resumo">Levantamento mostra a consolidação do Pix no e-commerce brasileiro, alcançando uma fatia expressiva de 40% nas transações online.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMieEFVX3lxTFBTYU9xc1VKNmo4eHAtb2JDSVhwSk1hZDQ3d2tQNi1fYVNVN09JemV6WTQ0TDRtenFXNkxDTmswMjhuRlBLSmJ2NzRjMXo1N1RtUXNhS3YwbnJDTmd2RzNidlBTWnI4cHdaM3NrS1BDVmhSUFJjajBiSQ?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMikgFBVV95cUxPV3RHTlJhZ215TldwRDBmZEJNZnY0MEd1QnhBMVF5RklhZlVGaHJXcXQyek5oUkV3YmFvR2E2N2VRaHlIbWYwQnhUaG4ySkhndGh2QW1hdTUwaVhORGlWZHUwdHBrUFF1SXJNc0pTRDU0UThJZmY1djd1Q1FyTkw1STQ5cjJ2NnE4anRPV3BaeVpiZw?oc=5" target="_blank" rel="noopener noreferrer">Pix caminha para nova fase</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Sindicato dos Bancários da Bahia</span>
+                    <span class="separador">•</span>
+                    <span class="data">Sex, 18 Dec 2026 17:58:33 GMT</span>
+                </div>
+                <p class="resumo">Discussão aborda as próximas evoluções tecnológicas e regulatórias planejadas para o ecossistema do Pix pelo Banco Central.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMikgFBVV95cUxPV3RHTlJhZ215TldwRDBmZEJNZnY0MEd1QnhBMVF5RklhZlVGaHJXcXQyek5oUkV3YmFvR2E2N2VRaHlIbWYwQnhUaG4ySkhndGh2QW1hdTUwaVhORGlWZHUwdHBrUFF1SXJNc0pTRDU0UThJZmY1djd1Q1FyTkw1STQ5cjJ2NnE4anRPV3BaeVpiZw?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMitgFBVV95cUxPM3hmUS15eVFOTV9ESkoxczNnQk8yQ2xROW9pZHJ3T0dRZXFLcDhVb2lYZlpjb29PVEdVSG5RRnZaQk5iR1B3aXRiMzJ4YXc1WVptTUNiU0RkVU55MzVZX1RESmxlQmxNTVdkWVAxcUNndXpIdVNhZWNVX0doQldsdC1DdjZWclJMdC1WdE55UWNSdEpTV1hkbWV6MWlMNS1sQTRsVlZrVFdTVkgtVEI3TFg4UFFEQQ?oc=5" target="_blank" rel="noopener noreferrer">PIX vai ser taxado? Comerciantes anunciam recusa do PIX em 2027</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Notícias ao Minuto Brasil</span>
+                    <span class="separador">•</span>
+                    <span class="data">Sex, 18 Dec 2026 10:27:11 GMT</span>
+                </div>
+                <p class="resumo">Repercussão no setor varejista sobre boatos de taxação do Pix e o posicionamento de comerciantes frente às novas diretrizes.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMitgFBVV95cUxPM3hmUS15eVFOTV9ESkoxczNnQk8yQ2xROW9pZHJ3T0dRZXFLcDhVb2lYZlpjb29PVEdVSG5RRnZaQk5iR1B3aXRiMzJ4YXc1WVptTUNiU0RkVU55MzVZX1RESmxlQmxNTVdkWVAxcUNndXpIdVNhZWNVX0doQldsdC1DdjZWclJMdC1WdE55UWNSdEpTV1hkbWV6MWlMNS1sQTRsVlZrVFdTVkgtVEI3TFg4UFFEQQ?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMi8wFBVV95cUxPYUJ2NzNTaHNSaDQ2aUxlb1Z2QUhvQ2l5VzFhQjZlYmlyNXJsUWMzTF9QaEZxZldUc0J5WGtTazJRRXcyOVJpV3NrekpUdHNfZ3hYX2kzblJmVVRCWjlyNF9UdV9rRW94VDFQdzY4M0g0azBGXzNJbjVyQXpBUzJvOWJIZWhaV0sydDZQQ241UFlNbWN3U3F4cENsd2xIUnlJaWd1Ri1YTFMxdDBYRE9DbEVzQ2FNazhOQUdaUEU4MWd5TVJseFV0Z3hZaFdselhfNWliZ0JZbzBreVFZTWR1M0FYUDJBQzE0QU5HZkdUQzNDX2fSAYICQVVfeXFMTjVwV0dCOVBkSW9OLVYyY2FHR1NCWDVUajZyOFNvdmZDUjhkeWFyMXNvcGdWcXJnQVNWMmt0OXZncW9zZndjb255ZnB5bzNqZXhoNUlUOE9ZRHpMOGJ2VDM1czBLV3FScnhxR0VhVV9RekNVUnZwenpidmZRQURKMWI4U2ZTTURZY0RvUTcxd0R4N09iTjVCTkZyQ1lmdkdUUndicUw1NV81V1lNTFBLSnU1MXFnR0FuNGZOWlhWWHJjSkRmRFFsX3J0ZEhpSWlGQnJSdE9YT0Y1aGxsMDhQWFpZZEltWkFZR3FYcno4b0FiZGEtckdhaHpkTDZ3SXk3Tnpn?oc=5" target="_blank" rel="noopener noreferrer">Pix vai ser taxado em 2027? Entenda o que é split payment e o que muda para empresas</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Pequenas Empresas &amp; Grandes Negócios</span>
+                    <span class="separador">•</span>
+                    <span class="data">Sex, 18 Dec 2026 20:42:39 GMT</span>
+                </div>
+                <p class="resumo">A matéria explica o impacto do sistema de split payment e as perspectivas para transações via Pix em empresas a partir de 2027. O tema envolve diretamente as normas e a infraestrutura de pagamentos instantâneos.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMi8wFBVV95cUxPYUJ2NzNTaHNSaDQ2aUxlb1Z2QUhvQ2l5VzFhQjZlYmlyNXJsUWMzTF9QaEZxZldUc0J5WGtTazJRRXcyOVJpV3NrekpUdHNfZ3hYX2kzblJmVVRCWjlyNF9UdV9rRW94VDFQdzY4M0g0azBGXzNJbjVyQXpBUzJvOWJIZWhaV0sydDZQQ241UFlNbWN3U3F4cENsd2xIUnlJaWd1Ri1YTFMxdDBYRE9DbEVzQ2FNazhOQUdaUEU4MWd5TVJseFV0Z3hZaFdselhfNWliZ0JZbzBreVFZTWR1M0FYUDJBQzE0QU5HZkdUQzNDX2fSAYICQVVfeXFMTjVwV0dCOVBkSW9OLVYyY2FHR1NCWDVUajZyOFNvdmZDUjhkeWFyMXNvcGdWcXJnQVNWMmt0OXZncW9zZndjb255ZnB5bzNqZXhoNUlUOE9ZRHpMOGJ2VDM1czBLV3FScnhxR0VhVV9RekNVUnZwenpidmZRQURKMWI4U2ZTTURZY0RvUTcxd0R4N09iTjVCTkZyQ1lmdkdUUndicUw1NV81V1lNTFBLSnU1MXFnR0FuNGZOWlhWWHJjSkRmRFFsX3J0ZEhpSWlGQnJSdE9YT0Y1aGxsMDhQWFpZZEltWkFZR3FYcno4b0FiZGEtckdhaHpkTDZ3SXk3Tnpn?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMilAFBVV95cUxPRlRNaVdBRWFxQWo2NDc2eWlORFRrQkhYdnVwQ3dUQnJqdExvZ0pDOVZ3NXh3NExYSnlnQURNazJQakZESzZtSG5VUWltaUc2Y0hCb3ZfbnY0RkpYemNfcUx3d0pzeGFvcXZGV2ZNUEdrcnNmUjRxQXU4aDZ4Y0hUTm5GUm1uNGJXZTJvbFlPRTZwTkl3?oc=5" target="_blank" rel="noopener noreferrer">Pix em 2027: o que muda com as novas regras do Banco Central</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">feebpr.org.br</span>
+                    <span class="separador">•</span>
+                    <span class="data">Sex, 18 Dec 2026 10:49:15 GMT</span>
+                </div>
+                <p class="resumo">O texto detalha as novas diretrizes normativas estabelecidas pelo Banco Central para o ecossistema do Pix com vigência prevista para 2027. Aborda mudanças estruturais relevantes para o arranjo de pagamentos instantâneos.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMilAFBVV95cUxPRlRNaVdBRWFxQWo2NDc2eWlORFRrQkhYdnVwQ3dUQnJqdExvZ0pDOVZ3NXh3NExYSnlnQURNazJQakZESzZtSG5VUWltaUc2Y0hCb3ZfbnY0RkpYemNfcUx3d0pzeGFvcXZGV2ZNUEdrcnNmUjRxQXU4aDZ4Y0hUTm5GUm1uNGJXZTJvbFlPRTZwTkl3?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMie0FVX3lxTE9mNkpaUTVtMnoxT1NZRk5WNDByUkItWC11QXhVMThyTWlxcVRmVl9NNS1FT3YxVWFiUTZsVkFTektrZGhNckQ2QmtZU3EzRWJyNDZhQ1ZjeUNRbzhQc3ItWjRiR0E1dTc0czV6ZW9xcGRQVUY5VjBxcWdJdw?oc=5" target="_blank" rel="noopener noreferrer">PIX: o que vai mudar em 2027</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Administradores</span>
+                    <span class="separador">•</span>
+                    <span class="data">Sex, 18 Dec 2026 16:07:00 GMT</span>
+                </div>
+                <p class="resumo">A matéria aborda as novidades e atualizações previstas pelo Banco Central para o funcionamento do Pix a partir de 2027.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMie0FVX3lxTE9mNkpaUTVtMnoxT1NZRk5WNDByUkItWC11QXhVMThyTWlxcVRmVl9NNS1FT3YxVWFiUTZsVkFTektrZGhNckQ2QmtZU3EzRWJyNDZhQ1ZjeUNRbzhQc3ItWjRiR0E1dTc0czV6ZW9xcGRQVUY5VjBxcWdJdw?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMiowFBVV95cUxQUlZORG45ZDJ1dlZSSHl1X1dEb2lkZXlkMnZlSXlmM2dycnVmc1Y0aGhkRVhpQ01JUWhwbG11ejY1UVFyR1VGX2dTaE8wcmdoaXFyQ2UweEJZM0ttWmZiNWZUdkhST2pDcUhJYnNTdDhsdjNrTFVxTkw3S0F4WVBWLTB6aTNEcUFEV2RPbDFZZERnQUZkaE5QTVRJQ091YnFnN01F0gGoAUFVX3lxTE9oQ0VxWUFHb1h3ZnFFU01EYVZsS2VhUzAwVklLM3pUUEhxXzluU2ZsNnlaOTB0T2dMbjFLSEx5QnpjWnRsY2pPaWpVekZPdWVQbmd1LVA0NDBpUFB4MlZRQmdtOV90Nnl2SlRZWTdDNENWXzhNeTkyRDNubTVhclhDdjNydGVRb1lsV1k3cml5WXlfa2oxQzEtbDgycW9TdXVQbS11RmFYUg?oc=5" target="_blank" rel="noopener noreferrer">Pix em 2027: veja as principais mudanças e novas regras para os usuários</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Diário dos Campos</span>
+                    <span class="separador">•</span>
+                    <span class="data">Sex, 18 Dec 2026 19:32:00 GMT</span>
+                </div>
+                <p class="resumo">O Banco Central definiu novas diretrizes e regras para o uso do Pix que entrarão em vigor em 2027, impactando usuários e o mercado.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMiowFBVV95cUxQUlZORG45ZDJ1dlZSSHl1X1dEb2lkZXlkMnZlSXlmM2dycnVmc1Y0aGhkRVhpQ01JUWhwbG11ejY1UVFyR1VGX2dTaE8wcmdoaXFyQ2UweEJZM0ttWmZiNWZUdkhST2pDcUhJYnNTdDhsdjNrTFVxTkw3S0F4WVBWLTB6aTNEcUFEV2RPbDFZZERnQUZkaE5QTVRJQ091YnFnN01F0gGoAUFVX3lxTE9oQ0VxWUFHb1h3ZnFFU01EYVZsS2VhUzAwVklLM3pUUEhxXzluU2ZsNnlaOTB0T2dMbjFLSEx5QnpjWnRsY2pPaWpVekZPdWVQbmd1LVA0NDBpUFB4MlZRQmdtOV90Nnl2SlRZWTdDNENWXzhNeTkyRDNubTVhclhDdjNydGVRb1lsV1k3cml5WXlfa2oxQzEtbDgycW9TdXVQbS11RmFYUg?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMi2AFBVV95cUxPNXRXOEFqMTB1YV95Mk43OHRlSGg2X3M0ZWtEQkg4elJwSjItZ2w4TUlJQ294UzYtQ0dMdEpXZWtGalY3Q1pXVERIQUFmcHAxOV9kTFBEcERBRS1JQXdER2FCbXVCeEdsUFZsaXM0SnBMZmxRdGQ1VmJxQnhfQUtVMlJ2dHVkZVdMaDdxMk1YVWVPcGQ1UkpXQktyejNhTXZjcDRHcnZiZUg5Qnh3V0xleFlCZm5Ka095QkNiRlgxMDdkb2xmOHROWU1NNkM3c3Uxc29JbVQxREo?oc=5" target="_blank" rel="noopener noreferrer">Banco Central define novas regras para o Pix em 2027; confira as mudanças</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Termômetro da Política</span>
+                    <span class="separador">•</span>
+                    <span class="data">Sex, 18 Dec 2026 18:36:00 GMT</span>
+                </div>
+                <p class="resumo">Novas regulamentações do Banco Central estabelecem mudanças operacionais e de segurança para o sistema de pagamentos instantâneos em 2027.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMi2AFBVV95cUxPNXRXOEFqMTB1YV95Mk43OHRlSGg2X3M0ZWtEQkg4elJwSjItZ2w4TUlJQ294UzYtQ0dMdEpXZWtGalY3Q1pXVERIQUFmcHAxOV9kTFBEcERBRS1JQXdER2FCbXVCeEdsUFZsaXM0SnBMZmxRdGQ1VmJxQnhfQUtVMlJ2dHVkZVdMaDdxMk1YVWVPcGQ1UkpXQktyejNhTXZjcDRHcnZiZUg5Qnh3V0xleFlCZm5Ka095QkNiRlgxMDdkb2xmOHROWU1NNkM3c3Uxc29JbVQxREo?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMijAFBVV95cUxOZWxUdzRzUm5KWWtReDk0c1JBYk1FcG00SlhGNkxTSHdmWVQtMjcxMFpQZG5hajY2MENuSkNnbDR2TzhVV3d0VVJZdWc5SGwzd2c2aDhGZ2JfUHlKdXdBNUVYODEtMkE3SWtsaE50eGNZSmpfNms5T0RUc2xqZ0NTWkRGWnVzNERDWldVRNIBkgFBVV95cUxQZmkwRTA0TnRwaUtaQktvekZYcXUtRFhTRktJSjFkMDJsdEhTQ0ZERzVKY1BsVzNBYlRaQWhLZ19OUDBTcmFZdTRpeS05bjVnVlY1RDhyemhsQ0hnN3ZoRXVEb3hYbm10NVlrenlqOXA1cXNNUVFnSVV0dFVZS3VCQmltM050alJmak9UV3lIaUZGQQ?oc=5" target="_blank" rel="noopener noreferrer">Veja o que muda no Pix a partir de 2027</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">ACidade ON</span>
+                    <span class="separador">•</span>
+                    <span class="data">Sex, 18 Dec 2026 20:21:57 GMT</span>
+                </div>
+                <p class="resumo">Matéria detalha as novas regras e atualizações previstas para o funcionamento do Pix a partir de 2027. O conteúdo aborda os impactos práticos para os usuários do sistema de pagamentos instantâneos.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMijAFBVV95cUxOZWxUdzRzUm5KWWtReDk0c1JBYk1FcG00SlhGNkxTSHdmWVQtMjcxMFpQZG5hajY2MENuSkNnbDR2TzhVV3d0VVJZdWc5SGwzd2c2aDhGZ2JfUHlKdXdBNUVYODEtMkE3SWtsaE50eGNZSmpfNms5T0RUc2xqZ0NTWkRGWnVzNERDWldVRNIBkgFBVV95cUxQZmkwRTA0TnRwaUtaQktvekZYcXUtRFhTRktJSjFkMDJsdEhTQ0ZERzVKY1BsVzNBYlRaQWhLZ19OUDBTcmFZdTRpeS05bjVnVlY1RDhyemhsQ0hnN3ZoRXVEb3hYbm10NVlrenlqOXA1cXNNUVFnSVV0dFVZS3VCQmltM050alJmak9UV3lIaUZGQQ?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMie0FVX3lxTE5UNlpVWTA2My10eEVGWUIzbEVWS1Zkay1TU08tOXFEd3FoS2dSa2ZNX0lMNEp3c0tMeXJnVFpFdklDRTBaR3BqUjNqelhwRVRvVjNZZ0hSNFBsMkN1QmJFcWtQNE5NSngxSFpqTWxNemRpM0tmaU1ieEc1Yw?oc=5" target="_blank" rel="noopener noreferrer">TMC PROVA: É falso que Pix será taxado em 2027; entenda</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">tmc.com.br</span>
+                    <span class="separador">•</span>
+                    <span class="data">Sex, 18 Dec 2026 11:03:16 GMT</span>
+                </div>
+                <p class="resumo">Checagem desmente boatos circulando na internet e esclarece que não haverá taxação direta do Pix para pessoas físicas em 2027. A reportagem explica o contexto regulatório real.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMie0FVX3lxTE5UNlpVWTA2My10eEVGWUIzbEVWS1Zkay1TU08tOXFEd3FoS2dSa2ZNX0lMNEp3c0tMeXJnVFpFdklDRTBaR3BqUjNqelhwRVRvVjNZZ0hSNFBsMkN1QmJFcWtQNE5NSngxSFpqTWxNemRpM0tmaU1ieEc1Yw?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMiekFVX3lxTE9YNHFacnJjOV84MXdhVmxKeG9RR2ZlSFdvTWVpVExEX3VGQTJxMXJTRkhhal9OX2VrMHhkVDZ6OF95MWo3UzNMbnJtV0VSV3JnaHE0MzhyY09mWTNVd0lKaWRtS1plSUNlZ2JsVkJCS1p1VEJVX01XRHZn?oc=5" target="_blank" rel="noopener noreferrer">Pix vai ser taxado em 2027? Entenda o que o split payment muda para quem vende</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Revista Empreende</span>
+                    <span class="separador">•</span>
+                    <span class="data">Sex, 18 Dec 2026 17:00:00 GMT</span>
+                </div>
+                <p class="resumo">Explicação detalhada sobre a implementação do split payment e como ele afeta os comerciantes. A matéria esclarece que as mudanças tecnológicas não significam a taxação do Pix.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMiekFVX3lxTE9YNHFacnJjOV84MXdhVmxKeG9RR2ZlSFdvTWVpVExEX3VGQTJxMXJTRkhhal9OX2VrMHhkVDZ6OF95MWo3UzNMbnJtV0VSV3JnaHE0MzhyY09mWTNVd0lKaWRtS1plSUNlZ2JsVkJCS1p1VEJVX01XRHZn?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMiqgFBVV95cUxPTTZfSDBiTTA2OGszeWhjNUJCYUFqRnFKS3pleGRabnJTU1o3ekVjM0g4SDBpanN0b25rMVhxOG5kcGFDeW8wazQ0RGxZeVdTeXQ4ODg2TGR6TlBvY0t1UnlibFhnUkUtZWlVczZzSktQbzh3SURpY3VvSm9tTjB1emlFSlFtTW5hMFV2Smo4NWMwSzU2X1ZnQU5ZMy1IS25MWk1ObGVuSDBMQQ?oc=5" target="_blank" rel="noopener noreferrer">Pix terá novas regras em 2027; veja o que muda para usuários</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">THMais</span>
+                    <span class="separador">•</span>
+                    <span class="data">Sex, 18 Dec 2026 16:47:12 GMT</span>
+                </div>
+                <p class="resumo">Resumo das principais inovações regulatórias e funcionais programadas pelo Banco Central para o ecossistema do Pix em 2027. O texto foca nos reflexos para o consumidor final.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMiqgFBVV95cUxPTTZfSDBiTTA2OGszeWhjNUJCYUFqRnFKS3pleGRabnJTU1o3ekVjM0g4SDBpanN0b25rMVhxOG5kcGFDeW8wazQ0RGxZeVdTeXQ4ODg2TGR6TlBvY0t1UnlibFhnUkUtZWlVczZzSktQbzh3SURpY3VvSm9tTjB1emlFSlFtTW5hMFV2Smo4NWMwSzU2X1ZnQU5ZMy1IS25MWk1ObGVuSDBMQQ?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMiiAFBVV95cUxOdkc0eTdwV3dKekwxWV83TlF3ajdyWkFTdmcyYmdEVnhkd2wzUzBmYy1oeXpZdnQ5Y1pHV1ZzYkRQS2s0aE5ha3J3SHdCRW0xbTZkSlNTVmU3ME9KSTQxeGlNTDE4VmdUNW1rOWlEM3cxekd3U0s2NlJBbllUbUJtVkE3MWRLbHJG?oc=5" target="_blank" rel="noopener noreferrer">Pix em 2027: entenda o que muda com as novas regras</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">tmc.com.br</span>
+                    <span class="separador">•</span>
+                    <span class="data">Sex, 18 Dec 2026 15:31:50 GMT</span>
+                </div>
+                <p class="resumo">Análise das diretrizes anunciadas para o arranjo de pagamentos instantâneos a partir de 2027. A publicação aborda os impactos operacionais esperados para o mercado.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMiiAFBVV95cUxOdkc0eTdwV3dKekwxWV83TlF3ajdyWkFTdmcyYmdEVnhkd2wzUzBmYy1oeXpZdnQ5Y1pHV1ZzYkRQS2s0aE5ha3J3SHdCRW0xbTZkSlNTVmU3ME9KSTQxeGlNTDE4VmdUNW1rOWlEM3cxekd3U0s2NlJBbllUbUJtVkE3MWRLbHJG?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMie0FVX3lxTE9zYktrME8zalhtNVZ3dXlsN3BJUkFNeDQxUnp0bjF0OUJWNU5abWVpN2hTYXlhVndqbVRBSkM3UnBxN3YwS3lvMXJBeVVqMUQ4QlM4by13S3JhMWNtcWN3bFIwZlE5WV9oTExNSDVRSGpESkUxZC1ZQXo4bw?oc=5" target="_blank" rel="noopener noreferrer">Pix será taxado em 2027? Entenda o que muda com a reforma tributária</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Diário do Comércio</span>
+                    <span class="separador">•</span>
+                    <span class="data">Sex, 18 Dec 2026 16:15:00 GMT</span>
+                </div>
+                <p class="resumo">Especialistas analisam o impacto da reforma tributária e do mecanismo de split payment sobre as transações realizadas via Pix a partir de 2027.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMie0FVX3lxTE9zYktrME8zalhtNVZ3dXlsN3BJUkFNeDQxUnp0bjF0OUJWNU5abWVpN2hTYXlhVndqbVRBSkM3UnBxN3YwS3lvMXJBeVVqMUQ4QlM4by13S3JhMWNtcWN3bFIwZlE5WV9oTExNSDVRSGpESkUxZC1ZQXo4bw?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMiX0FVX3lxTE80ZWxJaER1Nmh3M0phWnBsRWlyX3F1OFIzODFpWDNVbVBOWDJCUkpGUldCcmFqTkhzMVJCMmthdkdsZ29uQmRFVUpDM3VncXhLTzMycWJaNVltcjFGVnFj?oc=5" target="_blank" rel="noopener noreferrer">Pix será taxado em 2027? Entenda o split payment da reforma tributária</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Jornal SERRANOSSA</span>
+                    <span class="separador">•</span>
+                    <span class="data">Sex, 18 Dec 2026 18:15:58 GMT</span>
+                </div>
+                <p class="resumo">A discussão sobre a tributação de transações instantâneas traz dúvidas ao mercado com a implementação do split payment previsto pela reforma.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMiX0FVX3lxTE80ZWxJaER1Nmh3M0phWnBsRWlyX3F1OFIzODFpWDNVbVBOWDJCUkpGUldCcmFqTkhzMVJCMmthdkdsZ29uQmRFVUpDM3VncXhLTzMycWJaNVltcjFGVnFj?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMingFBVV95cUxPcVFIdnVUMTg0WXhpb3RPZHozU3dDNlQ3MEU2S0VVaXRFQllZM01JYkZBeExnMFpSV1R1SF81Um40MU9Nc3ItVV8wcWRJTDhOUk95d19ldkRhdVRESVB5RjI5amRzQ1EtOEJHWUNER084X1lLS2JMY296bGJhd3l2bnhWRlJxQ0VoeFdfcFcyUlBCeUlTZ3RXNTBiX2IyZ9IBpgFBVV95cUxNbW1UMHZrcTRFelVOMEg5MzFwNEs2NFhRZlJrTEZ0VzI2S0g4SUcyX2hRa2xwZGgycGYtTjdCekYwQl81U3FYb1M3M2lGSVg4eHlhVzg2QXVBRWtwcFhKSHVvWEtKckt3TTd6dS1wVW1Vdk81Q1Jaa01GWjRQdTVKcW0yclhleGxaRG5ldTNNWEU2RkVZWUNXR2ZMSHVhb0VFWTJCSlhn?oc=5" target="_blank" rel="noopener noreferrer">Pix taxado em 2027? Veja o que muda e como evitar golpes</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">DOL</span>
+                    <span class="separador">•</span>
+                    <span class="data">Sex, 18 Dec 2026 12:42:33 GMT</span>
+                </div>
+                <p class="resumo">Matéria aborda especulações e mudanças planejadas para o Pix em 2027, além de orientações de segurança contra fraudes. A discussão envolve o futuro regulatório e a usabilidade do sistema de pagamentos instantâneos.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMingFBVV95cUxPcVFIdnVUMTg0WXhpb3RPZHozU3dDNlQ3MEU2S0VVaXRFQllZM01JYkZBeExnMFpSV1R1SF81Um40MU9Nc3ItVV8wcWRJTDhOUk95d19ldkRhdVRESVB5RjI5amRzQ1EtOEJHWUNER084X1lLS2JMY296bGJhd3l2bnhWRlJxQ0VoeFdfcFcyUlBCeUlTZ3RXNTBiX2IyZ9IBpgFBVV95cUxNbW1UMHZrcTRFelVOMEg5MzFwNEs2NFhRZlJrTEZ0VzI2S0g4SUcyX2hRa2xwZGgycGYtTjdCekYwQl81U3FYb1M3M2lGSVg4eHlhVzg2QXVBRWtwcFhKSHVvWEtKckt3TTd6dS1wVW1Vdk81Q1Jaa01GWjRQdTVKcW0yclhleGxaRG5ldTNNWEU2RkVZWUNXR2ZMSHVhb0VFWTJCSlhn?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMie0FVX3lxTFBqX1NGRVZWeFVZSEdvVEVBdzViMmkyUmc5c2RyQ25mR3BzdGRCS2dreXBOTDMxUEcxcExqQXFrSGV4SmtrLTd6V0VRdVZtNnVLd2VSU2Qwc3RFekJJTnJwYnhzS2VPbGJHcFFnOGYxdHNDaTNsUTh2eWhTYw?oc=5" target="_blank" rel="noopener noreferrer">BC define novas regras do Pix</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Direto Notícias</span>
+                    <span class="separador">•</span>
+                    <span class="data">Sex, 18 Dec 2026 19:09:05 GMT</span>
+                </div>
+                <p class="resumo">O Banco Central estabeleceu novas diretrizes e normativas para o ecossistema do Pix. As atualizações buscam aprimorar a segurança e a eficiência dos pagamentos instantâneos.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMie0FVX3lxTFBqX1NGRVZWeFVZSEdvVEVBdzViMmkyUmc5c2RyQ25mR3BzdGRCS2dreXBOTDMxUEcxcExqQXFrSGV4SmtrLTd6V0VRdVZtNnVLd2VSU2Qwc3RFekJJTnJwYnhzS2VPbGJHcFFnOGYxdHNDaTNsUTh2eWhTYw?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMijgFBVV95cUxQRWhyQzlwRmVTVTlScm90Z0RlbFNGSHdkTmRCdVBpcUdlNWotLXNZVE9FaUVvRUExdV8tVVh6RjdZVUJYM0pCeDRRNzI1bFNYTnV2ZkR0YjhhZjFrR0hsZkJYRWZMZm1nbWhmRXI3dHI5cnUwcUUwYklJYUVLMGJSZGQ0MUg5VzRjTmRkaGxB0gGTAUFVX3lxTE9GVl9tNF9XVmgxV3piUFh1dkY1T3poS2M3aF92MS1jNnJZYmxGd3lJTlk5cTRwNmdjVXoxbnhoZzdOQWRRY2l3VVdtVUV0RHdXVkd0SW9abVEwYWxyZmZRWmtmVFQtd0VUbURJQUVkSjRQQ1hDMzhZR3E2cktPeVc2UGtyWXRib0xoNGQxOE5wRnMzTQ?oc=5" target="_blank" rel="noopener noreferrer">Pix será taxado em 2027? Entenda mudanças</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">ACidade ON</span>
+                    <span class="separador">•</span>
+                    <span class="data">Sex, 18 Dec 2026 13:00:47 GMT</span>
+                </div>
+                <p class="resumo">Análise sobre as discussões e mitos em torno de uma possível taxação do Pix para pessoas físicas em 2027. O texto esclarece o posicionamento oficial sobre o meio de pagamento.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMijgFBVV95cUxQRWhyQzlwRmVTVTlScm90Z0RlbFNGSHdkTmRCdVBpcUdlNWotLXNZVE9FaUVvRUExdV8tVVh6RjdZVUJYM0pCeDRRNzI1bFNYTnV2ZkR0YjhhZjFrR0hsZkJYRWZMZm1nbWhmRXI3dHI5cnUwcUUwYklJYUVLMGJSZGQ0MUg5VzRjTmRkaGxB0gGTAUFVX3lxTE9GVl9tNF9XVmgxV3piUFh1dkY1T3poS2M3aF92MS1jNnJZYmxGd3lJTlk5cTRwNmdjVXoxbnhoZzdOQWRRY2l3VVdtVUV0RHdXVkd0SW9abVEwYWxyZmZRWmtmVFQtd0VUbURJQUVkSjRQQ1hDMzhZR3E2cktPeVc2UGtyWXRib0xoNGQxOE5wRnMzTQ?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMirgFBVV95cUxOeGY4UUplbjExWXAwb3dCdWd0Q2VPSWE5N09hYnRmUTZOZHVJWHBTQzlpbG02ZV92cWs2Q21yWjdNMk5KcTdEZ0RXa09EajdQQ254UzBLTmxzcFNSMEdyNWNXaWctME9EZHFxMlRZS2xoLWt3RFZJZ1BydEVlUmZlWmVDakpTV3VOUGZJaE81dEdPM1VYVlQ0T3luWlVYMWZjQU1TMTJxeHd0MHJOSUE?oc=5" target="_blank" rel="noopener noreferrer">Pix em 2027: devolução por engano e proteção contra ofensas estão nos planos</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Tribuna do Planalto</span>
+                    <span class="separador">•</span>
+                    <span class="data">Sex, 18 Dec 2026 11:04:00 GMT</span>
+                </div>
+                <p class="resumo">Novas funcionalidades e travas de segurança estão sendo estruturadas pelo Banco Central para o Pix. As melhorias contemplam regras para estornos e coibições de uso indevido.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMirgFBVV95cUxOeGY4UUplbjExWXAwb3dCdWd0Q2VPSWE5N09hYnRmUTZOZHVJWHBTQzlpbG02ZV92cWs2Q21yWjdNMk5KcTdEZ0RXa09EajdQQ254UzBLTmxzcFNSMEdyNWNXaWctME9EZHFxMlRZS2xoLWt3RFZJZ1BydEVlUmZlWmVDakpTV3VOUGZJaE81dEdPM1VYVlQ0T3luWlVYMWZjQU1TMTJxeHd0MHJOSUE?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMirwFBVV95cUxPNnNBLW9wTXdneC1SZndQWjk2WExlMzcxalh0MFZzanpjd25LUDluU2NZQkhySkdYR2dDNnRVVmJjMjhTX2NKVVR2dk5rcE05QXc2SkkzQ2xWaGQ0Ym1oNTRTR3paUjRiOUw1SnltRG1rVlQ5MW5XX3JtaktjdXNESVJGM3dJZV90bGZKUDBURURfMndwcG1VWEFVRmxiR0JSNDJDbS1CSENZOVNPM3hF0gG3AUFVX3lxTE5zb1o3dXBZT2hyTVo3T1VHMVEyTlh4c3JlSHYxR0FOU1JINUdwQ2NOeDAxUF9DdExQVFdSVHo0MmpUWnhiNDF5MzF4cmlnWmQwWjBuTlVjYTlCQ3l5UnZ4SDVZQnlGRUhKdEF5Q2xqY3hteGpMV2ZZSk14Z2x6QTFTeGdtSGdXUmdDNlZaUDEyOEFiX1pmS19XN09zc180MDNBdnEwQ3h4T2Q3T2hWd3JfMXdRWGRyTQ?oc=5" target="_blank" rel="noopener noreferrer">Comerciantes anunciam que deixarão de aceitar Pix em 2027; entenda o motivo - aRede</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">aRede</span>
+                    <span class="separador">•</span>
+                    <span class="data">Sex, 18 Dec 2026 18:03:26 GMT</span>
+                </div>
+                <p class="resumo">Discussão no setor varejista sobre a recepção e os custos operacionais associados aos meios de pagamento eletrônicos. A matéria aborda o impacto das regulamentações para os lojistas.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMirwFBVV95cUxPNnNBLW9wTXdneC1SZndQWjk2WExlMzcxalh0MFZzanpjd25LUDluU2NZQkhySkdYR2dDNnRVVmJjMjhTX2NKVVR2dk5rcE05QXc2SkkzQ2xWaGQ0Ym1oNTRTR3paUjRiOUw1SnltRG1rVlQ5MW5XX3JtaktjdXNESVJGM3dJZV90bGZKUDBURURfMndwcG1VWEFVRmxiR0JSNDJDbS1CSENZOVNPM3hF0gG3AUFVX3lxTE5zb1o3dXBZT2hyTVo3T1VHMVEyTlh4c3JlSHYxR0FOU1JINUdwQ2NOeDAxUF9DdExQVFdSVHo0MmpUWnhiNDF5MzF4cmlnWmQwWjBuTlVjYTlCQ3l5UnZ4SDVZQnlGRUhKdEF5Q2xqY3hteGpMV2ZZSk14Z2x6QTFTeGdtSGdXUmdDNlZaUDEyOEFiX1pmS19XN09zc180MDNBdnEwQ3h4T2Q3T2hWd3JfMXdRWGRyTQ?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMingFBVV95cUxPeS1zTHFwcWY3ck81TS1xejlPU0d0bUxiN1ZHa2FqRFV4UTZwNjdGdjVDWUZwVy10Q01DOVRJQldQYWQ4MDNsUXFzb2RDZ1JQcjRubXFGZ2NGMkZqQTRmSjRkNWNuaDhmSnFUWEpnamNsUTh0SzZWenE2ZWZydjZqSVE3a2hTMFNWYnA4eVRqUmZWaElIRm9sVU9QQlJzQQ?oc=5" target="_blank" rel="noopener noreferrer">Veja as novas regras para o PIX e o que muda para os usuários em 2027</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">D24AM</span>
+                    <span class="separador">•</span>
+                    <span class="data">Sex, 18 Dec 2026 16:26:31 GMT</span>
+                </div>
+                <p class="resumo">O Banco Central planeja novas normativas para o Pix com impacto direto na experiência dos usuários e na operação do sistema para o ano de 2027. As mudanças visam atualizar os fluxos e a segurança das transações instantâneas.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMingFBVV95cUxPeS1zTHFwcWY3ck81TS1xejlPU0d0bUxiN1ZHa2FqRFV4UTZwNjdGdjVDWUZwVy10Q01DOVRJQldQYWQ4MDNsUXFzb2RDZ1JQcjRubXFGZ2NGMkZqQTRmSjRkNWNuaDhmSnFUWEpnamNsUTh0SzZWenE2ZWZydjZqSVE3a2hTMFNWYnA4eVRqUmZWaElIRm9sVU9QQlJzQQ?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMingFBVV95cUxNZjVGQ0l4X0tXWHBTZ21QYUVRNVIyTmtZOUtpZTY2NVJHR0hkUkxXcWhLVlBXNk9yY3VURXpnTm5sYnFWNlBOOHF5clZhSFBaREU5SzcweFQ1RU41QlU2b3VxcDdxTllRQVA2dmhHczkzY1BaRlE3OUY2Q1ViZGtCWkdFZUdFb0JmdHZ2ajY1WGYxSVpNZzhMSFpuR0hBZw?oc=5" target="_blank" rel="noopener noreferrer">MiniPay libera chave Pix e saldo em USDT no Brasil</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">ativovirtual.com.br</span>
+                    <span class="separador">•</span>
+                    <span class="data">Sex, 18 Dec 2026 16:19:12 GMT</span>
+                </div>
+                <p class="resumo">A plataforma MiniPay anunciou a liberação de suporte para chave Pix integrada ao saldo em criptomoeda estável USDT no mercado brasileiro. A novidade amplia as opções de movimentação financeira e uso de meios digitais.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMingFBVV95cUxNZjVGQ0l4X0tXWHBTZ21QYUVRNVIyTmtZOUtpZTY2NVJHR0hkUkxXcWhLVlBXNk9yY3VURXpnTm5sYnFWNlBOOHF5clZhSFBaREU5SzcweFQ1RU41QlU2b3VxcDdxTllRQVA2dmhHczkzY1BaRlE3OUY2Q1ViZGtCWkdFZUdFb0JmdHZ2ajY1WGYxSVpNZzhMSFpuR0hBZw?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMi3gFBVV95cUxPOVpWZnBITDVrNURrNzEtSmdOUEFja3RMMXZrblVobk1pbEhRRVA3SGZpSjF2UFJsQ2dzMVZXWTZFcFRtWDhHbmRNRG1mQnlmbVkwZWFNQWlpQUdVRlJDcldtc01XMnhtcTdzZ2JhdzBTLXVRNUhsQmxBby1ZSlRjOXZaOFlaMi01TFZRbEp2Y25XN0V6U0tpZV9NUEZicU9lYTRCV2kxRVVpVUxYZVVNYVF4OENwMnd4LTNQb2MtelF2VkhwTEkxZi1DNzRaWnJjTDRCcGdhNWZzeHhlZXc?oc=5" target="_blank" rel="noopener noreferrer">Pix terá novas regras em 2027: veja o que muda nas transferências e nos pagamentos</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">A Tribuna</span>
+                    <span class="separador">•</span>
+                    <span class="data">Sex, 18 Dec 2026 10:45:00 GMT</span>
+                </div>
+                <p class="resumo">O Banco Central anunciou novas diretrizes e regras para o funcionamento do Pix com previsão de implementação para 2027. As mudanças impactam os fluxos de transferências e pagamentos instantâneos.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMi3gFBVV95cUxPOVpWZnBITDVrNURrNzEtSmdOUEFja3RMMXZrblVobk1pbEhRRVA3SGZpSjF2UFJsQ2dzMVZXWTZFcFRtWDhHbmRNRG1mQnlmbVkwZWFNQWlpQUdVRlJDcldtc01XMnhtcTdzZ2JhdzBTLXVRNUhsQmxBby1ZSlRjOXZaOFlaMi01TFZRbEp2Y25XN0V6U0tpZV9NUEZicU9lYTRCV2kxRVVpVUxYZVVNYVF4OENwMnd4LTNQb2MtelF2VkhwTEkxZi1DNzRaWnJjTDRCcGdhNWZzeHhlZXc?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMitgFBVV95cUxOWldUWHdCRFE4M2VUQmt2cWplZFdMT1ZabmZDekc1Q3d5RFhLSHVtZE5mN3ZwTWNUOUpvVS1wZWRNbEZxeDE1QnpES3dTZ3NLZ2l3czdSVE8zZVFEb0ItZmkzN0RxRU04bzMxSS1XQlRMSW9QR3RwamNfS00xUENPUnJhUkNTQVc5U1BCcDI2RnFvSC1WVjdNbDlJRHlNeC02eHU4T0FPTll0VHBGY0VGaEtJTzV5Zw?oc=5" target="_blank" rel="noopener noreferrer">Pix vai ser taxado em 2027? Entenda o que é split payment</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Jornal Extra Alagoas</span>
+                    <span class="separador">•</span>
+                    <span class="data">Sex, 18 Dec 2026 21:26:00 GMT</span>
+                </div>
+                <p class="resumo">A discussão sobre o Pix em 2027 envolve a implementação do sistema de split payment para automatizar retenções tributárias. A medida esclarece dúvidas sobre eventuais cobranças e o funcionamento operacional.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMitgFBVV95cUxOWldUWHdCRFE4M2VUQmt2cWplZFdMT1ZabmZDekc1Q3d5RFhLSHVtZE5mN3ZwTWNUOUpvVS1wZWRNbEZxeDE1QnpES3dTZ3NLZ2l3czdSVE8zZVFEb0ItZmkzN0RxRU04bzMxSS1XQlRMSW9QR3RwamNfS00xUENPUnJhUkNTQVc5U1BCcDI2RnFvSC1WVjdNbDlJRHlNeC02eHU4T0FPTll0VHBGY0VGaEtJTzV5Zw?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMihAFBVV95cUxONGRVNmZ2YXA1N3VGSGM3WnhTMUhQUzhCazE0T3BNc1lkSFEwdEFiVVF4N3pwUW1lUE9QU211V3ZReVZHV1dMQ3pUenJ0eGFmZjVDbGlEY0VVSTRhN0lIQ1pucW5sTE91VzY4bWdFSEFtc20xZWdscUtUdExWQXk0RUlRNHo?oc=5" target="_blank" rel="noopener noreferrer">Guia do IBS por Pix: edital para bancos não cria taxa sobre transferências</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">O Fluminense</span>
+                    <span class="separador">•</span>
+                    <span class="data">Sex, 18 Dec 2026 11:30:00 GMT</span>
+                </div>
+                <p class="resumo">Esclarecimentos oficiais apontam que o edital voltado aos bancos para a arrecadação do IBS via Pix não institui nenhuma nova taxa sobre as transferências comuns dos usuários.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMihAFBVV95cUxONGRVNmZ2YXA1N3VGSGM3WnhTMUhQUzhCazE0T3BNc1lkSFEwdEFiVVF4N3pwUW1lUE9QU211V3ZReVZHV1dMQ3pUenJ0eGFmZjVDbGlEY0VVSTRhN0lIQ1pucW5sTE91VzY4bWdFSEFtc20xZWdscUtUdExWQXk0RUlRNHo?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMixgFBVV95cUxNVE82c05Yb0pSSTlvNjlqU0F3MW1CUEhYNDdpbVl1WU5Dd3dKMmlYbHFvX0lsbnE4dXFCZGhqWmFEQ3RhdkxLUnJ2TGZyYmVLTTdka0E5Ul92UGJqUk9aeWg2d2lvOENyOWIwX25EODJXU1BQbmJJeDXGbDctMHF6VVJFM3AtZlBIYkpLN3pjdW1uRk5mUWdsY1JmVnFibUlNcWdrZlR6T1I1WDJRSmQza2NZbmFhN1pTOGxQWllyaUZ6UTRPX3c?oc=5" target="_blank" rel="noopener noreferrer">Pix não será taxado em 2027, mas parte do valor de uma compra poderá ir direto para o Fisco</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">NSC Total</span>
+                    <span class="separador">•</span>
+                    <span class="data">Sex, 18 Dec 2026 11:31:13 GMT</span>
+                </div>
+                <p class="resumo">Governo reforça que o Pix continuará gratuito para pessoas físicas, enquanto novas regras fiscais preveem retenção automática de tributos em transações comerciais.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMixgFBVV95cUxNVE82c05Yb0pSSTlvNjlqU0F3MW1CUEhYNDdpbVl1WU5Dd3dKMmlYbHFvX0lsbnE4dXFCZGhqWmFEQ3RhdkxLUnJ2TGZyYmVLTTdka0E5Ul92UGJqUk9aeWg2d2lvOENyOWIwX25EODJXU1BQbmJJeDXGbDctMHF6VVJFM3AtZlBIYkpLN3pjdW1uRk5mUWdsY1JmVnFibUlNcWdrZlR6T1I1WDJRSmQza2NZbmFhN1pTOGxQWllyaUZ6UTRPX3c?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMidkFVX3lxTE1JSTFnTS11dW1FRFUyekpnNnFWbjNzd0RnYUh1bi1nenJQanQxOThLbDM3R1Q4VmpXT3NVNDdmSmVkZkNmeGp1c0pHOGNJdkZFREpnOU11S3ZnNFRpRDJVMHV2VFl1QlFvOFRZZDJmbzh4b1UyWkE?oc=5" target="_blank" rel="noopener noreferrer">Mudança na regra do Pix? Banco Central prepara novas medidas para 2027 que podem afetar todos os usuários</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">ND Mais</span>
+                    <span class="separador">•</span>
+                    <span class="data">Sex, 18 Dec 2026 16:05:02 GMT</span>
+                </div>
+                <p class="resumo">O Banco Central está preparando novas regulamentações e medidas para o Pix com previsão de impacto para os usuários a partir de 2027.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMidkFVX3lxTE1JSTFnTS11dW1FRFUyekpnNnFWbjNzd0RnYUh1bi1nenJQanQxOThLbDM3R1Q4VmpXT3NVNDdmSmVkZkNmeGp1c0pHOGNJdkZFREpnOU11S3ZnNFRpRDJVMHV2VFl1QlFvOFRZZDJmbzh4b1UyWkE?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMiW0FVX3lxTE1rOFhmX09MTHVIeEZTenhLWnVnejRCMUpxUmwyaUMzZkl4aF9KUjVOU04zYWRweFRFbmpTaVpfT1lpX3daTEhrckdJWHFSSWNkeHBvWGwtbEZ4ZTQ?oc=5" target="_blank" rel="noopener noreferrer">Pix: como o Banco Central virou dono do meio de pagamento mais usado do Brasil</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">iMasters</span>
+                    <span class="separador">•</span>
+                    <span class="data">Qui, 17 Dec 2026 20:14:20 GMT</span>
+                </div>
+                <p class="resumo">Análise sobre a consolidação do Pix como o principal meio de pagamento do país sob a gestão e regulação do Banco Central.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMiW0FVX3lxTE1rOFhmX09MTHVIeEZTenhLWnVnejRCMUpxUmwyaUMzZkl4aF9KUjVOU04zYWRweFRFbmpTaVpfT1lpX3daTEhrckdJWHFSSWNkeHBvWGwtbEZ4ZTQ?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+        </section>
+        
+
+        <section class="bloco-tema">
+            <div class="bloco-cabecalho">
+                <h2>Segurança</h2>
+            </div>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMipwFBVV95cUxNemV4a09qcm0weWR2V0pRSlh1Mk0tbUE4SUdULWhIVDFUYjVwZVFHZEw3ZEgtNWMyczVRdzNUdl9jaEp6VXREQjRQX2Y3WFZvZkZ0WGdIS1FockhCZHVhZVp5RzBxWW1MMUdPUVh0a1RNYWxWZm5IWkgzSTdWV1k4S3BRNzU1YXRJSnZhQlFWYUNOanJzMzZEVTFFZE1waXRhVk42b3Buaw?oc=5" target="_blank" rel="noopener noreferrer">Novo golpe cobra falsa taxa de embarque pela Gol via Pix no WhatsApp</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">viva.com.br</span>
+                    <span class="separador">•</span>
+                    <span class="data">Sex, 18 Dec 2026 19:45:00 GMT</span>
+                </div>
+                <p class="resumo">Criminosos estão aplicando golpes no WhatsApp utilizando falsas cobranças de taxas de embarque de companhias aéreas com pagamento via Pix.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMipwFBVV95cUxNemV4a09qcm0weWR2V0pRSlh1Mk0tbUE4SUdULWhIVDFUYjVwZVFHZEw3ZEgtNWMyczVRdzNUdl9jaEp6VXREQjRQX2Y3WFZvZkZ0WGdIS1FockhCZHVhZVp5RzBxWW1MMUdPUVh0a1RNYWxWZm5IWkgzSTdWV1k4S3BRNzU1YXRJSnZhQlFWYUNOanJzMzZEVTFFZE1waXRhVk42b3Buaw?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMipwFBVV95cUxNTkd4S1VoaTJySFpibk4taGZmX0lMOUFzb3Y3TVRGYzd2V3NrRjlPLXpTYWNXcDdhSUsxQ25HRzg0ODE1Q1h1RENpVUxYNWV3WXU3d0wya2VuTWtTTGpKZUUtb0J0eFBhVXR3Ym1VdmdndHJGdDAyTkZHODltM0FiTzhEMklUakRlSExvNXNtZjBkTU5vUjFOWjhjaEJiLTNsdkNVeVZISQ?oc=5" target="_blank" rel="noopener noreferrer">Banco Central prepara Pix com proteção contra golpes e devolução facilitada</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Diário do Centro do Mundo</span>
+                    <span class="separador">•</span>
+                    <span class="data">Sex, 18 Dec 2026 20:55:20 GMT</span>
+                </div>
+                <p class="resumo">Novas diretrizes em desenvolvimento pelo Banco Central focam na implementação de barreiras de proteção contra fraudes e facilitação de processos de devolução de valores no Pix. A medida busca elevar a segurança do sistema de pagamentos instantâneos.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMipwFBVV95cUxNTkd4S1VoaTJySFpibk4taGZmX0lMOUFzb3Y3TVRGYzd2V3NrRjlPLXpTYWNXcDdhSUsxQ25HRzg0ODE1Q1h1RENpVUxYNWV3WXU3d0wya2VuTWtTTGpKZUUtb0J0eFBhVXR3Ym1VdmdndHJGdDAyTkZHODltM0FiTzhEMklUakRlSExvNXNtZjBkTU5vUjFOWjhjaEJiLTNsdkNVeVZISQ?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMizgFBVV95cUxNRHM1WEJGNlZGN0lYU2ZxdFZhc093SmhXQTZVUFdHR3pmaDhTcThiZDVrZWhLWWI3TEIxWFZpb2l3b0xSNmJTYVA4VXJ2b01BNVc0STZrTkQzZk44RlJnOUUxMV9tVVFVdi1uakdFLW9PZm1WSGMxTXk0R3RvQ3JEa296Q2lfTWduX09aTnVlcVB0dWYyS3dtMVd4U2tPclR3M1dySFFjS0tFakZwZWZyb3R2X1hzTGF2ektwTjF1UzJTczhwVXZYNE5DTlFlQQ?oc=5" target="_blank" rel="noopener noreferrer">Banco Central prepara novas regras para o Pix em 2027 com foco no combate a fraudes</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Portal do Marcos Santos</span>
+                    <span class="separador">•</span>
+                    <span class="data">Sex, 18 Dec 2026 16:50:25 GMT</span>
+                </div>
+                <p class="resumo">O Banco Central está estruturando um novo conjunto de regulamentações voltadas ao Pix com vigência prevista para 2027. O principal objetivo é intensificar as barreiras de prevenção e mitigação de fraudes no ecossistema.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMizgFBVV95cUxNRHM1WEJGNlZGN0lYU2ZxdFZhc093SmhXQTZVUFdHR3pmaDhTcThiZDVrZWhLWWI3TEIxWFZpb2l3b0xSNmJTYVA4VXJ2b01BNVc0STZrTkQzZk44RlJnOUUxMV9tVVFVdi1uakdFLW9PZm1WSGMxTXk0R3RvQ3JEa296Q2lfTWduX09aTnVlcVB0dWYyS3dtMVd4U2tPclR3M1dySFFjS0tFakZwZWZyb3R2X1hzTGF2ektwTjF1UzJTczhwVXZYNE5DTlFlQQ?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMiswFBVV95cUxNdExJNUFwZzRMOWJscjJrY3hGRmtsclRpWjJfZUFMOWZzS0QyWmJocnZ3NHNHdm9DVzRBQ1AxUHoxcWF4UmJWTHNTdS1fTWN2T0RDcHRUU0cyT1RUbGhnZW1xNE95dXJRQ3hDYmVtcXl4eFEwOGJtY0RzcTQxRzlYeGtteF84YkJ4ektPUkxlbVY5Sk54VzhDWUxkRTRnS25QVVBCbEVJbm5NQ2hKd3lKZw?oc=5" target="_blank" rel="noopener noreferrer">Banco Central anuncia pacote de mudanças para reforçar segurança do Pix em 2027</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Portal Barelândia</span>
+                    <span class="separador">•</span>
+                    <span class="data">Sex, 18 Dec 2026 17:58:46 GMT</span>
+                </div>
+                <p class="resumo">Um pacote abrangente de modificações regulatórias foi anunciado para o Pix, visando aprimorar os mecanismos de segurança e proteção aos usuários. As alterações normativas entram no horizonte estratégico do regulador para os próximos anos.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMiswFBVV95cUxNdExJNUFwZzRMOWJscjJrY3hGRmtsclRpWjJfZUFMOWZzS0QyWmJocnZ3NHNHdm9DVzRBQ1AxUHoxcWF4UmJWTHNTdS1fTWN2T0RDcHRUU0cyT1RUbGhnZW1xNE95dXJRQ3hDYmVtcXl4eFEwOGJtY0RzcTQxRzlYeGtteF84YkJ4ektPUkxlbVY5Sk54VzhDWUxkRTRnS25QVVBCbEVJbm5NQ2hKd3lKZw?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMikAFBVV95cUxOZkdSLTVQbnpvSmVuMG9PckVlaUtqZzh4NlNtcGpaSHBUYnlueUtYYnJ6MEJ0TjZFUDF5MjRBRlI3RmwzUGR4c01taDV3T0ZsQV9YcllSN0NYUzNlMVM1VUxNQ3VZcGZpVXdHX0tVNjlwd05PTkhfVUhzYTdwMEpxRDkxY0pKaGNSdUpGN1FLMmc?oc=5" target="_blank" rel="noopener noreferrer">PIX no Paraná: o que se sabe sobre vazamento</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Administradores</span>
+                    <span class="separador">•</span>
+                    <span class="data">Sex, 18 Dec 2026 14:16:55 GMT</span>
+                </div>
+                <p class="resumo">Especialistas e autoridades analisam os detalhes e impactos de um incidente envolvendo dados de chaves Pix no estado do Paraná.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMikAFBVV95cUxOZkdSLTVQbnpvSmVuMG9PckVlaUtqZzh4NlNtcGpaSHBUYnlueUtYYnJ6MEJ0TjZFUDF5MjRBRlI3RmwzUGR4c01taDV3T0ZsQV9YcllSN0NYUzNlMVM1VUxNQ3VZcGZpVXdHX0tVNjlwd05PTkhfVUhzYTdwMEpxRDkxY0pKaGNSdUpGN1FLMmc?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMikgFBVV95cUxPOFJjaGJwa2VIX0E5czFPN3RocGE2ZUpJcjFnNHZtNFJXZ2thR2VyUlVua184Q254a25lX1dkVHJtOFNfNkRCUzZCX2hBSV9MQ3pjbVhsUmNPQkRXcUs4QWVpQlZMVDVLVzBjTkZ1R1EzaFBIZWVqeWkzOFhURFpHcDFkMjAyblRldUY3bzkxWTE3dw?oc=5" target="_blank" rel="noopener noreferrer">Ministério Público do Paraná é alvo de invasão e hackers acessam dados do Pix</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">BitNotícias</span>
+                    <span class="separador">•</span>
+                    <span class="data">Sex, 18 Dec 2026 16:00:59 GMT</span>
+                </div>
+                <p class="resumo">O Ministério Público do Paraná sofreu uma invasão cibernética onde hackers conseguiram acessar dados sensíveis relacionados a transações via Pix.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMikgFBVV95cUxPOFJjaGJwa2VIX0E5czFPN3RocGE2ZUpJcjFnNHZtNFJXZ2thR2VyUlVua184Q254a25lX1dkVHJtOFNfNkRCUzZCX2hBSV9MQ3pjbVhsUmNPQkRXcUs4QWVpQlZMVDVLVzBjTkZ1R1EzaFBIZWVqeWkzOFhURFpHcDFkMjAyblRldUY3bzkxWTE3dw?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+        </section>
+        </main>
+
+            <footer class="rodape-pagina">Monitoramento automatizado de imprensa • Abecs</footer>
+        </div>
+    </div>
+</body>
+</html>
