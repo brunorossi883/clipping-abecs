@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clipping Executivo — Abecs</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f4f7f5;
+            color: #575756;
+            margin: 0;
+            padding: 28px 16px;
+            line-height: 1.65;
+        }
+        .layout-geral {
+            max-width: 1180px;
+            margin: 0 auto;
+            display: flex;
+            gap: 24px;
+            align-items: flex-start;
+        }
+        .sidebar {
+            width: 280px;
+            flex-shrink: 0;
+            position: sticky;
+            top: 24px;
+            max-height: calc(100vh - 48px);
+            overflow-y: auto;
+            background-color: #ffffff;
+            border: 1px solid #dfe6e2;
+            border-top: 4px solid #225334;
+            border-radius: 10px;
+            padding: 18px;
+        }
+        .sidebar-titulo {
+            margin: 0 0 12px 0;
+            font-size: 15px;
+            font-weight: 700;
+            color: #225334;
+            border-bottom: 1px solid #dfe6e2;
+            padding-bottom: 8px;
+        }
+        .grupo-ano > summary,
+        .grupo-mes > summary,
+        .grupo-dia > summary {
+            cursor: pointer;
+            list-style: none;
+            user-select: none;
+        }
+        .rotulo-ano {
+            font-weight: 700;
+            font-size: 14px;
+            color: #225334;
+            padding: 6px 4px;
+        }
+        .conteudo-ano {
+            padding-left: 10px;
+            border-left: 2px solid #dfe6e2;
+            margin-bottom: 8px;
+        }
+        .rotulo-mes {
+            font-weight: 700;
+            font-size: 13px;
+            color: #047c46;
+            padding: 5px 4px;
+        }
+        .conteudo-mes {
+            padding-left: 10px;
+            margin-bottom: 6px;
+        }
+        .rotulo-dia {
+            font-weight: 600;
+            font-size: 12.5px;
+            color: #575756;
+            padding: 4px 2px;
+        }
+        .lista-edicoes {
+            padding-left: 10px;
+            margin: 4px 0 8px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .link-edicao {
+            font-size: 12px;
+            color: #575756;
+            text-decoration: none;
+            padding: 4px 8px;
+            border-radius: 5px;
+            background-color: #f8faf9;
+        }
+        .link-edicao:hover,
+        .link-edicao.ativo {
+            background-color: #ffde0c;
+            color: #225334;
+            font-weight: 700;
+        }
+        .qtd-mini {
+            opacity: 0.8;
+        }
+        .conteudo-principal {
+            flex: 1;
+            min-width: 0;
+        }
+        .cabecalho {
+            background-color: #ffffff;
+            border: 1px solid #dfe6e2;
+            border-top: 5px solid #047c46;
+            border-radius: 10px;
+            padding: 24px 28px;
+            margin-bottom: 18px;
+        }
+        .barra-logo {
+            margin-bottom: 14px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #ffde0c;
+        }
+        .cabecalho h1 {
+            margin: 0 0 6px 0;
+            font-size: 21px;
+            font-weight: 700;
+            line-height: 1.35;
+            color: #225334;
+        }
+        .subtitulo {
+            margin: 0;
+            font-size: 13px;
+            color: #575756;
+        }
+        .aviso-topo {
+            font-size: 12.5px;
+            background-color: #ffffff;
+            border: 1px solid #dfe6e2;
+            border-left: 4px solid #9c9b52;
+            border-radius: 8px;
+            padding: 10px 16px;
+            margin-bottom: 24px;
+        }
+        .aviso-topo a {
+            color: #047c46;
+            font-weight: 700;
+            text-decoration: none;
+        }
+        .bloco-tema {
+            margin-bottom: 32px;
+        }
+        .bloco-cabecalho {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 2px solid #047c46;
+            padding-bottom: 8px;
+            margin-bottom: 18px;
+        }
+        .bloco-cabecalho h2 {
+            margin: 0;
+            font-size: 18px;
+            color: #225334;
+        }
+        .card {
+            background-color: #ffffff;
+            border: 1px solid #dfe6e2;
+            border-left: 5px solid #047c46;
+            border-radius: 8px;
+            padding: 20px 24px;
+            margin-bottom: 18px;
+        }
+        .manchete {
+            margin: 0 0 8px 0;
+            font-size: 17px;
+            font-weight: 700;
+            line-height: 1.42;
+        }
+        .manchete a {
+            color: #225334;
+            text-decoration: none;
+        }
+        .meta-linha {
+            font-size: 12.5px;
+            color: #575756;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+        .veiculo {
+            font-weight: 700;
+            color: #047c46;
+        }
+        .separador {
+            color: #9c9b52;
+            margin: 0 6px;
+        }
+        .resumo {
+            margin: 0 0 14px 0;
+            font-size: 14px;
+            line-height: 1.68;
+            color: #575756;
+        }
+        .card-rodape {
+            padding-top: 10px;
+            border-top: 1px solid #dfe6e2;
+        }
+        .link-materia {
+            font-size: 13px;
+            font-weight: 700;
+            color: #047c46;
+            text-decoration: none;
+        }
+        .vazio {
+            background-color: #ffffff;
+            border: 1px solid #dfe6e2;
+            border-radius: 8px;
+            padding: 28px;
+            text-align: center;
+            color: #575756;
+        }
+        .rodape-pagina {
+            margin-top: 28px;
+            padding-top: 14px;
+            border-top: 1px solid #dfe6e2;
+            text-align: center;
+            font-size: 12px;
+            color: #575756;
+        }
+        @media (max-width: 900px) {
+            .layout-geral {
+                flex-direction: column;
+            }
+            .sidebar {
+                position: static;
+                max-height: none;
+                overflow-y: visible;
+                width: 100%;
+                box-sizing: border-box;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="layout-geral">
+        <aside class="sidebar">
+            <h2 class="sidebar-titulo">Histórico de Edições</h2>
+            
+        <details class="grupo-ano" open>
+            <summary class="rotulo-ano">2026</summary>
+            <div class="conteudo-ano">
+                
+            <details class="grupo-mes" open>
+                <summary class="rotulo-mes">12 - Dezembro</summary>
+                <div class="conteudo-mes">
+                    
+                <details class="grupo-dia" open>
+                    <summary class="rotulo-dia">22/12/2026</summary>
+                    <div class="lista-edicoes">
+                        <a class="link-edicao" href="index.html">Atual 13:31 <span class="qtd-mini">(53)</span></a><a class="link-edicao ativo" href="clipping_2026-12-22_13-31.html">Edição 13:31 <span class="qtd-mini">(53)</span></a>
+                    </div>
+                </details>
+                
+                <details class="grupo-dia" open>
+                    <summary class="rotulo-dia">21/12/2026</summary>
+                    <div class="lista-edicoes">
+                        <a class="link-edicao" href="clipping_2026-12-21_14-49.html">Edição 14:49 <span class="qtd-mini">(0)</span></a><a class="link-edicao" href="clipping_2026-12-21_07-55.html">Edição 07:55 <span class="qtd-mini">(0)</span></a>
+                    </div>
+                </details>
+                
+                <details class="grupo-dia" open>
+                    <summary class="rotulo-dia">19/12/2026</summary>
+                    <div class="lista-edicoes">
+                        <a class="link-edicao" href="clipping_2026-12-19_21-26.html">Edição 21:26 <span class="qtd-mini">(27)</span></a>
+                    </div>
+                </details>
+                
+                <details class="grupo-dia" open>
+                    <summary class="rotulo-dia">18/12/2026</summary>
+                    <div class="lista-edicoes">
+                        <a class="link-edicao" href="clipping_2026-12-18_19-02.html">Edição 19:02 <span class="qtd-mini">(42)</span></a><a class="link-edicao" href="clipping_2026-12-18_13-38.html">Edição 13:38 <span class="qtd-mini">(54)</span></a>
+                    </div>
+                </details>
+                
+                <details class="grupo-dia" open>
+                    <summary class="rotulo-dia">17/12/2026</summary>
+                    <div class="lista-edicoes">
+                        <a class="link-edicao" href="clipping_2026-12-17_19-04.html">Edição 19:04 <span class="qtd-mini">(64)</span></a>
+                    </div>
+                </details>
+                
+                <details class="grupo-dia" open>
+                    <summary class="rotulo-dia">14/12/2026</summary>
+                    <div class="lista-edicoes">
+                        <a class="link-edicao" href="clipping_2026-12-14_13-13.html">Edição 13:13 <span class="qtd-mini">(47)</span></a>
+                    </div>
+                </details>
+                
+                <details class="grupo-dia" open>
+                    <summary class="rotulo-dia">11/12/2026</summary>
+                    <div class="lista-edicoes">
+                        <a class="link-edicao" href="clipping_2026-12-11_19-01.html">Edição 19:01 <span class="qtd-mini">(22)</span></a><a class="link-edicao" href="clipping_2026-12-11_16-34.html">Edição 16:34 <span class="qtd-mini">(26)</span></a><a class="link-edicao" href="clipping_2026-12-11_01-20.html">Edição 01:20 <span class="qtd-mini">(20)</span></a>
+                    </div>
+                </details>
+                
+                <details class="grupo-dia" open>
+                    <summary class="rotulo-dia">10/12/2026</summary>
+                    <div class="lista-edicoes">
+                        <a class="link-edicao" href="clipping_2026-12-10_13-08.html">Edição 13:08 <span class="qtd-mini">(34)</span></a>
+                    </div>
+                </details>
+                
+                <details class="grupo-dia" open>
+                    <summary class="rotulo-dia">08/12/2026</summary>
+                    <div class="lista-edicoes">
+                        <a class="link-edicao" href="clipping_2026-12-08_19-01.html">Edição 19:01 <span class="qtd-mini">(14)</span></a><a class="link-edicao" href="clipping_2026-12-08_15-08.html">Edição 15:08 <span class="qtd-mini">(12)</span></a><a class="link-edicao" href="clipping_2026-12-08_14-52.html">Edição 14:52 <span class="qtd-mini">(21)</span></a><a class="link-edicao" href="clipping_2026-12-08_13-08.html">Edição 13:08 <span class="qtd-mini">(32)</span></a>
+                    </div>
+                </details>
+                
+                <details class="grupo-dia" open>
+                    <summary class="rotulo-dia">07/12/2026</summary>
+                    <div class="lista-edicoes">
+                        <a class="link-edicao" href="clipping_2026-12-07_19-03.html">Edição 19:03 <span class="qtd-mini">(37)</span></a><a class="link-edicao" href="clipping_2026-12-07_13-13.html">Edição 13:13 <span class="qtd-mini">(38)</span></a>
+                    </div>
+                </details>
+                
+                <details class="grupo-dia" open>
+                    <summary class="rotulo-dia">04/12/2026</summary>
+                    <div class="lista-edicoes">
+                        <a class="link-edicao" href="clipping_2026-12-04_19-02.html">Edição 19:02 <span class="qtd-mini">(2)</span></a><a class="link-edicao" href="clipping_2026-12-04_17-17.html">Edição 17:17 <span class="qtd-mini">(37)</span></a><a class="link-edicao" href="clipping_2026-12-04_17-14.html">Edição 17:14 <span class="qtd-mini">(33)</span></a>
+                    </div>
+                </details>
+                
+                <details class="grupo-dia" open>
+                    <summary class="rotulo-dia">02/12/2026</summary>
+                    <div class="lista-edicoes">
+                        <a class="link-edicao" href="clipping_2026-12-02_17-07.html">Edição 17:07 <span class="qtd-mini">(4)</span></a><a class="link-edicao" href="clipping_2026-12-02_15-25.html">Edição 15:25 <span class="qtd-mini">(63)</span></a>
+                    </div>
+                </details>
+                
+                <details class="grupo-dia" open>
+                    <summary class="rotulo-dia">01/12/2026</summary>
+                    <div class="lista-edicoes">
+                        <a class="link-edicao" href="clipping_2026-12-01_09-11.html">Edição 09:11 <span class="qtd-mini">(26)</span></a>
+                    </div>
+                </details>
+                
+                </div>
+            </details>
+            
+            <details class="grupo-mes" open>
+                <summary class="rotulo-mes">11 - Novembro</summary>
+                <div class="conteudo-mes">
+                    
+                <details class="grupo-dia" open>
+                    <summary class="rotulo-dia">30/11/2026</summary>
+                    <div class="lista-edicoes">
+                        <a class="link-edicao" href="clipping_2026-11-30_16-59.html">Edição 16:59 <span class="qtd-mini">(7)</span></a><a class="link-edicao" href="clipping_2026-11-30_16-16.html">Edição 16:16 <span class="qtd-mini">(6)</span></a><a class="link-edicao" href="clipping_2026-11-30_15-44.html">Edição 15:44 <span class="qtd-mini">(7)</span></a><a class="link-edicao" href="clipping_2026-11-30_15-28.html">Edição 15:28 <span class="qtd-mini">(21)</span></a><a class="link-edicao" href="clipping_2026-11-30_15-05.html">Edição 15:05 <span class="qtd-mini">(80)</span></a><a class="link-edicao" href="clipping_2026-11-30_14-40.html">Edição 14:40 <span class="qtd-mini">(2)</span></a><a class="link-edicao" href="clipping_2026-11-30_13-15.html">Edição 13:15 <span class="qtd-mini">(10)</span></a><a class="link-edicao" href="clipping_2026-11-30_11-13.html">Edição 11:13 <span class="qtd-mini">(40)</span></a>
+                    </div>
+                </details>
+                
+                </div>
+            </details>
+            
+            </div>
+        </details>
+        
+        </aside>
+
+        <div class="conteudo-principal">
+            <header class="cabecalho">
+                <div class="barra-logo"><img src="assets/logo_abecs.png" alt="Logo Abecs" style="height: 42px; width: auto; display: block;" /></div>
+                <h1>Clipping Abecs</h1>
+                <p class="subtitulo">Gerado em 22/12/2026 às 13:31</p>
+            </header>
+
+            <div class="aviso-topo"><a href="index.html">Ir para a edição mais recente</a></div>
+
+            <main>
+        <section class="bloco-tema">
+            <div class="bloco-cabecalho">
+                <h2>Meios de pagamento</h2>
+            </div>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/colunas/painelsa/2026/12/clickbus-projeta-alta-de-30-nas-vendas-na-alta-temporada-com-parcelamento-via-pix.shtml" target="_blank" rel="noopener noreferrer">ClickBus projeta alta de 30% nas vendas na alta temporada com parcelamento via Pix</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Folha de S.Paulo</span>
+                    <span class="separador">•</span>
+                    <span class="data">21 Dec 2026 16:57:00 -0300</span>
+                </div>
+                <p class="resumo">A plataforma de passagens ClickBus aposta na modalidade de parcelamento via Pix para impulsionar as vendas durante a alta temporada de viagens. A estratégia reflete a adoção crescente de novas funcionalidades do arranjo de pagamentos instantâneos no comércio eletrônico.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/colunas/painelsa/2026/12/clickbus-projeta-alta-de-30-nas-vendas-na-alta-temporada-com-parcelamento-via-pix.shtml" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/pix-bate-novo-recorde-e-chega-a-3313-transferencias-em-um-dia-afirma-bc.shtml" target="_blank" rel="noopener noreferrer">Pix bate novo recorde e chega a 331,3 milhões de transferências em um dia, afirma BC</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Folha de S.Paulo</span>
+                    <span class="separador">•</span>
+                    <span class="data">21 Dec 2026 11:53:00 -0300</span>
+                </div>
+                <p class="resumo">O Banco Central registrou um novo recorde histórico para o Pix, alcançando a marca de 331,3 milhões de transferências processadas em um único dia. A alta demonstra a contínua expansão e consolidação do meio de pagamento instantâneo no país.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/pix-bate-novo-recorde-e-chega-a-3313-transferencias-em-um-dia-afirma-bc.shtml" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://g1.globo.com/economia/noticia/2026/12/21/pix-bate-novo-recorde-e-registra-3313-milhoes-de-transacoes-em-um-unico-dia.ghtml" target="_blank" rel="noopener noreferrer">PIX bate novo recorde com 331,3 milhões de transações em um único dia</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">G1 Economia</span>
+                    <span class="separador">•</span>
+                    <span class="data">Seg, 21 Dec 2026 13:30:27 -0000</span>
+                </div>
+                <p class="resumo">O sistema de pagamentos instantâneos Pix estabeleceu um novo marco histórico ao registrar mais de 331 milhões de operações em apenas um dia. O volume reflete a contínua expansão e consolidação da ferramenta no cotidiano financeiro do país.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://g1.globo.com/economia/noticia/2026/12/21/pix-bate-novo-recorde-e-registra-3313-milhoes-de-transacoes-em-um-unico-dia.ghtml" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://g1.globo.com/economia/noticia/2026/12/21/bc-estabelece-limites-de-ate-r-7-mil-para-movimentacao-de-dinheiro-recebido-fora-do-horario-comercial.ghtml" target="_blank" rel="noopener noreferrer">BC impõe limites de até R$ 7 mil para movimentação de dinheiro recebido fora do horário comercial</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">G1 Economia</span>
+                    <span class="separador">•</span>
+                    <span class="data">Seg, 21 Dec 2026 06:00:01 -0000</span>
+                </div>
+                <p class="resumo">O Banco Central estabeleceu novos limites de valores para movimentações financeiras recebidas fora do horário comercial, visando reforçar a segurança em transações. A medida afeta diretamente operações instantâneas e a dinâmica de transferências no sistema bancário.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://g1.globo.com/economia/noticia/2026/12/21/bc-estabelece-limites-de-ate-r-7-mil-para-movimentacao-de-dinheiro-recebido-fora-do-horario-comercial.ghtml" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/pix-bate-recorde-e-supera-331-milhoes-de-transacoes-em-um-dia" target="_blank" rel="noopener noreferrer">Pix bate recorde e supera 331 milhões de transações em um dia</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Agência Brasil</span>
+                    <span class="separador">•</span>
+                    <span class="data">Seg, 21 Dec 2026 13:41:00 -0300</span>
+                </div>
+                <p class="resumo">O sistema de pagamentos instantâneos do Banco Central registrou um novo recorde histórico ao ultrapassar 331 milhões de transações processadas em um único dia. O volume reflete a contínua expansão e a alta adesão ao Pix pelo público e pelo comércio.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/pix-bate-recorde-e-supera-331-milhoes-de-transacoes-em-um-dia" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMiygFBVV95cUxOeVhaT3pQS1dnUVJQUExNSDZZSU1HNXY5NTEzVmZrOXozcDdzMklVeEdTX3BiN2JLQ0dLZ3dRWjhhdllBSHVScWZ4SkVVbTI1NXhGUFEzQzVVMTF2YXVxcUR4WUFzbms5Qi1VNEVQUTJHX0Rkbm5fSk9iWFRyYTFuUWU5X295c0tEdUZtNDRvTDV1RG1jSTZLQW10Z0dWeXlpN05tR09HTnpTVHdNR29yRlhmVXN1NHBZaDgyYWFVd0NPSXFJemwtdjdn?oc=5" target="_blank" rel="noopener noreferrer">PIX bate novo recorde com 331,3 milhões de transações em um único dia</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">G1</span>
+                    <span class="separador">•</span>
+                    <span class="data">Seg, 21 Dec 2026 13:30:27 GMT</span>
+                </div>
+                <p class="resumo">O sistema de pagamentos instantâneos brasileiro atingiu a marca histórica de 331,3 milhões de transações processadas em um único dia.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMiygFBVV95cUxOeVhaT3pQS1dnUVJQUExNSDZZSU1HNXY5NTEzVmZrOXozcDdzMklVeEdTX3BiN2JLQ0dLZ3dRWjhhdllBSHVScWZ4SkVVbTI1NXhGUFEzQzVVMTF2YXVxcUR4WUFzbms5Qi1VNEVQUTJHX0Rkbm5fSk9iWFRyYTFuUWU5X295c0tEdUZtNDRvTDV1RG1jSTZLQW10Z0dWeXlpN05tR09HTnpTVHdNR29yRlhmVXN1NHBZaDgyYWFVd0NPSXFJemwtdjdn?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMivgFBVV95cUxQME4weFpla3hzbWJjZHZybjRjajFTN29IakVuMGZUeGVPTFlyS0tPYmJRdmVYSUhrME9UT3dSd1Z5U3lrR05mdnZBMm9vcEJHcUtPZlBlYXpaWXZTNzRodThnTlRBVzg5ZlFsSEhnbTNuR2hGTzd5SDdyU2R4ek9EdERfRERONXdUNlN2UW9WaUo1RkZsNTl0OHNYSlZfaGJIRzNrZkJEV3lHT3E4QUtReHlEMEpSLThSM1N6NFpB?oc=5" target="_blank" rel="noopener noreferrer">BC proibiu Pix à noite e no fim de semana? Veja o que a nova regra realmente diz</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Exame</span>
+                    <span class="separador">•</span>
+                    <span class="data">Seg, 21 Dec 2026 10:58:53 GMT</span>
+                </div>
+                <p class="resumo">Reportagem esclarece equívocos sobre recentes normativas do Banco Central referentes ao funcionamento e aos limites de segurança para transações via Pix.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMivgFBVV95cUxQME4weFpla3hzbWJjZHZybjRjajFTN29IakVuMGZUeGVPTFlyS0tPYmJRdmVYSUhrME9UT3dSd1Z5U3lrR05mdnZBMm9vcEJHcUtPZlBlYXpaWXZTNzRodThnTlRBVzg5ZlFsSEhnbTNuR2hGTzd5SDdyU2R4ek9EdERfRERONXdUNlN2UW9WaUo1RkZsNTl0OHNYSlZfaGJIRzNrZkJEV3lHT3E4QUtReHlEMEpSLThSM1N6NFpB?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMi2wFBVV95cUxQLXkxM2NCOXVHWkYtRTRPdFNtQTVNV2RXWFUzbkljbTBHRFozcG1kWDRTdHVHNEN0c1hvZHlJaTJSMWpqRmZQX3FUS1JOaEVYUGN0YU8zT2pSUGZiZ0NlYmZHcVVvTVlmU2RKVlQtcWN1em93RVZqSEJsQzFGek5SZUtPR00tUDhadXNMQ0luVXVGWHMtTmk3NWtPRnQwZDJwbDM4al9xWktaTXNiQ3Ytc2FGU3U0OW45aFpZSFFFR3RPUkowSjJfekd1MlpUb0Vnd0JJSlJYZ0EyU0E?oc=5" target="_blank" rel="noopener noreferrer">Pix bate novo recorde com 13º e registra mais de 331 milhões de transações em um dia</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">CNN Brasil</span>
+                    <span class="separador">•</span>
+                    <span class="data">Seg, 21 Dec 2026 13:47:35 GMT</span>
+                </div>
+                <p class="resumo">O sistema de pagamentos instantâneos brasileiro registrou um novo recorde histórico diário, impulsionado pelo pagamento do 13º salário.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMi2wFBVV95cUxQLXkxM2NCOXVHWkYtRTRPdFNtQTVNV2RXWFUzbkljbTBHRFozcG1kWDRTdHVHNEN0c1hvZHlJaTJSMWpqRmZQX3FUS1JOaEVYUGN0YU8zT2pSUGZiZ0NlYmZHcVVvTVlmU2RKVlQtcWN1em93RVZqSEJsQzFGek5SZUtPR00tUDhadXNMQ0luVXVGWHMtTmk3NWtPRnQwZDJwbDM4al9xWktaTXNiQ3Ytc2FGU3U0OW45aFpZSFFFR3RPUkowSjJfekd1MlpUb0Vnd0JJSlJYZ0EyU0E?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMipAFBVV95cUxQQ3QwNU1McGlqU2R1cmtMaldSVjlMbnBuQW9MOW56b3J2RE9qLTJKVFcwX1llUklEcE5NMDlfaUZXTmdSeWlzMGZXMC10UHBFR2Nlczdud3ZYYVZ1OGRGZURDaWs4NUoyMDVTSWxpUUg3WVd6a2g3bjlPM1V6ZlVVRHQ5ckp6bGRkOGJKQmNMSXhPaWw0LWNVR0IzTEJvMU96OW1Jaw?oc=5" target="_blank" rel="noopener noreferrer">Nova regra do Pix prejudica 14 milhões de pequenos empreendedores</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">VEJA</span>
+                    <span class="separador">•</span>
+                    <span class="data">Ter, 22 Dec 2026 11:13:00 GMT</span>
+                </div>
+                <p class="resumo">Novas regulamentações e regras aplicadas ao Pix geram impactos e preocupações para milhões de pequenos empreendedores no país.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMipAFBVV95cUxQQ3QwNU1McGlqU2R1cmtMaldSVjlMbnBuQW9MOW56b3J2RE9qLTJKVFcwX1llUklEcE5NMDlfaUZXTmdSeWlzMGZXMC10UHBFR2Nlczdud3ZYYVZ1OGRGZURDaWs4NUoyMDVTSWxpUUg3WVd6a2g3bjlPM1V6ZlVVRHQ5ckp6bGRkOGJKQmNMSXhPaWw0LWNVR0IzTEJvMU96OW1Jaw?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMiywFBVV95cUxPV01RMWN5UkVuTmZ4S2hNQWt5WnZFM2hHSDVWLUlTVjhEWW9OR0tKT2NRMzNVaGR4Zjc0ZXBndlpxYU9yamZ0R2VicG9rR0N0OUpWem5FdlpfdV9RQ3Y0b2d2NTRsRVd3RHZBRUpHX2t5cmRvU0hreTduanhqeDRyemtmMW4waXJQaGwxSEZ4NjUyZk5feVMtd25nTmpzcXMxOHdMZGJoQXpzcTN4NDJ4UXhJZ1pNaEZieWFDRXV3cW8zN1RPb3pXYjRmdw?oc=5" target="_blank" rel="noopener noreferrer">Open Finance e IA: o desafio de usar dados para democratizar as decisões financeiras</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">JOTA Info</span>
+                    <span class="separador">•</span>
+                    <span class="data">Ter, 22 Dec 2026 08:30:58 GMT</span>
+                </div>
+                <p class="resumo">A discussão aborda a integração entre o ecossistema do Open Finance e inteligência artificial para otimizar serviços e decisões financeiras.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMiywFBVV95cUxPV01RMWN5UkVuTmZ4S2hNQWt5WnZFM2hHSDVWLUlTVjhEWW9OR0tKT2NRMzNVaGR4Zjc0ZXBndlpxYU9yamZ0R2VicG9rR0N0OUpWem5FdlpfdV9RQ3Y0b2d2NTRsRVd3RHZBRUpHX2t5cmRvU0hreTduanhqeDRyemtmMW4waXJQaGwxSEZ4NjUyZk5feVMtd25nTmpzcXMxOHdMZGJoQXpzcTN4NDJ4UXhJZ1pNaEZieWFDRXV3cW8zN1RPb3pXYjRmdw?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMipAFBVV95cUxPdUlHY19haW83WWFNUURxc1VhVUljNFhwenBPVUxfdUMyWkpVajZpSk9DNTIyYUo1cGMtZ2RRRDlNUDdVZGozYndJRThRdzVwMnlyblNOZERVSEZJcWlZSFdjM0R2M0RuM0plTVpuY2N3c0VGYkNKaDZZTWN1OFdyaUxDWEZOOHQxUGlxXzNjcEhlZU1xWExYeUZzcWRpR19CSnQ5ZA?oc=5" target="_blank" rel="noopener noreferrer">Banco Mundial alerta para riscos de concentração no Pix</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Finsiders Brasil</span>
+                    <span class="separador">•</span>
+                    <span class="data">Ter, 22 Dec 2026 12:37:59 GMT</span>
+                </div>
+                <p class="resumo">O Banco Mundial emitiu um alerta sobre os riscos associados à concentração de mercado no sistema de pagamentos instantâneos Pix. A análise aborda a estabilidade e os impactos estruturais no ecossistema financeiro.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMipAFBVV95cUxPdUlHY19haW83WWFNUURxc1VhVUljNFhwenBPVUxfdUMyWkpVajZpSk9DNTIyYUo1cGMtZ2RRRDlNUDdVZGozYndJRThRdzVwMnlyblNOZERVSEZJcWlZSFdjM0R2M0RuM0plTVpuY2N3c0VGYkNKaDZZTWN1OFdyaUxDWEZOOHQxUGlxXzNjcEhlZU1xWExYeUZzcWRpR19CSnQ5ZA?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMi0AFBVV95cUxOQ1psWUhYdUxRSTd1M3paSDVycDYzQ0xhM3ZJZ3lfOTBsYXpoSFBRSS1YY0xXbFNHMW4yMDd0ZkhEVXFNY052eFE3d0E2bDJPelViSmRJelpCMDVUQ0Z4MEdqQ3lxdEQtNVVHS0JHaTJRTEcwSGdFYWFUTkdVS3R5SnA4UEJ1emZobnQtLW1TQlVMR1A3aHBXY3A0Yk9yb1RRekUtNEV4WXVGN1p4UEFDaUpGQ3FDVzRHbEF6UWh6U3BwTUxIVm8ycWZLdlNjTjNP?oc=5" target="_blank" rel="noopener noreferrer">Pix vai mudar em 2027: precisa recadastrar a chave? Tire suas dúvidas</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Contadores.cnt.br</span>
+                    <span class="separador">•</span>
+                    <span class="data">Ter, 22 Dec 2026 12:12:53 GMT</span>
+                </div>
+                <p class="resumo">Novas regras e atualizações operacionais do Pix estão programadas para entrar em vigor, gerando dúvidas entre usuários sobre a necessidade de recadastramentos de chaves. A matéria detalha o cronograma e os impactos práticos das mudanças.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMi0AFBVV95cUxOQ1psWUhYdUxRSTd1M3paSDVycDYzQ0xhM3ZJZ3lfOTBsYXpoSFBRSS1YY0xXbFNHMW4yMDd0ZkhEVXFNY052eFE3d0E2bDJPelViSmRJelpCMDVUQ0Z4MEdqQ3lxdEQtNVVHS0JHaTJRTEcwSGdFYWFUTkdVS3R5SnA4UEJ1emZobnQtLW1TQlVMR1A3aHBXY3A0Yk9yb1RRekUtNEV4WXVGN1p4UEFDaUpGQ3FDVzRHbEF6UWh6U3BwTUxIVm8ycWZLdlNjTjNP?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMiigFBVV95cUxOX1diTmNjWEppME9nUlkyaldCU3VLQmFjTDlxRTRxWUk0d2V3ZTloN3czX0NEVGdHV3gzVmZMdHNyZnNrdE4zZ3FoWWgyNWNveWlaYXNvZ25KYzh1TFhWNDFscDdVRV9RWmU4VzFMWUVvVFd0X2hlVVpha2JjaVJ4dGpOWDBYVkNxN1E?oc=5" target="_blank" rel="noopener noreferrer">Pix renova recorde diário com 331,3 milhões de transações</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Let&#x27;s Money</span>
+                    <span class="separador">•</span>
+                    <span class="data">Ter, 22 Dec 2026 12:46:13 GMT</span>
+                </div>
+                <p class="resumo">O sistema de pagamentos instantâneos do Banco Central alcançou uma nova marca histórica ao registrar mais de 331 milhões de transações em um único dia. O volume reflete a contínua adoção e o crescimento expressivo da ferramenta.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMiigFBVV95cUxOX1diTmNjWEppME9nUlkyaldCU3VLQmFjTDlxRTRxWUk0d2V3ZTloN3czX0NEVGdHV3gzVmZMdHNyZnNrdE4zZ3FoWWgyNWNveWlaYXNvZ25KYzh1TFhWNDFscDdVRV9RWmU4VzFMWUVvVFd0X2hlVVpha2JjaVJ4dGpOWDBYVkNxN1E?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMisAFBVV95cUxOSmNYbFNSV0JOWmE4VkNOUTROQlhQSU5CQkxJUjZqWU1tMnY1YzMzTUJUckQxbkVpbXF6a0RUTU9lY0p0clp2X05ac3huclo2NTR4Y3FrdVZnOXNVM1E0aHJYZVlOSmJSZmE0OEg2SjNPQXAyX0h4N3gtd3lDRTRQN0NCN3hGdmVhTTZ0c1pWZklhcXVqR3pPdDVpRGh2VXpRMGVZY3dJYS1pTHhQZktXWg?oc=5" target="_blank" rel="noopener noreferrer">Na semana do 13º salário, Pix bate recorde e movimenta R$ 220 bilhões</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Campo Grande News</span>
+                    <span class="separador">•</span>
+                    <span class="data">Ter, 22 Dec 2026 03:58:00 GMT</span>
+                </div>
+                <p class="resumo">Impulsionado pelo pagamento do décimo terceiro salário, o Pix registrou movimentações financeiras recordes que ultrapassaram a marca de R$ 220 bilhões em volume transacionado no período. Os dados evidenciam o papel central do arranjo nos fluxos econômicos de fim de ano.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMisAFBVV95cUxOSmNYbFNSV0JOWmE4VkNOUTROQlhQSU5CQkxJUjZqWU1tMnY1YzMzTUJUckQxbkVpbXF6a0RUTU9lY0p0clp2X05ac3huclo2NTR4Y3FrdVZnOXNVM1E0aHJYZVlOSmJSZmE0OEg2SjNPQXAyX0h4N3gtd3lDRTRQN0NCN3hGdmVhTTZ0c1pWZklhcXVqR3pPdDVpRGh2VXpRMGVZY3dJYS1pTHhQZktXWg?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMiiwFBVV95cUxPTXR4MnpEenRPR2wzTHdjSEtNMHh1b3NDcVdzWnQ4ZWhsRGwxZnZZcVRMaW1kTlJ0YkxQaW9QZWFXV3p6RlY2YVdmdGw0ZEp3VXpEdlFMTDhkdlVvOWtnZDYzUEVaaG9tQTBtOS1hTGpZb3NOWmMyb013WnFCdTFJdk85ZmphMmp0MWZj?oc=5" target="_blank" rel="noopener noreferrer">Segunda parcela do 13º faz Pix quebrar recorde</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">A Tribuna RJ</span>
+                    <span class="separador">•</span>
+                    <span class="data">Ter, 22 Dec 2026 14:13:00 GMT</span>
+                </div>
+                <p class="resumo">O pagamento da segunda parcela do décimo terceiro salário impulsionou o volume de transações via Pix, levando o sistema de pagamentos instantâneos a registrar novos recordes.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMiiwFBVV95cUxPTXR4MnpEenRPR2wzTHdjSEtNMHh1b3NDcVdzWnQ4ZWhsRGwxZnZZcVRMaW1kTlJ0YkxQaW9QZWFXV3p6RlY2YVdmdGw0ZEp3VXpEdlFMTDhkdlVvOWtnZDYzUEVaaG9tQTBtOS1hTGpZb3NOWmMyb013WnFCdTFJdk85ZmphMmp0MWZj?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMivwFBVV95cUxQYklzT0lTLVhIamhSUEpodWpxZllPdFFWeDhOX0FwSUNIQjVJclNXMmc1V3l0THJRM1VyeVFEbjgwNVlSSlBjdlVVTmNGcmRCYmltS3dacEpyMmVwMFhEZlpPdTY3UUN3NGJ6Q2ZGS0xIVGNPR1VULU04MzQ3cFhmZFBnUWM1MnVpODZFZjJ2d2hpemNqdnpEVUFrTEVVdWRkd1NnX1JrMXB4NzVfWHpsMXVWVnBaSm1xUF9wc2VWYw?oc=5" target="_blank" rel="noopener noreferrer">Pix terá limite para MEI: veja o que muda e como pedir autorização para movimentar mais</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">VEJA</span>
+                    <span class="separador">•</span>
+                    <span class="data">Seg, 21 Dec 2026 18:55:00 GMT</span>
+                </div>
+                <p class="resumo">Novas regras para o Pix aplicadas aos Microempreendedores Individuais estabelecem limites de movimentação e detalham o processo para solicitação de ampliação.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMivwFBVV95cUxQYklzT0lTLVhIamhSUEpodWpxZllPdFFWeDhOX0FwSUNIQjVJclNXMmc1V3l0THJRM1VyeVFEbjgwNVlSSlBjdlVVTmNGcmRCYmltS3dacEpyMmVwMFhEZlpPdTY3UUN3NGJ6Q2ZGS0xIVGNPR1VULU04MzQ3cFhmZFBnUWM1MnVpODZFZjJ2d2hpemNqdnpEVUFrTEVVdWRkd1NnX1JrMXB4NzVfWHpsMXVWVnBaSm1xUF9wc2VWYw?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMifkFVX3lxTFBvVGl0U00tVmQ5VXJrOEJCOUd4MHRad0dQSDdIalFfd1pLWFlPYW5NOHcyZG1NbTVKSGVKdjBibU9ZMlN1Z0t0VmRCdlVsWUZDa3BFVzFsekhTNnBWcFZTLWx0N0NzNnluSGgzMGc3V3EzNWRCZ0pIdDFVZWFRUQ?oc=5" target="_blank" rel="noopener noreferrer">Lovable liga apps à Asaas para receber Pix, boleto e cartão</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Let&#x27;s Money</span>
+                    <span class="separador">•</span>
+                    <span class="data">Ter, 22 Dec 2026 12:46:15 GMT</span>
+                </div>
+                <p class="resumo">A plataforma Lovable realizou integração com a Asaas para permitir que aplicativos recebam pagamentos por meio de Pix, boleto bancário e cartões.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMifkFVX3lxTFBvVGl0U00tVmQ5VXJrOEJCOUd4MHRad0dQSDdIalFfd1pLWFlPYW5NOHcyZG1NbTVKSGVKdjBibU9ZMlN1Z0t0VmRCdlVsWUZDa3BFVzFsekhTNnBWcFZTLWx0N0NzNnluSGgzMGc3V3EzNWRCZ0pIdDFVZWFRUQ?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMi_AFBVV95cUxQRGVoY3pCTzVBd2hMVEdnc3BkMFFueDhDX2FVM2RIYU9ZS0c0R1AzeGE1ZVZCLU9kQzRGSmpIT2pMNmxqV1ctQU1mNjRYR2E0NU9MMEpaWXN4d0FydjdiQlZ5UGdSa2d2SWw5a3B0ZUZaVUNuQWhKanhWVUZaYWlUQ2tuVm1FMDkzVDFIWVAwdm4xcG1JMDdUU0RzbUpBQnpuTkdIczJrUUZocW9kZmEzcHNOazRjSVhTODE5YVVETWo3UGRkQTlRNEZpcndfSkRlUXN1SHpEVzFiYXhLdEJiN25SR3V3a2l2Tjg0aVlZMmFmakp3LTg3MnVVYmQ?oc=5" target="_blank" rel="noopener noreferrer">Pix bate recorde no dia do 13º salário: 331,3 milhões de transações e R$ 220,7 bilhões em um só dia</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">cachorraotv.com.br</span>
+                    <span class="separador">•</span>
+                    <span class="data">Ter, 22 Dec 2026 16:01:42 GMT</span>
+                </div>
+                <p class="resumo">O sistema de pagamentos instantâneos do Banco Central registrou marcas históricas de volume e valor transacionado em decorrência do pagamento do 13º salário.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMi_AFBVV95cUxQRGVoY3pCTzVBd2hMVEdnc3BkMFFueDhDX2FVM2RIYU9ZS0c0R1AzeGE1ZVZCLU9kQzRGSmpIT2pMNmxqV1ctQU1mNjRYR2E0NU9MMEpaWXN4d0FydjdiQlZ5UGdSa2d2SWw5a3B0ZUZaVUNuQWhKanhWVUZaYWlUQ2tuVm1FMDkzVDFIWVAwdm4xcG1JMDdUU0RzbUpBQnpuTkdIczJrUUZocW9kZmEzcHNOazRjSVhTODE5YVVETWo3UGRkQTlRNEZpcndfSkRlUXN1SHpEVzFiYXhLdEJiN25SR3V3a2l2Tjg0aVlZMmFmakp3LTg3MnVVYmQ?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMioAFBVV95cUxOMUhZcGVGd1VGemIyTldNNUJYaldHS0RGT2dUVUxPS0RnZHpnM0I0bjl2b2ZuRjhoc2JHVWdHWE5WQW9vRlFTNDVZMG5TMUhfLTRaUmxBOHgyOVlnTEZtM043RV9tRmFlRTVFamhGcmVSYWZVYnBkbHBzaDlWNC1FZktQQlZpYU9iVTY2Nnd0N1E4OEtHcFIza1FtM2JUUFM3?oc=5" target="_blank" rel="noopener noreferrer">Pix bate novo recorde e movimenta R$ 220,7 bilhões em um único dia</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">O Estado CE</span>
+                    <span class="separador">•</span>
+                    <span class="data">Ter, 22 Dec 2026 12:52:10 GMT</span>
+                </div>
+                <p class="resumo">O sistema de pagamentos instantâneos atingiu um novo patamar de movimentação financeira diária, impulsionado pela economia nacional.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMioAFBVV95cUxOMUhZcGVGd1VGemIyTldNNUJYaldHS0RGT2dUVUxPS0RnZHpnM0I0bjl2b2ZuRjhoc2JHVWdHWE5WQW9vRlFTNDVZMG5TMUhfLTRaUmxBOHgyOVlnTEZtM043RV9tRmFlRTVFamhGcmVSYWZVYnBkbHBzaDlWNC1FZktQQlZpYU9iVTY2Nnd0N1E4OEtHcFIza1FtM2JUUFM3?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMiugFBVV95cUxOb3dULXV5ZlBadl95TkhFVlBMNnB0WGNiYWxrYTFFWTE0RTQ3MjhkWnRqNllGclVfeGNOWnNGa1dqWTF0VXVpb1c0M0thZ1gyWndVS3hJelBrTU4xRG1VVHhQSHBveGVwU0hwb1dacVJ6TU1URFZ2Nk42NGV0a05zSmFPSVZYQ0hBVHdoOXlyaWotbDlFWnRqNVRiSl9mcXp5LUd1LUR2NXFPUW5FYlBmU0xwNU1oaFRkQWc?oc=5" target="_blank" rel="noopener noreferrer">Pix Registra 331 Milhões de Transações e Movimenta R$ 220 Bilhões em um Dia</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Forbes Brasil</span>
+                    <span class="separador">•</span>
+                    <span class="data">Seg, 21 Dec 2026 18:08:40 GMT</span>
+                </div>
+                <p class="resumo">O sistema de pagamentos instantâneos brasileiro atingiu um novo recorde diário de transações e volume financeiro movimentado. O marco reforça a alta adoção do Pix pela população.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMiugFBVV95cUxOb3dULXV5ZlBadl95TkhFVlBMNnB0WGNiYWxrYTFFWTE0RTQ3MjhkWnRqNllGclVfeGNOWnNGa1dqWTF0VXVpb1c0M0thZ1gyWndVS3hJelBrTU4xRG1VVHhQSHBveGVwU0hwb1dacVJ6TU1URFZ2Nk42NGV0a05zSmFPSVZYQ0hBVHdoOXlyaWotbDlFWnRqNVRiSl9mcXp5LUd1LUR2NXFPUW5FYlBmU0xwNU1oaFRkQWc?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMiuwFBVV95cUxPaFg5WkdNaUk1MkpUZ1Y4R3ZPcWdJY2E0TG9SNlFVcy1EamFYMnpHUkdXNExZdF92S3hNUVRLVkZYNmU1Q0o4Y1pQUlY2M1dSRGNNOTlUT1NoSnotc1JqYTZFdHFSaDNod0NOc29MOGNHNmJCZHp4V3FwVFRkMnFxMGpIVDRTTXZ4bDNySi0xbU9WbldxOUF2WUJ1Q1k3VkxSYUFVc3dwcVhwZ0Q4aVZncl9FQ2FMWGJRd1RJ?oc=5" target="_blank" rel="noopener noreferrer">Pix vai ter limite de valor para transferências durante a noite e nos fins de semana</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">URB News</span>
+                    <span class="separador">•</span>
+                    <span class="data">Ter, 22 Dec 2026 15:48:00 GMT</span>
+                </div>
+                <p class="resumo">O Banco Central implementará novas regras de limites de valor para transações via Pix realizadas no período noturno e em finais de semana, visando aumentar a segurança dos usuários.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMiuwFBVV95cUxPaFg5WkdNaUk1MkpUZ1Y4R3ZPcWdJY2E0TG9SNlFVcy1EamFYMnpHUkdXNExZdF92S3hNUVRLVkZYNmU1Q0o4Y1pQUlY2M1dSRGNNOTlUT1NoSnotc1JqYTZFdHFSaDNod0NOc29MOGNHNmJCZHp4V3FwVFRkMnFxMGpIVDRTTXZ4bDNySi0xbU9WbldxOUF2WUJ1Q1k3VkxSYUFVc3dwcVhwZ0Q4aVZncl9FQ2FMWGJRd1RJ?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMivwFBVV95cUxPcFJFQjk1SnNKUGZwdEQzeTh3czRHcTl0QVBFSmhfeFBLQU01LVB2cEJHUXNmS1AtRWlraDJ0U3hxZjBYZTRkNVdNUVB5ZUVua2ZMZU1FMzZPbXcySGhhbl9PZVlKNDdJT3llaHVGTnE1SjBBclFTSURaQVlBaTFxM1ZJTUZuNlM4SDY1OXJJZmhnTDdQMVlkX09ueVV6R3hFZ2NiTWJCbTJreUk3FkhxcG9KY1lqT2NJeEN2QmNUUQ?oc=5" target="_blank" rel="noopener noreferrer">Pix em 2027: Banco Central define regras para Pix parcelado, cobrança híbrida e aviso de fraude</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Portal 27</span>
+                    <span class="separador">•</span>
+                    <span class="data">Ter, 22 Dec 2026 12:26:01 GMT</span>
+                </div>
+                <p class="resumo">O Banco Central estabeleceu o marco regulatório para o Pix parcelado, cobranças híbridas e novas diretrizes de aviso de fraude para o próximo ano. As medidas buscam modernizar e proteger o ecossistema de pagamentos instantâneos.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMivwFBVV95cUxPcFJFQjk1SnNKUGZwdEQzeTh3czRHcTl0QVBFSmhfeFBLQU01LVB2cEJHUXNmS1AtRWlraDJ0U3hxZjBYZTRkNVdNUVB5ZUVua2ZMZU1FMzZPbXcySGhhbl9PZVlKNDdJT3llaHVGTnE1SjBBclFTSURaQVlBaTFxM1ZJTUZuNlM4SDY1OXJJZmhnTDdQMVlkX09ueVV6R3hFZ2NiTWJCbTJreUk3FkhxcG9KY1lqT2NJeEN2QmNUUQ?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMijwFBVV95cUxMV9KZGVTYzBvOUVHakstVFZ1T3U2SHZkNHl4eDRfeURhODE1WGlVb1NDQ2dpektCYng0a1FsRHl1aDJWaEZ5SGh6bnlZbHozSGt2aGl0NFBkRmxRaWhaaEd1aFpKX2hDYml6RzlqclVVSGtDSHozc21QUVluMThNQ0xkZHhiRWdyd2I3VEZvTQ?oc=5" target="_blank" rel="noopener noreferrer">Pix bate recorde com 331,3 milhões de transações em um dia</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Safra</span>
+                    <span class="separador">•</span>
+                    <span class="data">Seg, 21 Dec 2026 17:57:25 GMT</span>
+                </div>
+                <p class="resumo">O sistema de pagamentos instantâneos do Banco Central atingiu uma nova marca histórica ao registrar mais de 331 milhões de transações em um único dia.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMijwFBVV95cUxMV9KZGVTYzBvOUVHakstVFZ1T3U2SHZkNHl4eDRfeURhODE1WGlVb1NDQ2dpektCYng0a1FsRHl1aDJWaEZ5SGh6bnlZbHozSGt2aGl0NFBkRmxRaWhaaEd1aFpKX2hDYml6RzlqclVVSGtDSHozc21QUVluMThNQ0xkZHhiRWdyd2I3VEZvTQ?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMixgFBVV95cUxPNFkxRFBFWktzY1dkYlgwNXNnNWJ6NUtTay1tcl9MVXR1cTBkaXpMSmVjNmlDR2NsLUw5OVZnU3E3MG83TVQyTGNLdDdVRE9jc0VvRWNvMEtxcENSbmQ4UnlwSFREZjE2MVRURDBxNmF6SHJEUnhYSGdNYy1Bd2U3YXpVRlcyVlhTYW1jUWFWTFV1VEJoUnpOQWZJdW14WWV5X0J4OU95UEkwenhFNkJqaHVHbmFiSHhFaExudlhwaGRhZ1dVcGc?oc=5" target="_blank" rel="noopener noreferrer">Nova regra do BC limita transferências via Pix? Saiba o que muda para transações à noite e aos fins de semana</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">VEJA</span>
+                    <span class="separador">•</span>
+                    <span class="data">Seg, 21 Dec 2026 13:26:00 GMT</span>
+                </div>
+                <p class="resumo">Matéria detalha as recentes normativas e ajustes regulatórios estabelecidos pelo Banco Central para as transações realizadas via Pix, com foco em horários específicos.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMixgFBVV95cUxPNFkxRFBFWktzY1dkYlgwNXNnNWJ6NUtTay1tcl9MVXR1cTBkaXpMSmVjNmlDR2NsLUw5OVZnU3E3MG83TVQyTGNLdDdVRE9jc0VvRWNvMEtxcENSbmQ4UnlwSFREZjE2MVRURDBxNmF6SHJEUnhYSGdNYy1Bd2U3YXpVRlcyVlhTYW1jUWFWTFV1VEJoUnpOQWZJdW14WWV5X0J4OU95UEkwenhFNkJqaHVHbmFiSHhFaExudlhwaGRhZ1dVcGc?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMiiwJBVV95cUxNeGZfa255dS1iekxZUUFMN1hZMUJYZjZYS3BTZmNzSFNra0dQcUVyZC14b3hVTUtmYXBEM3RhLWhhUnp3TW5meG1pZkZKNkl4U2JqS0ltdlFHTzU1NTZZTUxUSVAzUFIyMHIxZWxRRnJsWl9RUEpYaWIydFlUTWtBVEhoaldBckczNmIxZjlHRUNIMUhMRm1DaFhQaGJHc1lRWlZaZTd0Q2lBenU0azZDNklIMkhJRFFGUWRLRllndEw1Z25uZVZ4OS1PR0NnMlM4RkVGQUFhOUNiTUs5aU13Q2ZmWGc0RHhXT3M3MGQ0OGdOdDF6V0JfSy1kQXhzVFRjWUNiSlVXRl96NlU?oc=5" target="_blank" rel="noopener noreferrer">Banco Mundial alerta sobre riscos do Pix, destacando necessidade de supervisão rigorosa e gestão de riscos no sistema financeiro brasileiro crescente.</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Repórter Maceió</span>
+                    <span class="separador">•</span>
+                    <span class="data">Ter, 22 Dec 2026 12:44:00 GMT</span>
+                </div>
+                <p class="resumo">O Banco Mundial emitiu um alerta sobre a expansão do Pix, apontando a necessidade de maior supervisão e controle de riscos na infraestrutura de pagamentos instantâneos. O estudo destaca a importância da segurança sistêmica com o crescimento expressivo do uso da ferramenta no Brasil.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMiiwJBVV95cUxNeGZfa255dS1iekxZUUFMN1hZMUJYZjZYS3BTZmNzSFNra0dQcUVyZC14b3hVTUtmYXBEM3RhLWhhUnp3TW5meG1pZkZKNkl4U2JqS0ltdlFHTzU1NTZZTUxUSVAzUFIyMHIxZWxRRnJsWl9RUEpYaWIydFlUTWtBVEhoaldBckczNmIxZjlHRUNIMUhMRm1DaFhQaGJHc1lRWlZaZTd0Q2lBenU0azZDNklIMkhJRFFGUWRLRllndEw1Z25uZVZ4OS1PR0NnMlM4RkVGQUFhOUNiTUs5aU13Q2ZmWGc0RHhXT3M3MGQ0OGdOdDF6V0JfSy1kQXhzVFRjWUNiSlVXRl96NlU?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMi2wFBVV95cUxOaHZtdmp4RmN6ZzVXalZxMWtjekpPMUZucEJlb0FHSFV3N2dycl83Y2NSY1ZpMzRsQmt3UFFXUWdHUTJ4ak9xMFhUZG1wQmpWZ1ZWNVVfRmFjT0VQZTZMa3A1QWEzY3M5aFRZcXhidmN1T2NkbmlQb3ptdHROTkx4a1ozQ0NhUVNTUHJ4VnN0MFpVT3dxYU9IYmVFVGdrRVJ1VjNKM2NzS1lyby1wenI4X1Bmb015Tnl5eUhIM1Y5U0JHS2V6WWw2bmRnVXBWSmdNcmI5WkVPcVdkQ3M?oc=5" target="_blank" rel="noopener noreferrer">Pix bate novo recorde e registra 331,3 mi de transações em um dia</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">O POVO</span>
+                    <span class="separador">•</span>
+                    <span class="data">Ter, 22 Dec 2026 04:15:00 GMT</span>
+                </div>
+                <p class="resumo">O sistema de pagamentos instantâneos do Banco Central atingiu uma nova marca histórica ao registrar mais de 331 milhões de transações em apenas um dia. O volume expressivo foi impulsionado pelo pagamento da parcela do décimo terceiro salário.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMi2wFBVV95cUxOaHZtdmp4RmN6ZzVXalZxMWtjekpPMUZucEJlb0FHSFV3N2dycl83Y2NSY1ZpMzRsQmt3UFFXUWdHUTJ4ak9xMFhUZG1wQmpWZ1ZWNVVfRmFjT0VQZTZMa3A1QWEzY3M5aFRZcXhidmN1T2NkbmlQb3ptdHROTkx4a1ozQ0NhUVNTUHJ4VnN0MFpVT3dxYU9IYmVFVGdrRVJ1VjNKM2NzS1lyby1wenI4X1Bmb015Tnl5eUhIM1Y5U0JHS2V6WWw2bmRnVXBWSmdNcmI5WkVPcVdkQ3M?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMipAFBVV95cUxOMFhjWTZ1TjNGOXUzS3EtQnQzNW5Nemg3OWdFanlNSTBWSTVDRS01V08yeWhGYW1XSTZPdENPVjRsMS1QZDhreWFGR2g2czFqanhjVENWOFo2SlJpS0lkZFpYYUQxSldkbVM3Sjc0eE9XYXY3RTBlMlBjcDM1c3ZILUNUd1pVX2E2c2p0bzdxeU9YaW1BbTlLS0dPbE5INTRsRWJpSw?oc=5" target="_blank" rel="noopener noreferrer">Open Finance: os desafios para transformar dados em decisões de crédito</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Startups</span>
+                    <span class="separador">•</span>
+                    <span class="data">Seg, 21 Dec 2026 20:00:00 GMT</span>
+                </div>
+                <p class="resumo">A matéria discute os principais desafios e avanços na utilização do Open Finance para otimizar a análise e concessão de crédito no mercado brasileiro. O ecossistema continua a evoluir na integração de dados dos clientes entre instituições financeiras.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMipAFBVV95cUxOMFhjWTZ1TjNGOXUzS3EtQnQzNW5Nemg3OWdFanlNSTBWSTVDRS01V08yeWhGYW1XSTZPdENPVjRsMS1QZDhreWFGR2g2czFqanhjVENWOFo2SlJpS0lkZFpYYUQxSldkbVM3Sjc0eE9XYXY3RTBlMlBjcDM1c3ZILUNUd1pVX2E2c2p0bzdxeU9YaW1BbTlLS0dPbE5INTRsRWJpSw?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMirAFBVV95cUxPZWVHTnFMMm5ybGVBanVfV3pCZjlxVXlCa0NQWjRKWUxsYXVmUjk2QnV4WjExZFV0SWxlZTdaVG5XNVdvMkp4Wl9lejdjUEQwVVdTNloxMHdBclF0cnk4NVpRdkJiNW8wTmdfM2o1ekhXTDA1TkhIUWVEZ1dLTTUwTVhKMUJtalpIY1FrUUdGYlFKbGZRWGp5NElCMGVqYmVLbHNSYzhwT2NaUFM4?oc=5" target="_blank" rel="noopener noreferrer">Pix bate recorde histórico e movimenta mais de R$ 220 bilhões em um único dia</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Rádio Caçula</span>
+                    <span class="separador">•</span>
+                    <span class="data">Ter, 22 Dec 2026 13:45:45 GMT</span>
+                </div>
+                <p class="resumo">O sistema de pagamentos instantâneos do Banco Central registrou uma nova marca histórica ao ultrapassar a movimentação de R$ 220 bilhões em 24 horas. O volume reforça a consolidação do Pix como principal meio de transação no país.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMirAFBVV95cUxPZWVHTnFMMm5ybGVBanVfV3pCZjlxVXlCa0NQWjRKWUxsYXVmUjk2QnV4WjExZFV0SWxlZTdaVG5XNVdvMkp4Wl9lejdjUEQwVVdTNloxMHdBclF0cnk4NVpRdkJiNW8wTmdfM2o1ekhXTDA1TkhIUWVEZ1dLTTUwTVhKMUJtalpIY1FrUUdGYlFKbGZRWGp5NElCMGVqYmVLbHNSYzhwT2NaUFM4?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMimgFBVV95cUxQbG84VUtCckR1NDFXd05RSTI3MXdrUjlZOHZiSnQxQlE2anlWRjd6Y0RLSW56NjlZQVVOVmw5ZUk5UGVqZVNJcW1HbFNhVC1XMGdCVnFfclRjeC1zWElySmttZ2ZZZ2VMNkpNaXpwenNhVlJGaGdlZXZBMVZuSzNxZ1MzYTZ0aTZySDNkUHEyaFJKLTY0dnl0RUpB0gGfAUFVX3lxTE5LQmNBRkZkRjNxc2VZSUVnVWwwbGVlbDZYREk1ZWQyQnQyS0MxTXRHaHRBem14MzlSaWdXRUxfSHJIcjhIRlFfMWlzbXo3XzhoRHlWQlBlWXo4SVo2M216ZUFfRThjNWlYcGp2dkh0NXpUU2VBbDY4TFM2OXhpWTdrcXY1NHNmUUM0azZYU3QtWERQdDNIaXB5VERxYm84SQ?oc=5" target="_blank" rel="noopener noreferrer">Novas regras do Pix e sistema tributário chegam em 2027</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Jornal Contábil</span>
+                    <span class="separador">•</span>
+                    <span class="data">Seg, 21 Dec 2026 20:15:00 GMT</span>
+                </div>
+                <p class="resumo">Especialistas avaliam o impacto das novas regulamentações previstas para o Pix e para o cenário tributário nacional a partir do próximo ano. As mudanças prometem trazer novos desdobramentos operacionais para empresas e consumidores.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMimgFBVV95cUxQbG84VUtCckR1NDFXd05RSTI3MXdrUjlZOHZiSnQxQlE2anlWRjd6Y0RLSW56NjlZQVVOVmw5ZUk5UGVqZVNJcW1HbFNhVC1XMGdCVnFfclRjeC1zWElySmttZ2ZZZ2VMNkpNaXpwenNhVlJGaGdlZXZBMVZuSzNxZ1MzYTZ0aTZySDNkUHEyaFJKLTY0dnl0RUpB0gGfAUFVX3lxTE5LQmNBRkZkRjNxc2VZSUVnVWwwbGVlbDZYREk1ZWQyQnQyS0MxTXRHaHRBem14MzlSaWdXRUxfSHJIcjhIRlFfMWlzbXo3XzhoRHlWQlBlWXo4SVo2M216ZUFfRThjNWlYcGp2dkh0NXpUU2VBbDY4TFM2OXhpWTdrcXY1NHNmUUM0azZYU3QtWERQdDNIaXB5VERxYm84SQ?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMi2gFBVV95cUxOd1E5Z0MzVDcwbzRWeklaUm0wb0RFbHdrRUU5TDRtdXkza3VmaHVxaTZaNGdVYXo0OWxfTW1wb2hIRDRzRmFLM3hJU1Q2V3M2Zlk5TEdmNG1GajNIX2lIaGJVaXdEYlJza0szSFY4UFNYOThwY3NHdHgta1lnZmVSVjhZZG5HRGx5R3BFYjJ5T3R6cEdoUkVlYVpJZlo2cVpmWHl2RnY2dTRocXlnWXNEdFd0Y2NoWXV2d2FVRGZKMWpQTFAtcVo3b215SVM5dXBKQXhxNGFSUkdDUQ?oc=5" target="_blank" rel="noopener noreferrer">Pix, link de pagamento e SDK: como os pequenos negócios de Ponta Grossa podem receber melhor</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Jornal Ponta Grossa</span>
+                    <span class="separador">•</span>
+                    <span class="data">Ter, 22 Dec 2026 12:41:28 GMT</span>
+                </div>
+                <p class="resumo">Matéria aborda alternativas e ferramentas de meios de pagamento digitais, como Pix e links de pagamento, para otimizar o recebimento em pequenos negócios locais.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMi2gFBVV95cUxOd1E5Z0MzVDcwbzRWeklaUm0wb0RFbHdrRUU5TDRtdXkza3VmaHVxaTZaNGdVYXo0OWxfTW1wb2hIRDRzRmFLM3hJU1Q2V3M2Zlk5TEdmNG1GajNIX2lIaGJVaXdEYlJza0szSFY4UFNYOThwY3NHdHgta1lnZmVSVjhZZG5HRGx5R3BFYjJ5T3R6cEdoUkVlYVpJZlo2cVpmWHl2RnY2dTRocXlnWXNEdFd0Y2NoWXV2d2FVRGZKMWpQTFAtcVo3b215SVM5dXBKQXhxNGFSUkdDUQ?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMiuAFBVV95cUxNVmdvbGJfS3o5Q2dfZ0pKWThYUGE4VC1IYmlsZ1NVVms1dXVDanlJUllQU2tidjhPM3ZydEJPc05EWHFjbVRYX0VsRU1IVU8ydm1BZmJfVkFFOGcxejZlZENabE1ta3BtQUpiQm9GWGQxME1kVFh0VTFNY0h2WDBvUHUzUk55aUgwdXJHdEJFcVU5SFR5bk9zX2VNTG1FeDBDNGwzRjdZRV92ZVJTazdHTy1tek0tNjNF?oc=5" target="_blank" rel="noopener noreferrer">Pix bate recorde com 331,3 milhões de transações em um dia</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Portal Terra da Luz</span>
+                    <span class="separador">•</span>
+                    <span class="data">Seg, 21 Dec 2026 23:48:55 GMT</span>
+                </div>
+                <p class="resumo">O sistema de pagamentos instantâneos do Banco Central atingiu uma nova marca histórica ao registrar mais de 331 milhões de operações em 24 horas. A notícia consolida o crescimento contínuo do Pix no Brasil.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMiuAFBVV95cUxNVmdvbGJfS3o5Q2dfZ0pKWThYUGE4VC1IYmlsZ1NVVms1dXVDanlJUllQU2tidjhPM3ZydEJPc05EWHFjbVRYX0VsRU1IVU8ydm1BZmJfVkFFOGcxejZlZENabE1ta3BtQUpiQm9GWGQxME1kVFh0VTFNY0h2WDBvUHUzUk55aUgwdXJHdEJFcVU5SFR5bk9zX2VNTG1FeDBDNGwzRjdZRV92ZVJTazdHTy1tek0tNjNF?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMiiwFBVV95cUxNUTdaMWc4T0JYUXRFT2NsaTRLYXpMUzFoMFFhdkF0Y3g0Mm9kcjVBcDdEMkxHc3R5cTdzUlNoZHpkUWtqVjI5QkkwTXFodUlFVF9tVmNYSjBwTldlMXpWSk8wRkxaeFZMSWU0YlNtdWFJVU55MWdwbGRoZHVIMENKMkNBQ0ZhZ0lpYWk4?oc=5" target="_blank" rel="noopener noreferrer">Pix terá limite de R$ 7 mil à noite; veja o que muda</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Pleno.News</span>
+                    <span class="separador">•</span>
+                    <span class="data">Ter, 22 Dec 2026 01:25:00 GMT</span>
+                </div>
+                <p class="resumo">Novas regras de segurança para transações via Pix estabelecem limite de valor no período noturno para mitigar riscos de fraudes e sequestros relâmpago. A medida impacta os emissores e usuários do sistema.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMiiwFBVV95cUxNUTdaMWc4T0JYUXRFT2NsaTRLYXpMUzFoMFFhdkF0Y3g0Mm9kcjVBcDdEMkxHc3R5cTdzUlNoZHpkUWtqVjI5QkkwTXFodUlFVF9tVmNYSjBwTldlMXpWSk8wRkxaeFZMSWU0YlNtdWFJVU55MWdwbGRoZHVIMENKMkNBQ0ZhZ0lpYWk4?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMif0FVX3lxTE1rWThiZ1g4ZWZtdS1MdW82NzlaSjN3QTB2RXRqaGZwQU5Mb1FvVVdXQW1jZ2FYYVZJcUJvMEFyc0phSVplQlZSYUhLYldYTTBkZG9VaGp6eHVnOGp2bFYtUDUxQ3FHdHRjMHVlNUtoZHhDTk85ek5QNFRfLU95Z2M?oc=5" target="_blank" rel="noopener noreferrer">C6 Bank lança Pix com pontos C6 Átomos</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">TI INSIDE Online</span>
+                    <span class="separador">•</span>
+                    <span class="data">Seg, 21 Dec 2026 17:22:26 GMT</span>
+                </div>
+                <p class="resumo">O C6 Bank anunciou o lançamento de uma nova funcionalidade que integra transações via Pix ao programa de fidelidade de pontos C6 Átomos.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMif0FVX3lxTE1rWThiZ1g4ZWZtdS1MdW82NzlaSjN3QTB2RXRqaGZwQU5Mb1FvVVdXQW1jZ2FYYVZJcUJvMEFyc0phSVplQlZSYUhLYldYTTBkZG9VaGp6eHVnOGp2bFYtUDUxQ3FHdHRjMHVlNUtoZHhDTk85ek5QNFRfLU95Z2M?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMi2gFBVV95cUxPMmszRUE2UEstcTQ1eTFmQ1lfMi1qM0hIMUwzR3FzNkREUVF4aGpDd1h5Q3NTd0lENy1tRGRNaDlYRkNLYXpFamJtYVNZc1Y0Wi1pR2hzN3BrclFUb0FfckhWZXVxcFgtTVNlbjNhMXBOVk5LbG5KSklFb1VBc092NFpjeTc4TWhZcDZ4aTJNZHB2QWgzdFdqQXJ1VWdNQmtWQ0pyQmFMeFU3NWhtRU1nX1g5M0RMLV9vaTBEdnlHYmh2NXBVLTYzWWJ2aVRvVGVnN3VBdFJSNWV1dw?oc=5" target="_blank" rel="noopener noreferrer">Pix terá limite de R$ 7 mil para movimentações noturnas com nova regra do Banco Central; veja quando começa</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">NSC Total</span>
+                    <span class="separador">•</span>
+                    <span class="data">Seg, 21 Dec 2026 11:30:41 GMT</span>
+                </div>
+                <p class="resumo">O Banco Central estabeleceu novas regras para o Pix, incluindo um limite de R$ 7 mil para transações feitas no período noturno. A medida visa aumentar a segurança contra fraudes no sistema de pagamentos instantâneos.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMi2gFBVV95cUxPMmszRUE2UEstcTQ1eTFmQ1lfMi1qM0hIMUwzR3FzNkREUVF4aGpDd1h5Q3NTd0lENy1tRGRNaDlYRkNLYXpFamJtYVNZc1Y0Wi1pR2hzN3BrclFUb0FfckhWZXVxcFgtTVNlbjNhMXBOVk5LbG5KSklFb1VBc092NFpjeTc4TWhZcDZ4aTJNZHB2QWgzdFdqQXJ1VWdNQmtWQ0pyQmFMeFU3NWhtRU1nX1g5M0RMLV9vaTBEdnlHYmh2NXBVLTYzWWJ2aVRvVGVnN3VBdFJSNWV1dw?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMirAFBVV95cUxNNFUzeHlDeW8wWTV5b2hubDUwdFBvUnZCdzZzWE96NlBXTFJnNXRORjBjdHJkZnhRM3ZSSE9xODdrZUdxaWFjS0RLd00wUDNMcG9KMkJiMXlzYklrVUxDSzJnNVJDRlJyY3g4a0Q3c2VJRWQxSEpwckVoeXBnckhHVWVYRHVQUGNjM2pGSnRuejdXNVctNXlKRTJGTGNCWjVCdFJwRERfNHdxbHls0gGyAUFVX3lxTE56bkM5c21hc2owOS1QZHhhQ3dHc3hmLU85S0FvMXM0NVlEay1qOTVZU3ZBemQ2ajY4aGdQQmNJMXJpbHBscU9SbjJlQnBfa2d1SlQ5bWpMR3AxRmlqVVYwYlhRLXJwMUQ1MHR3b21WWTNhSEZwZ3U2eVMzdXNhSjVLVFFRVVd3ekhzTjRRNzJab1NsajE5bWlkNE83TjZHYnpWUFdibVdXSm1KcDhLMVc1T1E?oc=5" target="_blank" rel="noopener noreferrer">Pix bate recorde de 331,3 milhões de transações em um dia</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Jornal do Brasil</span>
+                    <span class="separador">•</span>
+                    <span class="data">Seg, 21 Dec 2026 18:12:00 GMT</span>
+                </div>
+                <p class="resumo">O sistema de pagamentos instantâneos do Banco Central atingiu um novo marco histórico ao registrar 331,3 milhões de operações em um único dia. O volume reforça a consolidação do Pix como principal meio de transação no país.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMirAFBVV95cUxNNFUzeHlDeW8wWTV5b2hubDUwdFBvUnZCdzZzWE96NlBXTFJnNXRORjBjdHJkZnhRM3ZSSE9xODdrZUdxaWFjS0RLd00wUDNMcG9KMkJiMXlzYklrVUxDSzJnNVJDRlJyY3g4a0Q3c2VJRWQxSEpwckVoeXBnckhHVWVYRHVQUGNjM2pGSnRuejdXNVctNXlKRTJGTGNCWjVCdFJwRERfNHdxbHls0gGyAUFVX3lxTE56bkM5c21hc2owOS1QZHhhQ3dHc3hmLU85S0FvMXM0NVlEay1qOTVZU3ZBemQ2ajY4aGdQQmNJMXJpbHBscU9SbjJlQnBfa2d1SlQ5bWpMR3AxRmlqVVYwYlhRLXJwMUQ1MHR3b21WWTNhSEZwZ3U2eVMzdXNhSjVLVFFRVVd3ekhzTjRRNzJab1NsajE5bWlkNE83TjZHYnpWUFdibVdXSm1KcDhLMVc1T1E?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMirwFBVV95cUxOTmFJSmFBd0lCWXByWTVJVG90TS1oVlR1WlpYZHpZdnNYblk2QmR3eU1TOC1PN0RNOGhzYkJ3VVIzVURpekZJT2g1MjJFaGdYQUtLSVZfaWFVdnlPdDB1b0t4WS1oaHRUNDlyYTBEa0tWRllqZTU4dVVSY054V2Ewd04wRFZLOEJZRjlqeGQzVDJNSmt3UzBTdHZrUXNINU1LOHVIb3NfSEpKZE1RNVEw0gG0AUFVX3lxTE84QllRRjlvRWlTOVNFR1phdDVnZXB2NnhIOVV6WW1IV282U0U2WGk4eWlwTjRoTFVDZ0NZcHBEUGRpVWJ5OThHYXdxTFV1ZUpBVjkzRlo5UEZOYmwzSWVKTUd0T2hiRzlwODRIeVRPbk40X1M5bnFPa1EwWVhRMllfTVdfZ3NWWkxDeWpQVF9Edk1qamZnUl9SaXV0VkdOQk55aUZXVkVZM1JFRXRhcElBQXZhWg?oc=5" target="_blank" rel="noopener noreferrer">Pix bate novo recorde e movimenta R$ 220,7 bilhões em um único dia</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Investidor10</span>
+                    <span class="separador">•</span>
+                    <span class="data">Seg, 21 Dec 2026 17:53:39 GMT</span>
+                </div>
+                <p class="resumo">O sistema de pagamentos instantâneos Pix estabeleceu um novo recorde de movimentação financeira em um único dia, alcançando a marca de R$ 220,7 bilhões.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMirwFBVV95cUxOTmFJSmFBd0lCWXByWTVJVG90TS1oVlR1WlpYZHpZdnNYblk2QmR3eU1TOC1PN0RNOGhzYkJ3VVIzVURpekZJT2g1MjJFaGdYQUtLSVZfaWFVdnlPdDB1b0t4WS1oaHRUNDlyYTBEa0tWRllqZTU4dVVSY054V2Ewd04wRFZLOEJZRjlqeGQzVDJNSmt3UzBTdHZrUXNINU1LOHVIb3NfSEpKZE1RNVEw0gG0AUFVX3lxTE84QllRRjlvRWlTOVNFR1phdDVnZXB2NnhIOVV6WW1IV282U0U2WGk4eWlwTjRoTFVDZ0NZcHBEUGRpVWJ5OThHYXdxTFV1ZUpBVjkzRlo5UEZOYmwzSWVKTUd0T2hiRzlwODRIeVRPbk40X1M5bnFPa1EwWVhRMllfTVdfZ3NWWkxDeWpQVF9Edk1qamZnUl9SaXV0VkdOQk55aUZXVkVZM1JFRXRhcElBQXZhWg?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMinwFBVV95cUxNZi14d3RwVTFtcFJwMlNTNEZlLUlmY0U4SndXSU42N184VnhzUy10X19seGQ0dXVrNjd0X3RSUlhhT2tqY2FGdHB6NnJ3NC0tQkxTLXhVWEdpX0ZGSTZ3OW1FZUwyZkhTWWNKX21pZFhlMms2YjBvZ1dpcUJtWnd5OC1tVHRCQWpaYjVZd3lsa0EtemE3VmNoQzhjakxBa1k?oc=5" target="_blank" rel="noopener noreferrer">Pix atinge marca histórica de 331 milhões de transações em um único dia</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">jornaldearuja.com</span>
+                    <span class="separador">•</span>
+                    <span class="data">Seg, 21 Dec 2026 17:47:14 GMT</span>
+                </div>
+                <p class="resumo">O volume de operações do Pix registrou um marco histórico ao contabilizar 331 milhões de transações processadas em apenas um dia.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMinwFBVV95cUxNZi14d3RwVTFtcFJwMlNTNEZlLUlmY0U4SndXSU42N184VnhzUy10X19seGQ0dXVrNjd0X3RSUlhhT2tqY2FGdHB6NnJ3NC0tQkxTLXhVWEdpX0ZGSTZ3OW1FZUwyZkhTWWNKX21pZFhlMms2YjBvZ1dpcUJtWnd5OC1tVHRCQWpaYjVZd3lsa0EtemE3VmNoQzhjakxBa1k?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMiugFBVV95cUxNc0RycW5DOC1VZENlSHdSNklLNmJoN1I1NTB2c3dOTElVUUV4RVBwVS1LMzcxdGNYcEppcjlUQzVyeWtlb1JxcV9BSW9CTnppM1VWNHV4R0RGVm03ck9uTHRTclZQWnhoSDVwSmJBU25rVDlZT1htMHRXSnEzbU40aFJHdjZtUmticTFqRERlbklfZDFTbVduNW5BRE9TM0V2VFh0MnB6a3V0aWVIeGxqQjR6RDBrWmVsdkE?oc=5" target="_blank" rel="noopener noreferrer">Limite do Pix à noite: BC cria trava de R$ 7 mil entre 20h e 6h a partir de março</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Metrovale Notícias</span>
+                    <span class="separador">•</span>
+                    <span class="data">Ter, 22 Dec 2026 12:44:59 GMT</span>
+                </div>
+                <p class="resumo">O Banco Central anunciou novas regras para o Pix, estabelecendo um limite de R$ 7 mil para transações noturnas entre 20h e 6h a partir do mês de março.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMiugFBVV95cUxNc0RycW5DOC1VZENlSHdSNklLNmJoN1I1NTB2c3dOTElVUUV4RVBwVS1LMzcxdGNYcEppcjlUQzVyeWtlb1JxcV9BSW9CTnppM1VWNHV4R0RGVm03ck9uTHRTclZQWnhoSDVwSmJBU25rVDlZT1htMHRXSnEzbU40aFJHdjZtUmticTFqRERlbklfZDFTbVduNW5BRE9TM0V2VFh0MnB6a3V0aWVIeGxqQjR6RDBrWmVsdkE?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMihwFBVV95cUxObjF3VzVvMVJIOWk3VTBOeXhXZW5SSXN0TzR6NVNzR0xOZTRMVmJ6YWgyc19hRlhMbXdkbm9PZ2ZEUFJrLXJQYUlWN2NCRG9ZQTdieFYxOVV2TGY5MTA3T0huT0tnRFk5Ykh1UWFhcmhCVXUzZktLaEIyNWhHM2JMQi00eHRKdWs?oc=5" target="_blank" rel="noopener noreferrer">Caixa exclui Mercado Pago e RecargaPay das loterias, incluindo Mega da Virada, e oficializa pagamento de prêmios via Pix</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">BitNotícias</span>
+                    <span class="separador">•</span>
+                    <span class="data">Ter, 22 Dec 2026 10:00:00 GMT</span>
+                </div>
+                <p class="resumo">A Caixa alterou as regras de pagamento para loterias e oficializou o uso do Pix, excluindo carteiras digitais específicas do processo. A medida impacta os fluxos de transações e recebimento de prêmios.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMihwFBVV95cUxObjF3VzVvMVJIOWk3VTBOeXhXZW5SSXN0TzR6NVNzR0xOZTRMVmJ6YWgyc19hRlhMbXdkbm9PZ2ZEUFJrLXJQYUlWN2NCRG9ZQTdieFYxOVV2TGY5MTA3T0huT0tnRFk5Ykh1UWFhcmhCVXUzZktLaEIyNWhHM2JMQi00eHRKdWs?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMidEFVX3lxTE9VbE5HaFdob21XeE1zV0k2a3liTVlVcmdNZTBhY0hPYU5iMUV3U1VhZzUyQ29uRnJVdzNxUUtlTDdvOFVpM0RrVzA3MVZsaDgtMFNPa25UYVZjYzdPYl94OWlNVnlGNmZ4NmtfX0l6SHA3WG5T?oc=5" target="_blank" rel="noopener noreferrer">Recorde do Pix chega a 331,3 milhões de transações em um dia</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">comunhao.com.br</span>
+                    <span class="separador">•</span>
+                    <span class="data">Ter, 22 Dec 2026 10:01:34 GMT</span>
+                </div>
+                <p class="resumo">O sistema de pagamentos instantâneos do Banco Central atingiu um novo marco histórico ao registrar mais de 331 milhões de transações em um único dia. O volume reforça a consolidação do Pix como principal meio de pagamento no país.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMidEFVX3lxTE9VbE5HaFdob21XeE1zV0k2a3liTVlVcmdNZTBhY0hPYU5iMUV3U1VhZzUyQ29uRnJVdzNxUUtlTDdvOFVpM0RrVzA3MVZsaDgtMFNPa25UYVZjYzdPYl94OWlNVnlGNmZ4NmtfX0l6SHA3WG5T?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMihgFBVV95cUxQakhBN0tlNjduaGZQcVdjby1ZSUwxS2JlanBSY3Y1XzlpLVcwVWotLW5kb2JqNmVhZTZuYWg5d3Y5TkpWc2RnNC03NWpTU1lUSzFrZmdNZldfMllsUG5lQ0tpblo4UklhRTN4dXk2N2drSTVSNFpGQzVGbnZFNWFRcm5mQVltQQ?oc=5" target="_blank" rel="noopener noreferrer">Cartão Amex já paga metrô de Buenos Aires por aproximação</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Let&#x27;s Money</span>
+                    <span class="separador">•</span>
+                    <span class="data">Ter, 22 Dec 2026 12:46:25 GMT</span>
+                </div>
+                <p class="resumo">A bandeira American Express passou a ser aceita para pagamentos por aproximação (contactless) no sistema de transporte metroviário de Buenos Aires. A novidade amplia os casos de uso de cartões em mobilidade urbana.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMihgFBVV95cUxQakhBN0tlNjduaGZQcVdjby1ZSUwxS2JlanBSY3Y1XzlpLVcwVWotLW5kb2JqNmVhZTZuYWg5d3Y5TkpWc2RnNC03NWpTU1lUSzFrZmdNZldfMllsUG5lQ0tpblo4UklhRTN4dXk2N2drSTVSNFpGQzVGbnZFNWFRcm5mQVltQQ?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMid0FVX3lxTE4tNHZYZTMzTTYyNV96WjN4cDFUd3ppekdZSUg1LWdnV2tTZ3Y4Wlk1eEVfRFE1VG1qRnJ5WkpWWHRMZGsyYzQ2N2tzcVJTSmV6YzhFZjNnWFk4Y29HVFRGRHc3YUJhVlgtVXphRF9yb2JoVWlXeTRz?oc=5" target="_blank" rel="noopener noreferrer">Reforma tributária não prevê taxação do Pix; cobrança é sobre faturamento</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">TradingView</span>
+                    <span class="separador">•</span>
+                    <span class="data">Seg, 21 Dec 2026 19:25:40 GMT</span>
+                </div>
+                <p class="resumo">Esclarecimentos sobre a reforma tributária indicam que o Pix não será taxado diretamente, incidindo a cobrança sobre o faturamento geral das empresas.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMid0FVX3lxTE4tNHZYZTMzTTYyNV96WjN4cDFUd3ppekdZSUg1LWdnV2tTZ3Y4Wlk1eEVfRFE1VG1qRnJ5WkpWWHRMZGsyYzQ2N2tzcVJTSmV6YzhFZjNnWFk4Y29HVFRGRHc3YUJhVlgtVXphRF9yb2JoVWlXeTRz?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMirAFBVV95cUxNMmJIRUdLYVloNDBGM050SmQ5V0cxX0hWQXhGTkdvdHpzWFg2X3g0em5xc1huTThLM2tNbFFLcGZlX1BWV3QwTHV6UUFJTW9BNU9xdGgyOHNYX0JmaE94SFc2SzNlbUJaOU5ybDRMZzVkSTdfdEVkR21rQzREc2EwRFhKNUdTOGpDRGJEaWFERlhhbjZ5MUR5eFVTQlZmeS1nV2J1RFlRNGFkdDZE?oc=5" target="_blank" rel="noopener noreferrer">Pix supera 331 milhões de transações em 24 horas no Brasil</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Primeira Página</span>
+                    <span class="separador">•</span>
+                    <span class="data">Seg, 21 Dec 2026 19:04:32 GMT</span>
+                </div>
+                <p class="resumo">O sistema de pagamentos instantâneos do Banco Central registrou um novo recorde de volume de transações processadas em um único dia.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMirAFBVV95cUxNMmJIRUdLYVloNDBGM050SmQ5V0cxX0hWQXhGTkdvdHpzWFg2X3g0em5xc1huTThLM2tNbFFLcGZlX1BWV3QwTHV6UUFJTW9BNU9xdGgyOHNYX0JmaE94SFc2SzNlbUJaOU5ybDRMZzVkSTdfdEVkR21rQzREc2EwRFhKNUdTOGpDRGJEaWFERlhhbjZ5MUR5eFVTQlZmeS1nV2J1RFlRNGFkdDZE?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMiqAFBVV95cUxNOUtmekFtb1RBUlNReDZJczctUnREdFd2cElOR3dlUHdUa3lIS2lwQWRJSUVjWW51dEZpYkdHeXdROUw2UjNDeEw0QlFtblVsbG1tZ2U2WHBhTF90WnJhVW5uX3IwbFBKT2daMzVCbU1aS0VNRm91TVdKZjFjVldJM0QwbGpPX3RuQkctVUVsako0M3FGUkhCSkxHVGJMVks4ZU5FSTZGYlU?oc=5" target="_blank" rel="noopener noreferrer">Pix bate recorde com 331,3 milhões de transferências em um dia</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Olhar Digital</span>
+                    <span class="separador">•</span>
+                    <span class="data">Seg, 21 Dec 2026 18:25:00 GMT</span>
+                </div>
+                <p class="resumo">O sistema de pagamentos instantâneos do Banco Central registrou um novo recorde histórico ao alcançar mais de 331 milhões de transações em um único dia.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMiqAFBVV95cUxNOUtmekFtb1RBUlNReDZJczctUnREdFd2cElOR3dlUHdUa3lIS2lwQWRJSUVjWW51dEZpYkdHeXdROUw2UjNDeEw0QlFtblVsbG1tZ2U2WHBhTF90WnJhVW5uX3IwbFBKT2daMzVCbU1aS0VNRm91TVdKZjFjVldJM0QwbGpPX3RuQkctVUVsako0M3FGUkhCSkxHVGJMVks4ZU5FSTZGYlU?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMivgFBVV95cUxOWUxydC1kVnZDNi11d0QxRzl0djE0V1hjZElDWnoweDVLdThXdHBncXIzZk5FRFZtb0dEUmV5U2ZFY1Q1TzZlZGlRT0NLN2FnR3h4MGNFMXBwb3NheXFWc3E4anJyeUZGY2p4OXRlRTdUODRUekIyMkhIZlFSeEpiYlBHX1E5akhGVzBRU3FVTTJrQTNjN2tmOUFKSFpuYjVyVmdqMnVSaEV3R0R5eURTRUJNdUtGY3pPXzVibWdB?oc=5" target="_blank" rel="noopener noreferrer">Pix bate recorde histórico e movimenta R$ 220,7 bilhões em apenas um dia</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Notícias do Cerrado</span>
+                    <span class="separador">•</span>
+                    <span class="data">Ter, 22 Dec 2026 02:24:00 GMT</span>
+                </div>
+                <p class="resumo">Além da quantidade expressiva de operações, o volume financeiro movimentado pelo Pix em um só dia alcançou a marca de R$ 220,7 bilhões.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMivgFBVV95cUxOWUxydC1kVnZDNi11d0QxRzl0djE0V1hjZElDWnoweDVLdThXdHBncXIzZk5FRFZtb0dEUmV5U2ZFY1Q1TzZlZGlRT0NLN2FnR3h4MGNFMXBwb3NheXFWc3E4anJyeUZGY2p4OXRlRTdUODRUekIyMkhIZlFSeEpiYlBHX1E5akhGVzBRU3FVTTJrQTNjN2tmOUFKSFpuYjVyVmdqMnVSaEV3R0R5eURTRUJNdUtGY3pPXzVibWdB?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMiswFBVV95cUxQVVlxSXZQV05udHJrcUhuNzIwNUN3UmZTcEJjY0lPVWthQWMzcnlWR3lpeGZpRmJ6dHNIS0VPT05LZ0w1V09oTVhJZWFVakZXdEctTmwzYWxjNzdLdnRBcXBlR3kyZm13UzI5OGZuOW40aWZnV014YVNBb1VEZnpLNlloTTZ0M1g4Q1Q3VS1ZM3hJNmZ4MWhVVTBtclZVUkRHTGhoWGZfc0pOX2NHUkFQck9vQQ?oc=5" target="_blank" rel="noopener noreferrer">Pix terá novas regras em 2027 e mudanças vão afetar milhões de brasileiros</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Site da Serra</span>
+                    <span class="separador">•</span>
+                    <span class="data">Ter, 22 Dec 2026 01:22:00 GMT</span>
+                </div>
+                <p class="resumo">O Banco Central anunciou novas regras para o Pix com implementação prevista para 2027, trazendo impactos significativos para os usuários do sistema. As mudanças visam aprimorar a segurança e a eficiência das transações instantâneas.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMiswFBVV95cUxQVVlxSXZQV05udHJrcUhuNzIwNUN3UmZTcEJjY0lPVWthQWMzcnlWR3lpeGZpRmJ6dHNIS0VPT05LZ0w1V09oTVhJZWFVakZXdEctTmwzYWxjNzdLdnRBcXBlR3kyZm13UzI5OGZuOW40aWZnV014YVNBb1VEZnpLNlloTTZ0M1g4Q1Q3VS1ZM3hJNmZ4MWhVVTBtclZVUkRHTGhoWGZfc0pOX2NHUkFQck9vQQ?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMiiwFBVV95cUxOYmFoUnFxOFR3bUxORjhjOGZlVTNnX2tCTmlNT3FIVWp0RFJoVVRTcWVKLUJKVnZUcWVKd2ZaeThJcnZuY2JjYmVJS3J1YkVlRE1raFZkOWJNVlFQT1NJN1VuaUNheEtYd25ITUFhUmtHcXpQb1NNczhDa2JvUXZ6R1RuOEJLa1hOS3FB?oc=5" target="_blank" rel="noopener noreferrer">Pix registra recorde diário com 331 milhões de transações</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Amazonas1</span>
+                    <span class="separador">•</span>
+                    <span class="data">Seg, 21 Dec 2026 18:15:00 GMT</span>
+                </div>
+                <p class="resumo">O sistema de pagamentos instantâneos do Banco Central alcançou uma nova marca histórica ao registrar mais de 331 milhões de transações em um único dia. O volume reflete a consolidação do Pix como principal meio de pagamento no país.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMiiwFBVV95cUxOYmFoUnFxOFR3bUxORjhjOGZlVTNnX2tCTmlNT3FIVWp0RFJoVVRTcWVKLUJKVnZUcWVKd2ZaeThJcnZuY2JjYmVJS3J1YkVlRE1raFZkOWJNVlFQT1NJN1VuaUNheEtYd25ITUFhUmtHcXpQb1NNczhDa2JvUXZ6R1RuOEJLa1hOS3FB?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+        </section>
+        
+
+        <section class="bloco-tema">
+            <div class="bloco-cabecalho">
+                <h2>Educação financeira</h2>
+            </div>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://g1.globo.com/economia/noticia/2026/12/18/recebeu-o-13o-salario-veja-como-organizar-as-dividas-e-as-despesas-de-inicio-de-ano.ghtml" target="_blank" rel="noopener noreferrer">Recebeu o 13º salário? Veja como organizar as dívidas e as despesas de início de ano</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">G1 Economia</span>
+                    <span class="separador">•</span>
+                    <span class="data">Sex, 18 Dec 2026 03:00:00 -0000</span>
+                </div>
+                <p class="resumo">A matéria orienta os consumidores sobre como utilizar o 13º salário para quitar dívidas e planejar os gastos do início do ano de forma sustentável.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://g1.globo.com/economia/noticia/2026/12/18/recebeu-o-13o-salario-veja-como-organizar-as-dividas-e-as-despesas-de-inicio-de-ano.ghtml" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+        </section>
+        
+
+        <section class="bloco-tema">
+            <div class="bloco-cabecalho">
+                <h2>Segurança</h2>
+            </div>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMixwFBVV95cUxQbUZicU5LODB4U3E3VlpGX0VRWFBUbXpiMzAySUtfYVZTZm5XM3pnTVlGS0twQl9IVEtocnd1cnplYWVDMHNSdmZnSXhXR185U0o1MzFXQlIzeUh1RmlIM2o5T1RaVzRrVFRzMUVnM3o4NmVsRWNndFlxSF9xM2ZDa0tfT3J4VFZBaFZxXzZkTkxuUUdsdkE5eG1FRUkzYkJBRlp1cHlrYi11b1ZIQTkzUGIzeFJ3ZXp1UG9JeUgyalZ0cUZ6cGtr0gHWAUFVX3lxTE9zR210aXZtbk1CYnFpQzZ2aFg3ckJjYnE2bWZLSGFRLXRMRW9uZ20wUXR0V1Z5QksxSWlkRHZseGlvSWZIc1Q2Yk1mTTZma2sxb1c3Zmp3cm1EN2liSl9MaHBVa3lwbnlnaktzUk9UVi1mZWRJeEFLVWY0b1pTNzFkVTN1WGZISDEzLVBnVVhtVVA4aWJLYlpoTkxmSVQ1d0dwNnVwcGVWa0NOaE1vQWE4VnRSRXk3akdsWEVXUFlVUTlpbXjNQXJJZFFSbWpyX0NBc3RraVE?oc=5" target="_blank" rel="noopener noreferrer">Quem pode suspender o Pix da instituição em plena madrugada?</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">O GLOBO</span>
+                    <span class="separador">•</span>
+                    <span class="data">Ter, 22 Dec 2026 14:36:19 GMT</span>
+                </div>
+                <p class="resumo">Análise sobre os mecanismos de segurança e os critérios adotados para a suspensão de transações via Pix em horários de maior vulnerabilidade a fraudes.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMixwFBVV95cUxQbUZicU5LODB4U3E3VlpGX0VRWFBUbXpiMzAySUtfYVZTZm5XM3pnTVlGS0twQl9IVEtocnd1cnplYWVDMHNSdmZnSXhXR185U0o1MzFXQlIzeUh1RmlIM2o5T1RaVzRrVFRzMUVnM3o4NmVsRWNndFlxSF9xM2ZDa0tfT3J4VFZBaFZxXzZkTkxuUUdsdkE5eG1FRUkzYkJBRlp1cHlrYi11b1ZIQTkzUGIzeFJ3ZXp1UG9JeUgyalZ0cUZ6cGtr0gHWAUFVX3lxTE9zR210aXZtbk1CYnFpQzZ2aFg3ckJjYnE2bWZLSGFRLXRMRW9uZ20wUXR0V1Z5QksxSWlkRHZseGlvSWZIc1Q2Yk1mTTZma2sxb1c3Zmp3cm1EN2liSl9MaHBVa3lwbnlnaktzUk9UVi1mZWRJeEFLVWY0b1pTNzFkVTN1WGZISDEzLVBnVVhtVVA4aWJLYlpoTkxmSVQ1d0dwNnVwcGVWa0NOaE1vQWE4VnRSRXk3akdsWEVXUFlVUTlpbXjNQXJJZFFSbWpyX0NBc3RraVE?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMi5wFBVV95cUxPOTZ3dlppX3NSenRFS2FyVlREejM0RmdjVkJGVzJnVVhfaVFIWHlJNkc5eWV3WDlVV1piSkZxY2NrRjFYXzQ5QWpvRm9VWXo5Zjd3MkVaOERudzJSZHByT2Zmck1tT0FKT3YtYWp1ZzdzUlZSU1VTckhjQ3pQOUJQMU1oNHVmNmJQNmVtMk5xWFFVdlpzeklGOUVVX3h0cW5HRm45WkMzS0ZXTFZMTnhmWjZOQWRVU1ZCeURKZzNSbDlYSkZ4N2Y5eWxCendYSUt4U2pwUndvUy1uOUw0cVQ0OGFaWDJ5cVnSAfYBQVVfeXFMUE1UeG5kbUJJOTd4d01UUzg2dHhKQm02UTE5R2gya0NrVmF2YjFFejhpNkJTRUZkakFOQXJMYzd1RnZnbUNHSGp2V0ZPeVJod2h0WGF5QUdROC1hMEhMWERxY3lwS2JvQWdkdWg4X0s0LUktSUducW1ybF9PalJ5Rjh2V19ZODNuWVViemxZb21zVklKZ3gzZWpVUmRfdFJiNGp1SkE0MTZKXzdsRnlueHNkX3dSQ2RUQV9MQTVIWWhQcGJEUHh3MXl5Ui1OZW54X1QwM1E3RG9OdUgzdzJWcThXakxrSTF3bXd6R1l3UDdNcDlYYXpn?oc=5" target="_blank" rel="noopener noreferrer">Salão de beleza recebeu 16 comprovantes falsos de pix que passam de R$ 8.500</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">G1</span>
+                    <span class="separador">•</span>
+                    <span class="data">Ter, 22 Dec 2026 14:12:11 GMT</span>
+                </div>
+                <p class="resumo">Estabelecimento comercial foi vítima de golpe com o uso de comprovantes falsos de transações via Pix, acumulando prejuízos expressivos.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMi5wFBVV95cUxPOTZ3dlppX3NSenRFS2FyVlREejM0RmdjVkJGVzJnVVhfaVFIWHlJNkc5eWV3WDlVV1piSkZxY2NrRjFYXzQ5QWpvRm9VWXo5Zjd3MkVaOERudzJSZHByT2Zmck1tT0FKT3YtYWp1ZzdzUlZSU1VTckhjQ3pQOUJQMU1oNHVmNmJQNmVtMk5xWFFVdlpzeklGOUVVX3h0cW5HRm45WkMzS0ZXTFZMTnhmWjZOQWRVU1ZCeURKZzNSbDlYSkZ4N2Y5eWxCendYSUt4U2pwUndvUy1uOUw0cVQ0OGFaWDJ5cVnSAfYBQVVfeXFMUE1UeG5kbUJJOTd4d01UUzg2dHhKQm02UTE5R2gya0NrVmF2YjFFejhpNkJTRUZkakFOQXJMYzd1RnZnbUNHSGp2V0ZPeVJod2h0WGF5QUdROC1hMEhMWERxY3lwS2JvQWdkdWg4X0s0LUktSUducW1ybF9PalJ5Rjh2V19ZODNuWVViemxZb21zVklKZ3gzZWpVUmRfdFJiNGp1SkE0MTZKXzdsRnlueHNkX3dSQ2RUQV9MQTVIWWhQcGJEUHh3MXl5Ui1OZW54X1QwM1E3RG9OdUgzdzJWcThXakxrSTF3bXd6R1l3UDdNcDlYYXpn?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMiwgFBVV95cUxOUmNKYjJrSHZ4UmFaUVJ1X2ZaSi1tcXFFazJSTFo2Vkg4OFB6Q1ZrNVZJdHlyMWtCSFF5TGtSdkF3ejNHd0tyTDdiWkhmUzBRWWU2YnVucGNaWnc0ajFOTko3b1NmWHNrUVZQTTJvc3hlLWY2UGZ6VW00Mi1tLTM3NWU1NzlQMVpaS0VLVmRreGEwZVRfVlVYZDRzQmo0dmhQMnJ1VnhLN0I5dmxzQmdjaERrQWdHLTI5WmV2Q0VBODBxdw?oc=5" target="_blank" rel="noopener noreferrer">Lojas falsas, Pix e boletos: levantamento aponta principais golpes no fim de ano</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">CNN Brasil</span>
+                    <span class="separador">•</span>
+                    <span class="data">Seg, 21 Dec 2026 16:45:59 GMT</span>
+                </div>
+                <p class="resumo">Pesquisa destaca as principais fraudes utilizadas por criminosos contra consumidores durante o período de festas, envolvendo meios digitais de pagamento.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMiwgFBVV95cUxOUmNKYjJrSHZ4UmFaUVJ1X2ZaSi1tcXFFazJSTFo2Vkg4OFB6Q1ZrNVZJdHlyMWtCSFF5TGtSdkF3ejNHd0tyTDdiWkhmUzBRWWU2YnVucGNaWnc0ajFOTko3b1NmWHNrUVZQTTJvc3hlLWY2UGZ6VW00Mi1tLTM3NWU1NzlQMVpaS0VLVmRreGEwZVRfVlVYZDRzQmo0dmhQMnJ1VnhLN0I5dmxzQmdjaERrQWdHLTI5WmV2Q0VBODBxdw?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMiswFBVV95cUxNV19KV0hMNGZpTTloem9KR0t5Wk5UeFJKUWhVT3BrdmtmT1RxejlSbUgtQlhXN0NBanpDM3JtLVd1TkFsZjN5OXh3akpZaUNWa09TVzdNWWZiMUhTS2pKeWc1enNBcGNmTXdacUs5UWh0dlEwRW5iS1hERkZKZWtZV29XbE54VWFyekp0ZXdZTVVSbXY2ME1IQlU1c3FHRVJodlhjOS1WcS1fSUhOenVaeG9QOA?oc=5" target="_blank" rel="noopener noreferrer">Golpes com Pix e boletos crescem no fim do ano, aponta estudo</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Canaã Notícias</span>
+                    <span class="separador">•</span>
+                    <span class="data">Ter, 22 Dec 2026 16:00:00 GMT</span>
+                </div>
+                <p class="resumo">Estudo aponta o crescimento de fraudes e golpes envolvendo meios de pagamento eletrônico e boletos durante o período de festas de fim de ano.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMiswFBVV95cUxNV19KV0hMNGZpTTloem9KR0t5Wk5UeFJKUWhVT3BrdmtmT1RxejlSbUgtQlhXN0NBanpDM3JtLVd1TkFsZjN5OXh3akpZaUNWa09TVzdNWWZiMUhTS2pKeWc1enNBcGNmTXdacUs5UWh0dlEwRW5iS1hERkZKZWtZV29XbE54VWFyekp0ZXdZTVVSbXY2ME1IQlU1c3FHRVJodlhjOS1WcS1fSUhOenVaeG9QOA?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMiqwJBVV95cUxNT0h1X3JXTWotU1ZVdkJkV2tfUEtuYUhiazY1QXp3RTZpTE5Fb3lyR3RRYmstUHdBZE5HcTd1WF95c2ZOcDBuenJwRXJlbW4xM21kYXNHbkV1RFd3N0ZCRG04MzBmMVNlNm1XSXA3M3FNWG1fNElEVzR3dGNqN3oxNmJSQjdZQi1vb0FFUFdlOGtZaGFjYnBmMW10MjVFWThYUEhkbVhJQm1obUVvak1qeFJQWTB6RHJzY0pfLXFqSDFpbmw4U2dWQk1INlRpamt3LUtYQnQxMWZsdnvKaXV3bS0xQ1RKcklRN1labGh6T2w1UjMzanBzY3JQa1NvRmttdWxIY2dIVEhoSU5Jc1prNHBadUdxdGdjQ3NWYmhsNGJQYzY0SURicXdpQQ?oc=5" target="_blank" rel="noopener noreferrer">Família cai no golpe do falso parente, faz um Pix às vésperas do Natal e descobre que o Banco Central criou um mecanismo para tentar recuperar o dinheiro</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">O Antagonista</span>
+                    <span class="separador">•</span>
+                    <span class="data">Ter, 22 Dec 2026 02:43:00 GMT</span>
+                </div>
+                <p class="resumo">Casos de fraudes envolvendo transações via Pix destacam a importância de mecanismos de segurança regulatórios do Banco Central. A reportagem aborda os procedimentos voltados à tentativa de recuperação de valores em casos de golpes.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMiqwJBVV95cUxNT0h1X3JXTWotU1ZVdkJkV2tfUEtuYUhiazY1QXp3RTZpTE5Fb3lyR3RRYmstUHdBZE5HcTd1WF95c2ZOcDBuenJwRXJlbW4xM21kYXNHbkV1RFd3N0ZCRG04MzBmMVNlNm1XSXA3M3FNWG1fNElEVzR3dGNqN3oxNmJSQjdZQi1vb0FFUFdlOGtZaGFjYnBmMW10MjVFWThYUEhkbVhJQm1obUVvak1qeFJQWTB6RHJzY0pfLXFqSDFpbmw4U2dWQk1INlRpamt3LUtYQnQxMWZsdnvKaXV3bS0xQ1RKcklRN1labGh6T2w1UjMzanBzY3JQa1NvRmttdWxIY2dIVEhoSU5Jc1prNHBadUdxdGdjQ3NWYmhsNGJQYzY0SURicXdpQQ?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+        </section>
+        </main>
+
+            <footer class="rodape-pagina">Monitoramento automatizado de imprensa • Abecs</footer>
+        </div>
+    </div>
+</body>
+</html>
