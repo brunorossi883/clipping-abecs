@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clipping Executivo — Abecs</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f4f7f5;
+            color: #575756;
+            margin: 0;
+            padding: 28px 16px;
+            line-height: 1.65;
+        }
+        .layout-geral {
+            max-width: 1180px;
+            margin: 0 auto;
+            display: flex;
+            gap: 24px;
+            align-items: flex-start;
+        }
+        .sidebar {
+            width: 280px;
+            flex-shrink: 0;
+            position: sticky;
+            top: 24px;
+            max-height: calc(100vh - 48px);
+            overflow-y: auto;
+            background-color: #ffffff;
+            border: 1px solid #dfe6e2;
+            border-top: 4px solid #225334;
+            border-radius: 10px;
+            padding: 18px;
+        }
+        .sidebar-titulo {
+            margin: 0 0 12px 0;
+            font-size: 15px;
+            font-weight: 700;
+            color: #225334;
+            border-bottom: 1px solid #dfe6e2;
+            padding-bottom: 8px;
+        }
+        .grupo-ano > summary,
+        .grupo-mes > summary,
+        .grupo-dia > summary {
+            cursor: pointer;
+            list-style: none;
+            user-select: none;
+        }
+        .rotulo-ano {
+            font-weight: 700;
+            font-size: 14px;
+            color: #225334;
+            padding: 6px 4px;
+        }
+        .conteudo-ano {
+            padding-left: 10px;
+            border-left: 2px solid #dfe6e2;
+            margin-bottom: 8px;
+        }
+        .rotulo-mes {
+            font-weight: 700;
+            font-size: 13px;
+            color: #047c46;
+            padding: 5px 4px;
+        }
+        .conteudo-mes {
+            padding-left: 10px;
+            margin-bottom: 6px;
+        }
+        .rotulo-dia {
+            font-weight: 600;
+            font-size: 12.5px;
+            color: #575756;
+            padding: 4px 2px;
+        }
+        .lista-edicoes {
+            padding-left: 10px;
+            margin: 4px 0 8px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .link-edicao {
+            font-size: 12px;
+            color: #575756;
+            text-decoration: none;
+            padding: 4px 8px;
+            border-radius: 5px;
+            background-color: #f8faf9;
+        }
+        .link-edicao:hover,
+        .link-edicao.ativo {
+            background-color: #ffde0c;
+            color: #225334;
+            font-weight: 700;
+        }
+        .qtd-mini {
+            opacity: 0.8;
+        }
+        .conteudo-principal {
+            flex: 1;
+            min-width: 0;
+        }
+        .cabecalho {
+            background-color: #ffffff;
+            border: 1px solid #dfe6e2;
+            border-top: 5px solid #047c46;
+            border-radius: 10px;
+            padding: 24px 28px;
+            margin-bottom: 18px;
+        }
+        .barra-logo {
+            margin-bottom: 14px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #ffde0c;
+        }
+        .cabecalho h1 {
+            margin: 0 0 6px 0;
+            font-size: 21px;
+            font-weight: 700;
+            line-height: 1.35;
+            color: #225334;
+        }
+        .subtitulo {
+            margin: 0;
+            font-size: 13px;
+            color: #575756;
+        }
+        .aviso-topo {
+            font-size: 12.5px;
+            background-color: #ffffff;
+            border: 1px solid #dfe6e2;
+            border-left: 4px solid #9c9b52;
+            border-radius: 8px;
+            padding: 10px 16px;
+            margin-bottom: 24px;
+        }
+        .aviso-topo a {
+            color: #047c46;
+            font-weight: 700;
+            text-decoration: none;
+        }
+        .bloco-tema {
+            margin-bottom: 32px;
+        }
+        .bloco-cabecalho {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 2px solid #047c46;
+            padding-bottom: 8px;
+            margin-bottom: 18px;
+        }
+        .bloco-cabecalho h2 {
+            margin: 0;
+            font-size: 18px;
+            color: #225334;
+        }
+        .card {
+            background-color: #ffffff;
+            border: 1px solid #dfe6e2;
+            border-left: 5px solid #047c46;
+            border-radius: 8px;
+            padding: 20px 24px;
+            margin-bottom: 18px;
+        }
+        .manchete {
+            margin: 0 0 8px 0;
+            font-size: 17px;
+            font-weight: 700;
+            line-height: 1.42;
+        }
+        .manchete a {
+            color: #225334;
+            text-decoration: none;
+        }
+        .meta-linha {
+            font-size: 12.5px;
+            color: #575756;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+        .veiculo {
+            font-weight: 700;
+            color: #047c46;
+        }
+        .separador {
+            color: #9c9b52;
+            margin: 0 6px;
+        }
+        .resumo {
+            margin: 0 0 14px 0;
+            font-size: 14px;
+            line-height: 1.68;
+            color: #575756;
+        }
+        .card-rodape {
+            padding-top: 10px;
+            border-top: 1px solid #dfe6e2;
+        }
+        .link-materia {
+            font-size: 13px;
+            font-weight: 700;
+            color: #047c46;
+            text-decoration: none;
+        }
+        .vazio {
+            background-color: #ffffff;
+            border: 1px solid #dfe6e2;
+            border-radius: 8px;
+            padding: 28px;
+            text-align: center;
+            color: #575756;
+        }
+        .rodape-pagina {
+            margin-top: 28px;
+            padding-top: 14px;
+            border-top: 1px solid #dfe6e2;
+            text-align: center;
+            font-size: 12px;
+            color: #575756;
+        }
+        @media (max-width: 900px) {
+            .layout-geral {
+                flex-direction: column;
+            }
+            .sidebar {
+                position: static;
+                max-height: none;
+                overflow-y: visible;
+                width: 100%;
+                box-sizing: border-box;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="layout-geral">
+        <aside class="sidebar">
+            <h2 class="sidebar-titulo">Histórico de Edições</h2>
+            
+        <details class="grupo-ano" open>
+            <summary class="rotulo-ano">2026</summary>
+            <div class="conteudo-ano">
+                
+            <details class="grupo-mes" open>
+                <summary class="rotulo-mes">12 - Dezembro</summary>
+                <div class="conteudo-mes">
+                    
+                <details class="grupo-dia" open>
+                    <summary class="rotulo-dia">28/12/2026</summary>
+                    <div class="lista-edicoes">
+                        <a class="link-edicao" href="index.html">Atual 13:05 <span class="qtd-mini">(33)</span></a><a class="link-edicao ativo" href="clipping_2026-12-28_13-05.html">Edição 13:05 <span class="qtd-mini">(33)</span></a>
+                    </div>
+                </details>
+                
+                <details class="grupo-dia" open>
+                    <summary class="rotulo-dia">22/12/2026</summary>
+                    <div class="lista-edicoes">
+                        <a class="link-edicao" href="clipping_2026-12-22_13-31.html">Edição 13:31 <span class="qtd-mini">(53)</span></a>
+                    </div>
+                </details>
+                
+                <details class="grupo-dia" open>
+                    <summary class="rotulo-dia">21/12/2026</summary>
+                    <div class="lista-edicoes">
+                        <a class="link-edicao" href="clipping_2026-12-21_14-49.html">Edição 14:49 <span class="qtd-mini">(0)</span></a><a class="link-edicao" href="clipping_2026-12-21_07-55.html">Edição 07:55 <span class="qtd-mini">(0)</span></a>
+                    </div>
+                </details>
+                
+                <details class="grupo-dia" open>
+                    <summary class="rotulo-dia">19/12/2026</summary>
+                    <div class="lista-edicoes">
+                        <a class="link-edicao" href="clipping_2026-12-19_21-26.html">Edição 21:26 <span class="qtd-mini">(27)</span></a>
+                    </div>
+                </details>
+                
+                <details class="grupo-dia" open>
+                    <summary class="rotulo-dia">18/12/2026</summary>
+                    <div class="lista-edicoes">
+                        <a class="link-edicao" href="clipping_2026-12-18_19-02.html">Edição 19:02 <span class="qtd-mini">(42)</span></a><a class="link-edicao" href="clipping_2026-12-18_13-38.html">Edição 13:38 <span class="qtd-mini">(54)</span></a>
+                    </div>
+                </details>
+                
+                <details class="grupo-dia" open>
+                    <summary class="rotulo-dia">17/12/2026</summary>
+                    <div class="lista-edicoes">
+                        <a class="link-edicao" href="clipping_2026-12-17_19-04.html">Edição 19:04 <span class="qtd-mini">(64)</span></a>
+                    </div>
+                </details>
+                
+                <details class="grupo-dia" open>
+                    <summary class="rotulo-dia">14/12/2026</summary>
+                    <div class="lista-edicoes">
+                        <a class="link-edicao" href="clipping_2026-12-14_13-13.html">Edição 13:13 <span class="qtd-mini">(47)</span></a>
+                    </div>
+                </details>
+                
+                <details class="grupo-dia" open>
+                    <summary class="rotulo-dia">11/12/2026</summary>
+                    <div class="lista-edicoes">
+                        <a class="link-edicao" href="clipping_2026-12-11_19-01.html">Edição 19:01 <span class="qtd-mini">(22)</span></a><a class="link-edicao" href="clipping_2026-12-11_16-34.html">Edição 16:34 <span class="qtd-mini">(26)</span></a><a class="link-edicao" href="clipping_2026-12-11_01-20.html">Edição 01:20 <span class="qtd-mini">(20)</span></a>
+                    </div>
+                </details>
+                
+                <details class="grupo-dia" open>
+                    <summary class="rotulo-dia">10/12/2026</summary>
+                    <div class="lista-edicoes">
+                        <a class="link-edicao" href="clipping_2026-12-10_13-08.html">Edição 13:08 <span class="qtd-mini">(34)</span></a>
+                    </div>
+                </details>
+                
+                <details class="grupo-dia" open>
+                    <summary class="rotulo-dia">08/12/2026</summary>
+                    <div class="lista-edicoes">
+                        <a class="link-edicao" href="clipping_2026-12-08_19-01.html">Edição 19:01 <span class="qtd-mini">(14)</span></a><a class="link-edicao" href="clipping_2026-12-08_15-08.html">Edição 15:08 <span class="qtd-mini">(12)</span></a><a class="link-edicao" href="clipping_2026-12-08_14-52.html">Edição 14:52 <span class="qtd-mini">(21)</span></a><a class="link-edicao" href="clipping_2026-12-08_13-08.html">Edição 13:08 <span class="qtd-mini">(32)</span></a>
+                    </div>
+                </details>
+                
+                <details class="grupo-dia" open>
+                    <summary class="rotulo-dia">07/12/2026</summary>
+                    <div class="lista-edicoes">
+                        <a class="link-edicao" href="clipping_2026-12-07_19-03.html">Edição 19:03 <span class="qtd-mini">(37)</span></a><a class="link-edicao" href="clipping_2026-12-07_13-13.html">Edição 13:13 <span class="qtd-mini">(38)</span></a>
+                    </div>
+                </details>
+                
+                <details class="grupo-dia" open>
+                    <summary class="rotulo-dia">04/12/2026</summary>
+                    <div class="lista-edicoes">
+                        <a class="link-edicao" href="clipping_2026-12-04_19-02.html">Edição 19:02 <span class="qtd-mini">(2)</span></a><a class="link-edicao" href="clipping_2026-12-04_17-17.html">Edição 17:17 <span class="qtd-mini">(37)</span></a><a class="link-edicao" href="clipping_2026-12-04_17-14.html">Edição 17:14 <span class="qtd-mini">(33)</span></a>
+                    </div>
+                </details>
+                
+                <details class="grupo-dia" open>
+                    <summary class="rotulo-dia">02/12/2026</summary>
+                    <div class="lista-edicoes">
+                        <a class="link-edicao" href="clipping_2026-12-02_17-07.html">Edição 17:07 <span class="qtd-mini">(4)</span></a><a class="link-edicao" href="clipping_2026-12-02_15-25.html">Edição 15:25 <span class="qtd-mini">(63)</span></a>
+                    </div>
+                </details>
+                
+                <details class="grupo-dia" open>
+                    <summary class="rotulo-dia">01/12/2026</summary>
+                    <div class="lista-edicoes">
+                        <a class="link-edicao" href="clipping_2026-12-01_09-11.html">Edição 09:11 <span class="qtd-mini">(26)</span></a>
+                    </div>
+                </details>
+                
+                </div>
+            </details>
+            
+            <details class="grupo-mes" open>
+                <summary class="rotulo-mes">11 - Novembro</summary>
+                <div class="conteudo-mes">
+                    
+                <details class="grupo-dia" open>
+                    <summary class="rotulo-dia">30/11/2026</summary>
+                    <div class="lista-edicoes">
+                        <a class="link-edicao" href="clipping_2026-11-30_16-59.html">Edição 16:59 <span class="qtd-mini">(7)</span></a><a class="link-edicao" href="clipping_2026-11-30_16-16.html">Edição 16:16 <span class="qtd-mini">(6)</span></a><a class="link-edicao" href="clipping_2026-11-30_15-44.html">Edição 15:44 <span class="qtd-mini">(7)</span></a><a class="link-edicao" href="clipping_2026-11-30_15-28.html">Edição 15:28 <span class="qtd-mini">(21)</span></a><a class="link-edicao" href="clipping_2026-11-30_15-05.html">Edição 15:05 <span class="qtd-mini">(80)</span></a><a class="link-edicao" href="clipping_2026-11-30_14-40.html">Edição 14:40 <span class="qtd-mini">(2)</span></a><a class="link-edicao" href="clipping_2026-11-30_13-15.html">Edição 13:15 <span class="qtd-mini">(10)</span></a><a class="link-edicao" href="clipping_2026-11-30_11-13.html">Edição 11:13 <span class="qtd-mini">(40)</span></a>
+                    </div>
+                </details>
+                
+                </div>
+            </details>
+            
+            </div>
+        </details>
+        
+        </aside>
+
+        <div class="conteudo-principal">
+            <header class="cabecalho">
+                <div class="barra-logo"><img src="assets/logo_abecs.png" alt="Logo Abecs" style="height: 42px; width: auto; display: block;" /></div>
+                <h1>Clipping Abecs</h1>
+                <p class="subtitulo">Gerado em 28/12/2026 às 13:05</p>
+            </header>
+
+            <div class="aviso-topo"><a href="index.html">Ir para a edição mais recente</a></div>
+
+            <main>
+        <section class="bloco-tema">
+            <div class="bloco-cabecalho">
+                <h2>Meios de pagamento</h2>
+            </div>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMi6AFBVV95cUxOcUd1bmEwTkRnYTlpYURHV3VTV0tXcVhpSlA2UTVObmIySFZGdldRV3JIUDlUMV9HZFV2YVlBcFNQcV9pX0VuY1lfYWNCRGQwS1VQM0tKbXZvdDlZLWpKWHZnVTN0a3JrNXIwNno1ZTlPdUxpRXFPT3dJYW1LSmFUejE2VUJyZExLbFkxaWtHNnhMaENJTWdpYktUWVpodW9jYWNySmlKa2xlVFI0WFBqZG5qVGJGUXl5SFh3WUFWOHA2VEpURzMwUmJ4NTdwQ0V2YXU2dWJ0N2ViTzdYazg1SzI3TWVBa1J4?oc=5" target="_blank" rel="noopener noreferrer">Juro médio do rotativo do cartão de crédito sobe a 452,4% ao ano em novembro, mostra BC</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">UOL Economia</span>
+                    <span class="separador">•</span>
+                    <span class="data">Seg, 28 Dec 2026 14:19:00 GMT</span>
+                </div>
+                <p class="resumo">Dados divulgados pelo Banco Central mostram que a taxa de juros do rotativo do cartão de crédito subiu para 452,4% ao ano em novembro. A alta impacta diretamente o custo do crédito para os usuários de cartões.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMi6AFBVV95cUxOcUd1bmEwTkRnYTlpYURHV3VTV0tXcVhpSlA2UTVObmIySFZGdldRV3JIUDlUMV9HZFV2YVlBcFNQcV9pX0VuY1lfYWNCRGQwS1VQM0tKbXZvdDlZLWpKWHZnVTN0a3JrNXIwNno1ZTlPdUxpRXFPT3dJYW1LSmFUejE2VUJyZExLbFkxaWtHNnhMaENJTWdpYktUWVpodW9jYWNySmlKa2xlVFI0WFBqZG5qVGJGUXl5SFh3WUFWOHA2VEpURzMwUmJ4NTdwQ0V2YXU2dWJ0N2ViTzdYazg1SzI3TWVBa1J4?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMiwgFBVV95cUxQaTVVWl9jcElnVWt4WHBsSl84ZUYzOU9hUWZvdlB6TU9iaXhINUZfSlo3NkpqSFFNaWp3VFdmVEZoejFqNTlibzE3SXlQdWlMQ0xYT2xyWWZ1T2JZSkN2NXhxcU00bTlLdmI3VjdzWTA2Mkc0WDVDTF9jTWRXeTg2ZnBZTzdycGYzSFZTWFVQOTJPOGVxTU5uM3dCdnlST0YtaWY2S1lJbndRaVFvUGg0RVhocHktUFdzTU9FMkxKckxwZw?oc=5" target="_blank" rel="noopener noreferrer">Clientes do Banestes relatam falhas no Pix mesmo após banco anunciar normalização</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Folha Vitória</span>
+                    <span class="separador">•</span>
+                    <span class="data">Seg, 28 Dec 2026 13:48:24 GMT</span>
+                </div>
+                <p class="resumo">Usuários do Banestes continuam enfrentando instabilidades e falhas ao tentar realizar transações via Pix, apesar do comunicado oficial do banco sobre a normalização dos serviços.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMiwgFBVV95cUxQaTVVWl9jcElnVWt4WHBsSl84ZUYzOU9hUWZvdlB6TU9iaXhINUZfSlo3NkpqSFFNaWp3VFdmVEZoejFqNTlibzE3SXlQdWlMQ0xYT2xyWWZ1T2JZSkN2NXhxcU00bTlLdmI3VjdzWTA2Mkc0WDVDTF9jTWRXeTg2ZnBZTzdycGYzSFZTWFVQOTJPOGVxTU5uM3dCdnlST0YtaWY2S1lJbndRaVFvUGg0RVhocHktUFdzTU9FMkxKckxwZw?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMi6wFBVV95cUxNU29RdFNwb2VkSUFCV0dGQWNuY0h5OEtkckVMSGgxZE1XNVJ1ZTBkZjVaWld0RXM2bkhxd2ItajhHR1B4WVJMb0JSQTVSQWNDQ1JYOVgzWVdhXzg4M2dsUUhkaDVvUnNnMDB5bGJrYkNhRk11Z2h0bGhWdThERTBhVTB2Nno4U0hQVy0xdGtHWGJSRzFmblVxV1FwWnJJT0lKZnJ0MGZHV3phOWtFdXR2Ul85XzBGYlVJQ0xNRXdkbWpKX2xxLWwxVnV2M1ZGTkZhbzRvSThfWnU5cWxjU3MwdndzRl9ROV95WXU40gH6AUFVX3lxTE5WLUpmVGNXaTdVWGhZMU91enNGbDAtdE5OSm13NmlXR0hjMVF1MXJUUl9KckEzN3JheWRwY1huSXU1YVVhUDdKY3ZkNzNLZHo2QW44b1A2Y0xEQ29BZHRiRTdjVUY5WEVnRWxsTTdId1ZUZnpVV2FlRkpkOTJLb2JpZFgyaXF1TDh4aHczRzhfTTQ3S2Y2Qmg1bENSeV8tdEE2RzE0RGhzVF9GYmRNanFUZ0otLU1KdkoxcnhpWkFpNmNoWFpHLUgweXQwUk5lRFlzMHRSYVhnQ05PdzhQWE5YRXZocTkzMC1nb19hODdvVWJWUDlYTl9iMmc?oc=5" target="_blank" rel="noopener noreferrer">Pix do Banestes continua fora do ar e banco diz que não há previsão para retorno do serviço</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">G1</span>
+                    <span class="separador">•</span>
+                    <span class="data">Sáb, 26 Dec 2026 18:40:39 GMT</span>
+                </div>
+                <p class="resumo">O sistema de pagamentos instantâneos Pix permaneceu indisponível no Banestes, com a instituição financeira informando que ainda não havia prazo definido para a retomada completa da operação.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMi6wFBVV95cUxNU29RdFNwb2VkSUFCV0dGQWNuY0h5OEtkckVMSGgxZE1XNVJ1ZTBkZjVaWld0RXM2bkhxd2ItajhHR1B4WVJMb0JSQTVSQWNDQ1JYOVgzWVdhXzg4M2dsUUhkaDVvUnNnMDB5bGJrYkNhRk11Z2h0bGhWdThERTBhVTB2Nno4U0hQVy0xdGtHWGJSRzFmblVxV1FwWnJJT0lKZnJ0MGZHV3phOWtFdXR2Ul85XzBGYlVJQ0xNRXdkbWpKX2xxLWwxVnV2M1ZGTkZhbzRvSThfWnU5cWxjU3MwdndzRl9ROV95WXU40gH6AUFVX3lxTE5WLUpmVGNXaTdVWGhZMU91enNGbDAtdE5OSm13NmlXR0hjMVF1MXJUUl9KckEzN3JheWRwY1huSXU1YVVhUDdKY3ZkNzNLZHo2QW44b1A2Y0xEQ29BZHRiRTdjVUY5WEVnRWxsTTdId1ZUZnpVV2FlRkpkOTJLb2JpZFgyaXF1TDh4aHczRzhfTTQ3S2Y2Qmg1bENSeV8tdEE2RzE0RGhzVF9GYmRNanFUZ0otLU1KdkoxcnhpWkFpNmNoWFpHLUgweXQwUk5lRFlzMHRSYVhnQ05PdzhQWE5YRXZocTkzMC1nb19hODdvVWJWUDlYTl9iMmc?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMipgFBVV95cUxQQ1o0d25UVTV3MUtkckIyNDhFMGZPUVNaZDlkdEE3ZUttSy0wV3dvVVpVWVNTbFhNQ2czUjhXNWkxYUdtWHI2N0NqT2xnSmRrWW9PQ0ZLaG5SY1FUNjFuMTN2bUlSRi1JUHhCeE5GczcxYjNkZWEyODRUMmdsT0FvbS1EaUNYZ2xLSDVjWHJwNFVQWTFQVzd3bUROLXJVMjJtd3gxSzRR?oc=5" target="_blank" rel="noopener noreferrer">Banestes normaliza Pix e restabelece limites de transferência</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Folha Vitória</span>
+                    <span class="separador">•</span>
+                    <span class="data">Dom, 27 Dec 2026 18:15:01 GMT</span>
+                </div>
+                <p class="resumo">O Banestes normalizou a operação de seu sistema de pagamentos instantâneos e restabeleceu os limites normais para transferências via Pix.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMipgFBVV95cUxQQ1o0d25UVTV3MUtkckIyNDhFMGZPUVNaZDlkdEE3ZUttSy0wV3dvVVpVWVNTbFhNQ2czUjhXNWkxYUdtWHI2N0NqT2xnSmRrWW9PQ0ZLaG5SY1FUNjFuMTN2bUlSRi1JUHhCeE5GczcxYjNkZWEyODRUMmdsT0FvbS1EaUNYZ2xLSDVjWHJwNFVQWTFQVzd3bUROLXJVMjJtd3gxSzRR?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMiRkFVX3lxTFBTaWVrQ0tXQmxwbzYzcHhZMnlCbHQxSXhDb1RRb1ZtZFJwOWNNYTlPX3FabDZKS3Y0azZXSEhCQTJMb0ZFZlE?oc=5" target="_blank" rel="noopener noreferrer">Santander Rewards: até 50% mais pontos no cartão de crédito só por ser o seu banco principal</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">gamepad.com.br</span>
+                    <span class="separador">•</span>
+                    <span class="data">Dom, 27 Dec 2026 12:10:08 GMT</span>
+                </div>
+                <p class="resumo">O Santander lançou o programa Rewards oferecendo pontuação turbinada no cartão de crédito para clientes que concentram suas contas no banco. A iniciativa visa incentivar o uso do cartão e a fidelização no ecossistema de emissão.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMiRkFVX3lxTFBTaWVrQ0tXQmxwbzYzcHhZMnlCbHQxSXhDb1RRb1ZtZFJwOWNNYTlPX3FabDZKS3Y0azZXSEhCQTJMb0ZFZlE?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMimgFBVV95cUxQbWhIYkFCTmpuM1pDRC15MXk0VDZ2ei1KZC01QzFrRFVFdEZvWE1DeEVJRGJjaTZpUUM3c2VBeE5xUkllVjRQRU5YVE52b1gtWXFHWklPU3N4SXFtcUdPcFJuOFVrQnhfdHlKUEZUOGxCNXpnR2xpd280VjZOcW5xcFlOQVlvRGR4VlBsRC1zLW9OVnI4MmtVQmpB?oc=5" target="_blank" rel="noopener noreferrer">Pix à noite: uso de valores recebidos terá limite de R$ 7 mil a partir de março</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Portal Viu</span>
+                    <span class="separador">•</span>
+                    <span class="data">Seg, 28 Dec 2026 13:54:00 GMT</span>
+                </div>
+                <p class="resumo">O Banco Central estabeleceu um limite de R$ 7 mil para o uso de valores recebidos via Pix durante o período noturno, com vigência a partir de março. A medida visa aumentar a segurança nas transações instantâneas.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMimgFBVV95cUxQbWhIYkFCTmpuM1pDRC15MXk0VDZ2ei1KZC01QzFrRFVFdEZvWE1DeEVJRGJjaTZpUUM3c2VBeE5xUkllVjRQRU5YVE52b1gtWXFHWklPU3N4SXFtcUdPcFJuOFVrQnhfdHlKUEZUOGxCNXpnR2xpd280VjZOcW5xcFlOQVlvRGR4VlBsRC1zLW9OVnI4MmtVQmpB?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMivAFBVV95cUxNZkRnZ0FDVk1TUzlpdDg5UDJpZWZYMzhIYkR5MzNmTGx5ZE44enVkemV0dkZMb0IzNHQwYU5OSDhfZmVxd20zaUxWQnhiZ1Raa3I3aUl6VUFaSjFwdS1zclJlZUloUGE4M3RhOWM4LWRXMGJSSk9RS3JCbnN6NGtmS1NYbV9RTmJLSXRkN2RwM01NRXNmMDNYcV9NX3FoN3B0X3oxWlBUTkhpdTNtZUZRTEFPSjhiZ3VFYld3bg?oc=5" target="_blank" rel="noopener noreferrer">Apagão no Banestes: pix retorna com limite reduzido no sexto dia de problemas</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">A Gazeta</span>
+                    <span class="separador">•</span>
+                    <span class="data">Dom, 27 Dec 2026 10:42:00 GMT</span>
+                </div>
+                <p class="resumo">O Banestes restabeleceu o serviço de Pix com limitações operacionais reduzidas após enfrentar instabilidades sistêmicas por quase uma semana. A instituição trabalhou na normalização completa de sua infraestrutura de pagamentos.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMivAFBVV95cUxNZkRnZ0FDVk1TUzlpdDg5UDJpZWZYMzhIYkR5MzNmTGx5ZE44enVkemV0dkZMb0IzNHQwYU5OSDhfZmVxd20zaUxWQnhiZ1Raa3I3aUl6VUFaSjFwdS1zclJlZUloUGE4M3RhOWM4LWRXMGJSSk9RS3JCbnN6NGtmS1NYbV9RTmJLSXRkN2RwM01NRXNmMDNYcV9NX3FoN3B0X3oxWlBUTkhpdTNtZUZRTEFPSjhiZ3VFYld3bg?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMixgFBVV95cUxObHFDaDMyUWRGdVpNYzFaVTQ0VmpTUEFMZ3VlU3NBclFKMHhfVHBzWG45TW5MOHl0Z2VEXzBMa0UzS0M4M3RIZExzSkJCNFFMQnNtMk9PYThtZWhxVzhPVURDMTJrd3ZBNXc5VEpFMFdwSGNlYVplWGlvR0NoN0RDVDd1RVR6MmVPeTJCN3Z1bjkzQ1dWcWhEcFpHbmI5clNBWGxVYkhBWndORnlWcWN5T0F6QW9MZXRfNWVMRnlkS3dxWUhxUmc?oc=5" target="_blank" rel="noopener noreferrer">Banestes normaliza o Pix após seis dias de falhas, mas mantém limite reduzido</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Portal do Holanda</span>
+                    <span class="separador">•</span>
+                    <span class="data">Seg, 28 Dec 2026 04:38:00 GMT</span>
+                </div>
+                <p class="resumo">A instituição financeira restabeleceu os serviços do Pix após enfrentar instabilidades prolongadas no sistema de pagamentos instantâneos. Por precaução, os limites de transação foram mantidos reduzidos temporariamente.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMixgFBVV95cUxObHFDaDMyUWRGdVpNYzFaVTQ0VmpTUEFMZ3VlU3NBclFKMHhfVHBzWG45TW5MOHl0Z2VEXzBMa0UzS0M4M3RIZExzSkJCNFFMQnNtMk9PYThtZWhxVzhPVURDMTJrd3ZBNXc5VEpFMFdwSGNlYVplWGlvR0NoN0RDVDd1RVR6MmVPeTJCN3Z1bjkzQ1dWcWhEcFpHbmI5clNBWGxVYkhBWndORnlWcWN5T0F6QW9MZXRfNWVMRnlkS3dxWUhxUmc?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMiqwFBVV95cUxNdURGU0tSczM3cEU0c250MmMwN00tNUxLdlFqbmlpdzItMWdHaHQ5OXJOV0ZaZWs5ZUVNanVQRHBfOHQ1S09mc1BIV0NVRUJCSjFpT1F4U2RKUzJLOVlvdFZGR05laVlkVlBqM21DV0VGNXVsNExCbTVseDh5V3dpVHBvTXY0bVhpel81WTFCQXNSbGx2SHV5UmxUUE9nS2pNUzhjb0lGNVVDLWs?oc=5" target="_blank" rel="noopener noreferrer">Banestes retoma Pix, mas falhas persistem e transações indevidas são investigadas</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Vitória News</span>
+                    <span class="separador">•</span>
+                    <span class="data">Seg, 28 Dec 2026 09:35:44 GMT</span>
+                </div>
+                <p class="resumo">O banco retomou as operações do Pix após dias de instabilidade, mas clientes ainda relatam falhas e transações indevidas sob investigação. O caso afeta a operação do sistema de pagamentos instantâneos na instituição.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMiqwFBVV95cUxNdURGU0tSczM3cEU0c250MmMwN00tNUxLdlFqbmlpdzItMWdHaHQ5OXJOV0ZaZWs5ZUVNanVQRHBfOHQ1S09mc1BIV0NVRUJCSjFpT1F4U2RKUzJLOVlvdFZGR05laVlkVlBqM21DV0VGNXVsNExCbTVseDh5V3dpVHBvTXY0bVhpel81WTFCQXNSbGx2SHV5UmxUUE9nS2pNUzhjb0lGNVVDLWs?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMikgFBVV95cUxQSUxoZGdERXBJY2xmZmNiVFJhTzQtaXNUbUFaeWc4bzhpQ3J4d0s0bXhwNy1iVk0xajFQcEZxdVJZSlRtLU4xZEpxQ2poQ2J0SGkwVEJPSnBCN0NNNG8xWmx2MmdITVdYamdnZE4wdm9qX2Z2cmZCRFBVeFRDWUtpVTJ5Y0JUVTlvNG04aFc5VERHZw?oc=5" target="_blank" rel="noopener noreferrer">Governo de SP libera pagamento de IPVA 2027 por Pix</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Gazeta de Rio Preto</span>
+                    <span class="separador">•</span>
+                    <span class="data">Seg, 28 Dec 2026 13:49:51 GMT</span>
+                </div>
+                <p class="resumo">O governo estadual de São Paulo habilitou o Pix como modalidade de pagamento para o IPVA de 2027. A medida amplia o uso de pagamentos instantâneos para quitação de tributos.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMikgFBVV95cUxQSUxoZGdERXBJY2xmZmNiVFJhTzQtaXNUbUFaeWc4bzhpQ3J4d0s0bXhwNy1iVk0xajFQcEZxdVJZSlRtLU4xZEpxQ2poQ2J0SGkwVEJPSnBCN0NNNG8xWmx2MmdITVdYamdnZE4wdm9qX2Z2cmZCRFBVeFRDWUtpVTJ5Y0JUVTlvNG04aFc5VERHZw?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMilwFBVV95cUxPMEVSSmFHc2pBLVM2UEhrUnQ5b05pVXRsSFhwakR3bWthVm9yeGROV25ZWEVzYnhFMm1FbndYN1VyVzBuVzlfcmFyMDJaTmlIQ2ZhYzJtUmRsZ0NGOVhQaUFMUXNKUnR1eUJtaDZkU2pNRXgzNUJaa1dxRkszcFVhYUJZemxESGFxTFcyZlk3TjhZSGhpbG04?oc=5" target="_blank" rel="noopener noreferrer">Banestes anuncia normalização do Pix após seis dias de falhas</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">A Gazeta</span>
+                    <span class="separador">•</span>
+                    <span class="data">Dom, 27 Dec 2026 17:55:00 GMT</span>
+                </div>
+                <p class="resumo">O Banestes informou a normalização completa do seu sistema de Pix após enfrentar instabilidades e interrupções durante seis dias. A falha impactou o uso do meio de pagamento pelos clientes da instituição.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMilwFBVV95cUxPMEVSSmFHc2pBLVM2UEhrUnQ5b05pVXRsSFhwakR3bWthVm9yeGROV25ZWEVzYnhFMm1FbndYN1VyVzBuVzlfcmFyMDJaTmlIQ2ZhYzJtUmRsZ0NGOVhQaUFMUXNKUnR1eUJtaDZkU2pNRXgzNUJaa1dxRkszcFVhYUJZemxESGFxTFcyZlk3TjhZSGhpbG04?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMiuAFBVV95cUxOZjV4aF9yM09TMVRzNkhLQmxtTndLRjktUk1Ybmx3NXJ1MG1iRDhXNmpxYV8zT0tBR2k2WlBHNnRyOHBJRmR2d1NGeVdzZkVQVHZTUVZod3hkVXdEcmhFQzlYcE1KWlMzMkhVSFZKSDJXajlXWm1rQzZKQklMWEF3X0YtOXF1UUl0T1pFa3NjcVUtVk5ES19MTXVOemRRUURmV3c4VUU2VndBTVFoSlVnQzhhRDZFNlVJ?oc=5" target="_blank" rel="noopener noreferrer">Apagão no Banestes: clientes reclamam que serviços continuam indisponíveis</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">A Gazeta</span>
+                    <span class="separador">•</span>
+                    <span class="data">Dom, 27 Dec 2026 22:17:00 GMT</span>
+                </div>
+                <p class="resumo">Mesmo após anúncios de recuperação, correntistas do Banestes continuam relatando indisponibilidade em canais de atendimento e transações via Pix. A instabilidade prolongada gera questionamentos sobre a resiliência operacional.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMiuAFBVV95cUxOZjV4aF9yM09TMVRzNkhLQmxtTndLRjktUk1Ybmx3NXJ1MG1iRDhXNmpxYV8zT0tBR2k2WlBHNnRyOHBJRmR2d1NGeVdzZkVQVHZTUVZod3hkVXdEcmhFQzlYcE1KWlMzMkhVSFZKSDJXajlXWm1rQzZKQklMWEF3X0YtOXF1UUl0T1pFa3NjcVUtVk5ES19MTXVOemRRUURmV3c4VUU2VndBTVFoSlVnQzhhRDZFNlVJ?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMiuwFBVV95cUxNbFZ6cFYyTC1yVEx6Y2gtNmJLRFdMeDVTMTJVamdmTm5KekJEYW5CSWFMdk02cExpc0JENzR3T19XaXBDemE0dU9BYVpUWnFJa1hEb3pVdWp2bUszOVdmMTNjRmkxdERDQTJveS1lYkFkR3dKREV1UVl6U0szejRLZ2VlMmVidWlIcEZPRXJ5NEkxTWptbE5vcjkwbnRUdEJvZTlLQURLWjltY0xKbjJHd2w5Q2kyTDEzZnV3?oc=5" target="_blank" rel="noopener noreferrer">Pix terá mudanças em 2027; veja o que muda e quando</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">GZH</span>
+                    <span class="separador">•</span>
+                    <span class="data">Dom, 27 Dec 2026 17:28:44 GMT</span>
+                </div>
+                <p class="resumo">O sistema de pagamentos instantâneos do Banco Central passará por atualizações estruturais e regulatórias ao longo de 2027. A matéria detalha o cronograma e o impacto das novas funcionalidades.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMiuwFBVV95cUxNbFZ6cFYyTC1yVEx6Y2gtNmJLRFdMeDVTMTJVamdmTm5KekJEYW5CSWFMdk02cExpc0JENzR3T19XaXBDemE0dU9BYVpUWnFJa1hEb3pVdWp2bUszOVdmMTNjRmkxdERDQTJveS1lYkFkR3dKREV1UVl6U0szejRLZ2VlMmVidWlIcEZPRXJ5NEkxTWptbE5vcjkwbnRUdEJvZTlLQURLWjltY0xKbjJHd2w5Q2kyTDEzZnV3?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMitgFBVV95cUxNaHZjWS1ER2VMczk1cEVzVklxMDhSRmU4dnJyM25pSnk2dzBzQ3lxaHhRelBOSGNnS0VBU0JnM3JSN3lRMUN1WVZQOGdlOGhWdTFTdXpzcWRBMjJ0V0NjTDJWcW80bEpfd1VJU0gxTXg2TG9Zc3c0ZTUtUXAzMHVtSy1OQVFia3NIcFE5ajdJaHQ5N0FwaXhCVVpyaFg4MnpORnpWWnpGVmcxUzlZUFdaQ0tKc3Q3dw?oc=5" target="_blank" rel="noopener noreferrer">Banestes restabelece Pix após suspensão por atividades atípicas nos sistemas</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Tribuna Online</span>
+                    <span class="separador">•</span>
+                    <span class="data">Dom, 27 Dec 2026 21:21:49 GMT</span>
+                </div>
+                <p class="resumo">O Banestes normalizou a operação de seu sistema de pagamentos instantâneos após uma interrupção temporária gerada por atividades atípicas. O serviço voltou a operar normalmente para os clientes.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMitgFBVV95cUxNaHZjWS1ER2VMczk1cEVzVklxMDhSRmU4dnJyM25pSnk2dzBzQ3lxaHhRelBOSGNnS0VBU0JnM3JSN3lRMUN1WVZQOGdlOGhWdTFTdXpzcWRBMjJ0V0NjTDJWcW80bEpfd1VJU0gxTXg2TG9Zc3c0ZTUtUXAzMHVtSy1OQVFia3NIcFE5ajdJaHQ5N0FwaXhCVVpyaFg4MnpORnpWWnpGVmcxUzlZUFdaQ0tKc3Q3dw?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMirAFBVV95cUxOdUNwNUw2MWpQZHQtWUJkdTUxT3EyTTM4M0ZnMzh4ak5vNDNLUFV0UTlkUXdDV0ZJRWlRYXFjMzNqMlloak53MDIwc1lnaGJManpBcmZoS1ktU3VwTWtabFdnWWE5VlcxcWEtNUhySzhoME1yMjV4UldWdnBXWkUxMkZFSVZmYVE0NmdiOTJkU2Q0MDZjNTVOYXNIUGphaUFBVnNTdTNZVThJNFZ0?oc=5" target="_blank" rel="noopener noreferrer">Sefaz-SP disponibiliza QR Code Pix para pagamento do IPVA</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Repórter Diário</span>
+                    <span class="separador">•</span>
+                    <span class="data">Dom, 27 Dec 2026 23:32:30 GMT</span>
+                </div>
+                <p class="resumo">A Secretaria da Fazenda de São Paulo passou a oferecer a opção de pagamento do IPVA por meio de QR Code via Pix, facilitando a quitação do imposto pelos contribuintes.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMirAFBVV95cUxOdUNwNUw2MWpQZHQtWUJkdTUxT3EyTTM4M0ZnMzh4ak5vNDNLUFV0UTlkUXdDV0ZJRWlRYXFjMzNqMlloak53MDIwc1lnaGJManpBcmZoS1ktU3VwTWtabFdnWWE5VlcxcWEtNUhySzhoME1yMjV4UldWdnBXWkUxMkZFSVZmYVE0NmdiOTJkU2Q0MDZjNTVOYXNIUGphaUFBVnNTdTNZVThJNFZ0?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMi2AFBVV95cUxPbjM1UW5kSW9tYjRMTzFBRFp2QVIzd0I0aURZTzF3LWJBX3M2QTNndkk1eVBQYkpXdXdwUEstUGxoZmF2a3ktaWthZElzVzlWRHZmVTkyN2Ixam41VVg0VVY1S1czSE1Mc1JNVFJPTTdyVEc0QWpXZ2RaVHpxbXhKYVotLURrSDZqcW9GbE9qYjdVR01BanFTUlVqQlJsd1IwdFZ6M1NFUjJhOHdlcnhDenR6YmZQV0p1X09nMGk2dFJLLTJhU0IzNml6ek9yVGMtYk5LQ21JTm8?oc=5" target="_blank" rel="noopener noreferrer">Apagão no Banestes: Banco deixa capixabas sem PIX há seis dias, atinge outros serviços e não dá prazo para solução</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Grafitti News</span>
+                    <span class="separador">•</span>
+                    <span class="data">Sáb, 26 Dec 2026 18:33:12 GMT</span>
+                </div>
+                <p class="resumo">Uma falha sistêmica prolongada no Banestes deixou clientes sem acesso a transações via Pix e outros serviços bancários por vários dias consecutivos, sem previsão de normalização.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMi2AFBVV95cUxPbjM1UW5kSW9tYjRMTzFBRFp2QVIzd0I0aURZTzF3LWJBX3M2QTNndkk1eVBQYkpXdXdwUEstUGxoZmF2a3ktaWthZElzVzlWRHZmVTkyN2Ixam41VVg0VVY1S1czSE1Mc1JNVFJPTTdyVEc0QWpXZ2RaVHpxbXhKYVotLURrSDZqcW9GbE9qYjdVR01BanFTUlVqQlJsd1IwdFZ6M1NFUjJhOHdlcnhDenR6YmZQV0p1X09nMGk2dFJLLTJhU0IzNml6ek9yVGMtYk5LQ21JTm8?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMihwFBVV95cUxNcFRYSnRhRUF0a1RTT1JxazFMeVVlTlVVb1JEWHpVMS0wcmZqcTZZVjM5Z0dKMm15UUp2MjBzUzEwREx1cFVxSmNwSG9mYzdlLVpxWUpCbmI2ZEJNQlMyZHFESTM0ZFVzdTJPQVlKSGJLenIwZmVLWklGQXFXakpvLVVaZExLS1k?oc=5" target="_blank" rel="noopener noreferrer">MiniPay lança chave Pix que converte reais em stablecoins</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Acia Araçatuba</span>
+                    <span class="separador">•</span>
+                    <span class="data">Sáb, 26 Dec 2026 23:38:29 GMT</span>
+                </div>
+                <p class="resumo">A plataforma MiniPay lançou uma nova funcionalidade de chave Pix que realiza a conversão automática de reais em stablecoins. A novidade amplia os casos de uso do arranjo de pagamentos instantâneos com ativos digitais.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMihwFBVV95cUxNcFRYSnRhRUF0a1RTT1JxazFMeVVlTlVVb1JEWHpVMS0wcmZqcTZZVjM5Z0dKMm15UUp2MjBzUzEwREx1cFVxSmNwSG9mYzdlLVpxWUpCbmI2ZEJNQlMyZHFESTM0ZFVzdTJPQVlKSGJLenIwZmVLWklGQXFXakpvLVVaZExLS1k?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMiwgFBVV95cUxNdE5DZGtyczJkVjVfMTZLUG1QSXFFSDFJYnZaQlpQM2o0bF84YXRsNUdWQnRuaGlHSmFHUW55TU5BazE5UTdMV2NnbERDQndtMXVxWjhaajBHRm9jYkpfeWtYNTVTaTRJOHdLSGx5TXBLZ0tSc2VFejdTajdRLW5XeHk3aHpUcUJvUHRxaUZCQU05cWpEN1M3UTZidzVvdTBfbG9FM094OGVEN1Y2WGcydXBrdE5xTElNZHlZMlcwblVqUQ?oc=5" target="_blank" rel="noopener noreferrer">Pix do Banestes volta a funcionar com limite reduzido após seis dias de instabilidade</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Tribuna Online</span>
+                    <span class="separador">•</span>
+                    <span class="data">Dom, 27 Dec 2026 12:55:52 GMT</span>
+                </div>
+                <p class="resumo">O sistema Pix da instituição financeira Banestes foi restabelecido com limites operacionais reduzidos após enfrentar um período prolongado de instabilidade técnica. A medida busca garantir a segurança das transações enquanto o serviço se normaliza.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMiwgFBVV95cUxNdE5DZGtyczJkVjVfMTZLUG1QSXFFSDFJYnZaQlpQM2o0bF84YXRsNUdWQnRuaGlHSmFHUW55TU5BazE5UTdMV2NnbERDQndtMXVxWjhaajBHRm9jYkpfeWtYNTVTaTRJOHdLSGx5TXBLZ0tSc2VFejdTajdRLW5XeHk3aHpUcUJvUHRxaUZCQU05cWpEN1M3UTZidzVvdTBfbG9FM094OGVEN1Y2WGcydXBrdE5xTElNZHlZMlcwblVqUQ?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMikwFBVV95cUxORnFIcFk3VWNrTktXakt6bXRNQUNLd3pfOFdjOHhmTUlaWDgwNGZPQTBPeF8yd19keWJUQjFWR3haMmNHYm40S05MOE1fd0dHT1JqU2loWUxDWlE1bmVsMWhYcWFqTFhrN0NCUjZKNTU0RGlsRDF0MzROU1pKS20xZDlITVBrdmtVdnFiNXBGaTZHTFk?oc=5" target="_blank" rel="noopener noreferrer">Pagamentos com criptomoedas no Brasil avançam 113% impulsionados pelo Pix</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">BitNotícias</span>
+                    <span class="separador">•</span>
+                    <span class="data">Dom, 27 Dec 2026 17:30:00 GMT</span>
+                </div>
+                <p class="resumo">O volume de pagamentos utilizando criptomoedas no mercado brasileiro registrou alta expressiva, impulsionado pela facilidade de integração e liquidez proporcionada pelo Pix.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMikwFBVV95cUxORnFIcFk3VWNrTktXakt6bXRNQUNLd3pfOFdjOHhmTUlaWDgwNGZPQTBPeF8yd19keWJUQjFWR3haMmNHYm40S05MOE1fd0dHT1JqU2loWUxDWlE1bmVsMWhYcWFqTFhrN0NCUjZKNTU0RGlsRDF0MzROU1pKS20xZDlITVBrdmtVdnFiNXBGaTZHTFk?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMiekFVX3lxTE80Xzhwak9NNW15QkZLX1pKblBSdy0yWlgxNjlDWFpnZllIMjZRdkFKRTFOQ29HekpBMnZ5SHlNS2UyaExCTGhta2RtV1pNNTJPVkJYM085cVRRYVR3ZTVRWFhvVG0yLXBLZVh1MGNUdHcxSEIyZmMtRGJn?oc=5" target="_blank" rel="noopener noreferrer">Carteira lança chave Pix que transforma reais em stablecoins automaticamente e funciona em 100% dos bancos</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">BitNotícias</span>
+                    <span class="separador">•</span>
+                    <span class="data">Sáb, 26 Dec 2026 21:00:03 GMT</span>
+                </div>
+                <p class="resumo">Uma nova solução de carteira digital introduz chave Pix para conversão automática de reais em stablecoins com ampla compatibilidade bancária.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMiekFVX3lxTE80Xzhwak9NNW15QkZLX1pKblBSdy0yWlgxNjlDWFpnZllIMjZRdkFKRTFOQ29HekpBMnZ5SHlNS2UyaExCTGhta2RtV1pNNTJPVkJYM085cVRRYVR3ZTVRWFhvVG0yLXBLZVh1MGNUdHcxSEIyZmMtRGJn?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMipgFBVV95cUxNNWZNNlZ3dkVJNDVmd01SSmFlQTRReU1wakM5R0M3cTdhajRpUEV5MXpkYXc0Q3dBR0dGRDBmOVl0alNvVlZzcTMyb1FnM3N5aFlzNjhySnlfWWRuVmZGS2xFaFJpSUFGRmNLRUg3WjlqSy1vaElTa1lRdGtjYzZhOHg1bU1wTVk4LXJjQ2hJTl96dm9ZTUhTeDYyYnhuSWZocE45dUVB?oc=5" target="_blank" rel="noopener noreferrer">Pix do Banestes volta a funcionar após cinco dias, mas com limites temporários</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">diaadiaes.com.br</span>
+                    <span class="separador">•</span>
+                    <span class="data">Dom, 27 Dec 2026 15:51:14 GMT</span>
+                </div>
+                <p class="resumo">Após cinco dias de instabilidade e interrupções, o serviço de pagamentos instantâneos do Banestes foi restabelecido. A instituição manteve limites temporários nas transações por motivos de segurança.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMipgFBVV95cUxNNWZNNlZ3dkVJNDVmd01SSmFlQTRReU1wakM5R0M3cTdhajRpUEV5MXpkYXc0Q3dBR0dGRDBmOVl0alNvVlZzcTMyb1FnM3N5aFlzNjhySnlfWWRuVmZGS2xFaFJpSUFGRmNLRUg3WjlqSy1vaElTa1lRdGtjYzZhOHg1bU1wTVk4LXJjQ2hJTl96dm9ZTUhTeDYyYnhuSWZocE45dUVB?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMiywFBVV95cUxPZDZzWkhPcWd0VWZya0dNWENsWnFfYkxheUZHRjA2ZUdXVEU5aG9jZUd0a3NNZUV2dGlGY2QxMHd6bHZscGJHUWtTZV9pMTRVYlVfTGZqNnBYd0tZVy1xTmdBMkNTcmp0Wkg0NDRCOFZVVGNqRTBpQ1laLWNkY2lEbXJGUm5yeTU1aWdPV3BqTjh3dFJrTDY5Ym1UbDdMWFFsZktnSnlsR1Vua2dUUUNmU1lvY29XWGY3Q2tNQTdJWWRvSDEwbTFFa3I3RdIB0AFBVV95cUxOTEhNYkNQNFFUWVNwLThXNkV5NEFKUjJXMG9TZE9KWmFpUGlZRWJQc0RiOF8xd1RWem9jaGhFNWRzSnBxVGNQUkZpLXEzWV9ZaG1XX0NqNWN5ZTJYZ1VmOE5GM3ZWemlMblAyQXJUS1JfTHkxYUR2T3lCS3dzZWstWkNZdjJmQVlkZkZWTXlaYkt3Y0pYZ0haTzcybHM1N0t2dGMwQ1JTOFM0cmI5ODVaMm9iTkJBdlV6aVlIZlZiSmxwazJaeEJFTmwwLWdlWXc5?oc=5" target="_blank" rel="noopener noreferrer">Projeção mostra que Pix vai atingir marca inédita em 2027</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Bem Paraná</span>
+                    <span class="separador">•</span>
+                    <span class="data">Dom, 27 Dec 2026 17:09:00 GMT</span>
+                </div>
+                <p class="resumo">Novas projeções apontam para um crescimento expressivo do sistema de pagamentos instantâneos brasileiro, alcançando novas marcas históricas em 2027. O cenário reforça a consolidação do Pix como principal meio de transação no país.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMiywFBVV95cUxPZDZzWkhPcWd0VWZya0dNWENsWnFfYkxheUZHRjA2ZUdXVEU5aG9jZUd0a3NNZUV2dGlGY2QxMHd6bHZscGJHUWtTZV9pMTRVYlVfTGZqNnBYd0tZVy1xTmdBMkNTcmp0Wkg0NDRCOFZVVGNqRTBpQ1laLWNkY2lEbXJGUm5yeTU1aWdPV3BqTjh3dFJrTDY5Ym1UbDdMWFFsZktnSnlsR1Vua2dUUUNmU1lvY29XWGY3Q2tNQTdJWWRvSDEwbTFFa3I3RdIB0AFBVV95cUxOTEhNYkNQNFFUWVNwLThXNkV5NEFKUjJXMG9TZE9KWmFpUGlZRWJQc0RiOF8xd1RWem9jaGhFNWRzSnBxVGNQUkZpLXEzWV9ZaG1XX0NqNWN5ZTJYZ1VmOE5GM3ZWemlMblAyQXJUS1JfTHkxYUR2T3lCS3dzZWstWkNZdjJmQVlkZkZWTXlaYkt3Y0pYZ0haTzcybHM1N0t2dGMwQ1JTOFM0cmI5ODVaMm9iTkJBdlV6aVlIZlZiSmxwazJaeEJFTmwwLWdlWXc5?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+        </section>
+        
+
+        <section class="bloco-tema">
+            <div class="bloco-cabecalho">
+                <h2>Educação financeira</h2>
+            </div>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://g1.globo.com/economia/noticia/2026/12/28/inadimplencia-e-endividamento-batem-recorde-uso-do-cartao-de-credito-rotativo-chega-a-ineditos-r-425-bilhoes-na-parcial-do-ano.ghtml" target="_blank" rel="noopener noreferrer">Inadimplência e endividamento batem recorde; uso do cartão de crédito rotativo chega a inéditos R$ 425 bilhões na parcial do ano</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">G1 Economia</span>
+                    <span class="separador">•</span>
+                    <span class="data">Seg, 28 Dec 2026 11:55:20 -0000</span>
+                </div>
+                <p class="resumo">O endividamento e a inadimplência atingiram novos recordes impulsionados pelo uso do cartão de crédito rotativo, que alcançou a marca histórica de R$ 425 bilhões. A alta levanta preocupações sobre o controle do crédito pelas instituições emissoras e o impacto no orçamento dos consumidores.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://g1.globo.com/economia/noticia/2026/12/28/inadimplencia-e-endividamento-batem-recorde-uso-do-cartao-de-credito-rotativo-chega-a-ineditos-r-425-bilhoes-na-parcial-do-ano.ghtml" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMijgJBVV95cUxNS3p2QVMxckk1NzNaTVFYc0ppODRXRkszeEhRRjgxZGZONVdrU19ndEpQaW9UWXdDbkdxeTQwRTNHLUFMenBaalFTcnluMi1xYW5haXRpZGR5ZGdPNy1KWE5TN2U5X2djbmpia3FKOVBxSXhRSUtGSGtTRk9ZYUhTaDBxNmoxcnBpRGNHcnRtMnh4VkZMd05IczhiTEo2NVVPakMyRjBNRVprTS03NnQyMmc2a0dxSThlQVNYNWU0OVZ5aDVkMmc3YmVISllSeDRxYlFCRFdwcklGYmpUVTlTeDJFWTFIZEpqdUY3WVBFZ3NrWVpGa3lTOXFSN0s5UDdSMk1GRWhoUGZ0cF9GWmfSAZwCQVVfeXFMTldjLU5oX2YtTG4tS3haXzh1cXY1UEVlS1RHRHBKRU5qQ21kMmFHczN1dGxha0w1MHB6R1g0bm05QmlMdG5yNXFqWUdXaDhEZUxVY0hjUFo4bndxdEJrOGZaekV2SHFWQVJYNHpLWVF6cFJXSHpLRWJyakU1WkkxTDNiYndQNnUxTWZoWUMzbzhNUU5PZ2dLME9lbC1IXzAxQk1IdVBncnlaUWZHN2pJenNfemRTSS04c0ZIeW1MRjBleGhadFN0di1ybzJBUVFKWGx4Zl91VV9pN3gyOFZOOVBDcjBWb3NUNlduSm1FdTkzaGdOM05ScVhOeWI3X0d5TWdrQ0lCem1Ja0RWT3U1UFM3NTRFRjdfMXY0UnE?oc=5" target="_blank" rel="noopener noreferrer">Inadimplência e endividamento batem recorde; uso do cartão de crédito rotativo chega a inéditos R$ 425 bilhões na parcial do ano</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">G1</span>
+                    <span class="separador">•</span>
+                    <span class="data">Seg, 28 Dec 2026 11:55:20 GMT</span>
+                </div>
+                <p class="resumo">O endividamento e a inadimplência bateram recordes com o saldo do rotativo do cartão de crédito alcançando R$ 425 bilhões. A alta reflete o desafio no controle do crédito por parte dos consumidores.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMijgJBVV95cUxNS3p2QVMxckk1NzNaTVFYc0ppODRXRkszeEhRRjgxZGZONVdrU19ndEpQaW9UWXdDbkdxeTQwRTNHLUFMenBaalFTcnluMi1xYW5haXRpZGR5ZGdPNy1KWE5TN2U5X2djbmpia3FKOVBxSXhRSUtGSGtTRk9ZYUhTaDBxNmoxcnBpRGNHcnRtMnh4VkZMd05IczhiTEo2NVVPakMyRjBNRVprTS03NnQyMmc2a0dxSThlQVNYNWU0OVZ5aDVkMmc3YmVISllSeDRxYlFCRFdwcklGYmpUVTlTeDJFWTFIZEpqdUY3WVBFZ3NrWVpGa3lTOXFSN0s5UDdSMk1GRWhoUGZ0cF9GWmfSAZwCQVVfeXFMTldjLU5oX2YtTG4tS3haXzh1cXY1UEVlS1RHRHBKRU5qQ21kMmFHczN1dGxha0w1MHB6R1g0bm05QmlMdG5yNXFqWUdXaDhEZUxVY0hjUFo4bndxdEJrOGZaekV2SHFWQVJYNHpLWVF6cFJXSHpLRWJyakU1WkkxTDNiYndQNnUxTWZoWUMzbzhNUU5PZ2dLME9lbC1IXzAxQk1IdVBncnlaUWZHN2pJenNfemRTSS04c0ZIeW1MRjBleGhadFN0di1ybzJBUVFKWGx4Zl91VV9pN3gyOFZOOVBDcjBWb3NUNlduSm1FdTkzaGdOM05ScVhOeWI3X0d5TWdrQ0lCem1Ja0RWT3U1UFM3NTRFRjdfMXY0UnE?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMihAFBVV95cUxPNFFxNkNGZUZLU2dNaXu4SGpCRmRZV1NRX1ZJeGstcWJrN1V2b3Vwbl9yR3hXb0loV1hKQzVYNnZ0S3JxalJFWGlyb09JdjFwWldhb3dkdDItTTl5SmpWbnZIai1OQ1lDM1BKd21wNVNnaDY5WGpONVl2RnlrNXJ1c3BwaDQ?oc=5" target="_blank" rel="noopener noreferrer">Rotativo do cartão chega a R$ 425 bilhões em 2026</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">SpaceMoney</span>
+                    <span class="separador">•</span>
+                    <span class="data">Seg, 28 Dec 2026 12:38:00 GMT</span>
+                </div>
+                <p class="resumo">Os dados parciais do ano indicam que o saldo do crédito rotativo do cartão de crédito atingiu o patamar inédito de R$ 425 bilhões, impulsionado pelo crescimento da inadimplência e do endividamento dos consumidores. O cenário acende alertas para a gestão de crédito responsável.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMihAFBVV95cUxPNFFxNkNGZUZLU2dNaXu4SGpCRmRZV1NRX1ZJeGstcWJrN1V2b3Vwbl9yR3hXb0loV1hKQzVYNnZ0S3JxalJFWGlyb09JdjFwWldhb3dkdDItTTl5SmpWbnZIai1OQ1lDM1BKd21wNVNnaDY5WGpONVl2RnlrNXJ1c3BwaDQ?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+        </section>
+        
+
+        <section class="bloco-tema">
+            <div class="bloco-cabecalho">
+                <h2>Segurança</h2>
+            </div>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://g1.globo.com/economia/noticia/2026/12/22/bc-comunica-vazamento-de-dados-de-mais-de-400-mil-chaves-pix-de-clientes-da-neon-pagamentos.ghtml" target="_blank" rel="noopener noreferrer">BC comunica vazamento de dados de mais de 471 mil chaves Pix de clientes da Neon Pagamentos</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">G1 Economia</span>
+                    <span class="separador">•</span>
+                    <span class="data">Ter, 22 Dec 2026 21:56:41 -0000</span>
+                </div>
+                <p class="resumo">O Banco Central informou sobre um vazamento de dados envolvendo chaves Pix de clientes da instituição Neon Pagamentos. O incidente reforça a atenção necessária à segurança da informação no ecossistema de pagamentos.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://g1.globo.com/economia/noticia/2026/12/22/bc-comunica-vazamento-de-dados-de-mais-de-400-mil-chaves-pix-de-clientes-da-neon-pagamentos.ghtml" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMi2wFBVV95cUxNV0FSXzFocmdWNlhETDFheUx0VUIxRWJGZVpQZ0JyV2F0amlvaWYtQWg4aXRIOExQYXMzOXBKdkFoNFpreUthWkFqLU1TbF9PbTJ1TFFOZUtzZW1NS1dfM1FuYTNfNXZiNWs0ckM3b1lpUzdWcUJuMFNvM195b0RmVkM2T29oRl9IOUNCMFpyQlVQNVByT0h5eGZnR0V2dWhsRlh0ei1kd1NhcEY0eExWY3JnckVlSzhPYjdQMEtnVW05U09UUWJJZUFkV1hRVmlNWHUtc0QtelVMSUU?oc=5" target="_blank" rel="noopener noreferrer">BC alerta para vazamento de 471 mil chaves Pix do Neon; o que fazer para se proteger</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Estadão</span>
+                    <span class="separador">•</span>
+                    <span class="data">Sáb, 26 Dec 2026 21:12:05 GMT</span>
+                </div>
+                <p class="resumo">O Banco Central emitiu alerta sobre um vazamento de dados envolvendo chaves Pix da instituição Neon, afetando centenas de milhares de registros. A instituição e o regulador orientam os usuários sobre as medidas de segurança recomendadas.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMi2wFBVV95cUxNV0FSXzFocmdWNlhETDFheUx0VUIxRWJGZVpQZ0JyV2F0amlvaWYtQWg4aXRIOExQYXMzOXBKdkFoNFpreUthWkFqLU1TbF9PbTJ1TFFOZUtzZW1NS1dfM1FuYTNfNXZiNWs0ckM3b1lpUzdWcUJuMFNvM195b0RmVkM2T29oRl9IOUNCMFpyQlVQNVByT0h5eGZnR0V2dWhsRlh0ei1kd1NhcEY0eExWY3JnckVlSzhPYjdQMEtnVW05U09UUWJJZUFkV1hRVmlNWHUtc0QtelVMSUU?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMiiAFBVV95cUxNT2pMSjRwU0N2Mk9HaUszNHZ0T1Q2cG55bDRXakV0bGhybElWM2J1V2RBaFNzUlV2UldmS3Q3MWlnR2tpakxHbVpyRVotSVRlZ1NxT0ZtV01fU2E0ckpmN2dnSElFTVcydTk0eTVEanhnMEIwd1NleG5tQUMwRnlUcFFOd29Cb3Rx0gGOAUFVX3lxTE9sZmY3a3FzNWNsZVdPSDE2SlZBczRObWtza1QyamMzOTN4azJOZ215R21KUTk0dkZYUzhnTVJpdGlxWW5qdHFSdUpjQW4wZGppdmI4bW5HTzg3R3RqWHowUUxkanRZUF81THpwNXBUZVlaRjF1YWIwODFCRTJZZ0JlODVHRzRDQTJoY3l2V1E?oc=5" target="_blank" rel="noopener noreferrer">Comprovante de Pix falso: 6 sinais para não cair no golpe</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Portal iG</span>
+                    <span class="separador">•</span>
+                    <span class="data">Seg, 28 Dec 2026 11:00:00 GMT</span>
+                </div>
+                <p class="resumo">Especialistas destacam os principais indícios de fraudes envolvendo comprovantes de pagamentos instantâneos falsificados. A orientação busca prevenir comerciantes e usuários contra golpes comuns no ecossistema do Pix.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMiiAFBVV95cUxNT2pMSjRwU0N2Mk9HaUszNHZ0T1Q2cG55bDRXakV0bGhybElWM2J1V2RBaFNzUlV2UldmS3Q3MWlnR2tpakxHbVpyRVotSVRlZ1NxT0ZtV01fU2E0ckpmN2dnSElFTVcydTk0eTVEanhnMEIwd1NleG5tQUMwRnlUcFFOd29Cb3Rx0gGOAUFVX3lxTE9sZmY3a3FzNWNsZVdPSDE2SlZBczRObWtza1QyamMzOTN4azJOZ215R21KUTk0dkZYUzhnTVJpdGlxWW5qdHFSdUpjQW4wZGppdmI4bW5HTzg3R3RqWHowUUxkanRZUF81THpwNXBUZVlaRjF1YWIwODFCRTJZZ0JlODVHRzRDQTJoY3l2V1E?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMiwAFBVV95cUxPa2JkZzF0VGJBTmVIdlpXX3AwSzVVMHdrNVo4V2JTZnJ2bTM1SHpka3JseDJkbTN5MnV3NU5iN1p5c0FyNzRXM0RsVGNUMENraVdOOG56bm1CaDlCYUkzZGpOZTF6WXB2YVBCYmFBNjhiQk5tQUNUc05Ha2hQdzN5MGp5MTNWT1N5N0tRcVZLLW9YZWhReWItaElPekJrMjlncVpYQnlNbXNBaTcwek9DNGNUa1Q2ME5tYVlYd0NncjE?oc=5" target="_blank" rel="noopener noreferrer">Promotor denuncia transferências fraudulentas de R$ 104 mil via Pix no Banestes</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">A Gazeta</span>
+                    <span class="separador">•</span>
+                    <span class="data">Dom, 27 Dec 2026 17:08:00 GMT</span>
+                </div>
+                <p class="resumo">Um promotor de justiça foi vítima de fraudes cibernéticas que resultaram em transferências não autorizadas totalizando R$ 104 mil através do sistema Pix no Banestes.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMiwAFBVV95cUxPa2JkZzF0VGJBTmVIdlpXX3AwSzVVMHdrNVo4V2JTZnJ2bTM1SHpka3JseDJkbTN5MnV3NU5iN1p5c0FyNzRXM0RsVGNUMENraVdOOG56bm1CaDlCYUkzZGpOZTF6WXB2YVBCYmFBNjhiQk5tQUNUc05Ha2hQdzN5MGp5MTNWT1N5N0tRcVZLLW9YZWhReWItaElPekJrMjlncVpYQnlNbXNBaTcwek9DNGNUa1Q2ME5tYVlYd0NncjE?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMiowFBVV95cUxPTVU2QmN0RVZtSUpmeEkxNjNVWHZldnNCYmEwMjBwbDZTNS1OQkdPXzFtUjBoY3VRUWxyZVg4MXNpc1RybGpxZ1NIZ3VPcUpMUFJ3ZzFJcHlaRDE5ekV0TXBmeGUzQlZjQkFEY3FGNEtPTkhoT0tkMzJjM2ZNWmduLUIyRjFIeXV1TV9PeXhTeFlYNUt4RGM1X0xjWm5WM3EwdnNr?oc=5" target="_blank" rel="noopener noreferrer">Banestes diz que suspendeu Pix após detectar “atividades atípicas”</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Sim Notícias</span>
+                    <span class="separador">•</span>
+                    <span class="data">Seg, 28 Dec 2026 11:59:00 GMT</span>
+                </div>
+                <p class="resumo">O banco estadual suspendeu temporariamente as operações do Pix em sua plataforma após identificar movimentações atípicas em seu sistema. A medida visa proteger os clientes e garantir a estabilidade do arranjo.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMiowFBVV95cUxPTVU2QmN0RVZtSUpmeEkxNjNVWHZldnNCYmEwMjBwbDZTNS1OQkdPXzFtUjBoY3VRUWxyZVg4MXNpc1RybGpxZ1NIZ3VPcUpMUFJ3ZzFJcHlaRDE5ekV0TXBmeGUzQlZjQkFEY3FGNEtPTkhoT0tkMzJjM2ZNWmduLUIyRjFIeXV1TV9PeXhTeFlYNUt4RGM1X0xjWm5WM3EwdnNr?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMiYkFVX3lxTE1NTUhkbDAwUVVqd0FPZ001eDhIc09FX2cxSUNqR3JwNkFyS0JDeGU4TzJlc2pNZXg4S19VUjhUNXZVeTBQVnpOZkktRmtPb3M2SWNzQnM1cGJGM256Y04tMDF3?oc=5" target="_blank" rel="noopener noreferrer">Falsas missas ao vivo feitas por IA: cuidado com o Pix</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Blog do Dina</span>
+                    <span class="separador">•</span>
+                    <span class="data">Seg, 28 Dec 2026 14:00:32 GMT</span>
+                </div>
+                <p class="resumo">Alerta sobre golpes financeiros aplicados por meio de transmissões falsas utilizando inteligência artificial para arrecadação via Pix. A matéria aborda a prevenção a fraudes em pagamentos instantâneos.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMiYkFVX3lxTE1NTUhkbDAwUVVqd0FPZ001eDhIc09FX2cxSUNqR3JwNkFyS0JDeGU4TzJlc2pNZXg4S19VUjhUNXZVeTBQVnpOZkktRmtPb3M2SWNzQnM1cGJGM256Y04tMDF3?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMirwFBVV95cUxOc2JNZjZhSW4yYVI5QXNkY0hVVFRxVlFDVV91cnkxUDlaX09tMTVpbHVnTWNiVk1hOGNuSVpQZDdZNzRQdU94d0RnZ3FVbV8wN2NBQkdQWmh3bm4wbS12SjRYdkdWYzNHaC0tdTBHOVRKdE9JZWZGdGxFVHNkU055eTRVVHlNRW0xX3JCQ3lVTHg3bUdDeXZ5T3R0aGFLTm5qa082d3BVNVhaTWZFVFVB?oc=5" target="_blank" rel="noopener noreferrer">IPVA 2027 poderá ser pago via Pix and Fazenda de SP alerta contra golpes</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Tribuna Liberal</span>
+                    <span class="separador">•</span>
+                    <span class="data">Seg, 28 Dec 2026 11:20:00 GMT</span>
+                </div>
+                <p class="resumo">Secretaria da Fazenda de São Paulo emite alerta de segurança contra golpes envolvendo pagamentos de IPVA via Pix. A iniciativa busca prevenir fraudes direcionadas aos contribuintes.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMirwFBVV95cUxOc2JNZjZhSW4yYVI5QXNkY0hVVFRxVlFDVV91cnkxUDlaX09tMTVpbHVnTWNiVk1hOGNuSVpQZDdZNzRQdU94d0RnZ3FVbV8wN2NBQkdQWmh3bm4wbS12SjRYdkdWYzNHaC0tdTBHOVRKdE9JZWZGdGxFVHNkU055eTRVVHlNRW0xX3JCQ3lVTHg3bUdDeXZ5T3R0aGFLTm5qa082d3BVNVhaTWZFVFVB?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMihwFBVV95cUxORGQzb21LU2k1b0U5MlBJR1NYRUNXc2otd1RNcWRoR08wTkttczBtVE1nUjRScEVIQXdleWNYMm0xczd0Z013dTNxVzF4SVdCaTJZc1ZSNjdJQTNVa294ZE43RDVTYndKaUttYWFvdzh4VWhYWFhoRmJRLWNVYjRTRnZsSXpzNkE?oc=5" target="_blank" rel="noopener noreferrer">Invasor acessa dados do Pix de 530 pessoas com contas do MP-PR</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Blog do Esmael</span>
+                    <span class="separador">•</span>
+                    <span class="data">Dom, 27 Dec 2026 12:12:49 GMT</span>
+                </div>
+                <p class="resumo">Uma invasão resultou no acesso indevido a dados de chaves Pix de 530 usuários com contas ligadas ao Ministério Público do Paraná. O incidente levanta preocupações sobre a segurança de dados no sistema de pagamentos.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMihwFBVV95cUxORGQzb21LU2k1b0U5MlBJR1NYRUNXc2otd1RNcWRoR08wTkttczBtVE1nUjRScEVIQXdleWNYMm0xczd0Z013dTNxVzF4SVdCaTJZc1ZSNjdJQTNVa294ZE43RDVTYndKaUttYWFvdzh4VWhYWFhoRmJRLWNVYjRTRnZsSXpzNkE?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+        </section>
+        </main>
+
+            <footer class="rodape-pagina">Monitoramento automatizado de imprensa • Abecs</footer>
+        </div>
+    </div>
+</body>
+</html>
