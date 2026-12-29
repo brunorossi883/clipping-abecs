@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clipping Executivo — Abecs</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f4f7f5;
+            color: #575756;
+            margin: 0;
+            padding: 28px 16px;
+            line-height: 1.65;
+        }
+        .layout-geral {
+            max-width: 1180px;
+            margin: 0 auto;
+            display: flex;
+            gap: 24px;
+            align-items: flex-start;
+        }
+        .sidebar {
+            width: 280px;
+            flex-shrink: 0;
+            position: sticky;
+            top: 24px;
+            max-height: calc(100vh - 48px);
+            overflow-y: auto;
+            background-color: #ffffff;
+            border: 1px solid #dfe6e2;
+            border-top: 4px solid #225334;
+            border-radius: 10px;
+            padding: 18px;
+        }
+        .sidebar-titulo {
+            margin: 0 0 12px 0;
+            font-size: 15px;
+            font-weight: 700;
+            color: #225334;
+            border-bottom: 1px solid #dfe6e2;
+            padding-bottom: 8px;
+        }
+        .grupo-ano > summary,
+        .grupo-mes > summary,
+        .grupo-dia > summary {
+            cursor: pointer;
+            list-style: none;
+            user-select: none;
+        }
+        .rotulo-ano {
+            font-weight: 700;
+            font-size: 14px;
+            color: #225334;
+            padding: 6px 4px;
+        }
+        .conteudo-ano {
+            padding-left: 10px;
+            border-left: 2px solid #dfe6e2;
+            margin-bottom: 8px;
+        }
+        .rotulo-mes {
+            font-weight: 700;
+            font-size: 13px;
+            color: #047c46;
+            padding: 5px 4px;
+        }
+        .conteudo-mes {
+            padding-left: 10px;
+            margin-bottom: 6px;
+        }
+        .rotulo-dia {
+            font-weight: 600;
+            font-size: 12.5px;
+            color: #575756;
+            padding: 4px 2px;
+        }
+        .lista-edicoes {
+            padding-left: 10px;
+            margin: 4px 0 8px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .link-edicao {
+            font-size: 12px;
+            color: #575756;
+            text-decoration: none;
+            padding: 4px 8px;
+            border-radius: 5px;
+            background-color: #f8faf9;
+        }
+        .link-edicao:hover,
+        .link-edicao.ativo {
+            background-color: #ffde0c;
+            color: #225334;
+            font-weight: 700;
+        }
+        .qtd-mini {
+            opacity: 0.8;
+        }
+        .conteudo-principal {
+            flex: 1;
+            min-width: 0;
+        }
+        .cabecalho {
+            background-color: #ffffff;
+            border: 1px solid #dfe6e2;
+            border-top: 5px solid #047c46;
+            border-radius: 10px;
+            padding: 24px 28px;
+            margin-bottom: 18px;
+        }
+        .barra-logo {
+            margin-bottom: 14px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #ffde0c;
+        }
+        .cabecalho h1 {
+            margin: 0 0 6px 0;
+            font-size: 21px;
+            font-weight: 700;
+            line-height: 1.35;
+            color: #225334;
+        }
+        .subtitulo {
+            margin: 0;
+            font-size: 13px;
+            color: #575756;
+        }
+        .aviso-topo {
+            font-size: 12.5px;
+            background-color: #ffffff;
+            border: 1px solid #dfe6e2;
+            border-left: 4px solid #9c9b52;
+            border-radius: 8px;
+            padding: 10px 16px;
+            margin-bottom: 24px;
+        }
+        .aviso-topo a {
+            color: #047c46;
+            font-weight: 700;
+            text-decoration: none;
+        }
+        .bloco-tema {
+            margin-bottom: 32px;
+        }
+        .bloco-cabecalho {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 2px solid #047c46;
+            padding-bottom: 8px;
+            margin-bottom: 18px;
+        }
+        .bloco-cabecalho h2 {
+            margin: 0;
+            font-size: 18px;
+            color: #225334;
+        }
+        .card {
+            background-color: #ffffff;
+            border: 1px solid #dfe6e2;
+            border-left: 5px solid #047c46;
+            border-radius: 8px;
+            padding: 20px 24px;
+            margin-bottom: 18px;
+        }
+        .manchete {
+            margin: 0 0 8px 0;
+            font-size: 17px;
+            font-weight: 700;
+            line-height: 1.42;
+        }
+        .manchete a {
+            color: #225334;
+            text-decoration: none;
+        }
+        .meta-linha {
+            font-size: 12.5px;
+            color: #575756;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+        .veiculo {
+            font-weight: 700;
+            color: #047c46;
+        }
+        .separador {
+            color: #9c9b52;
+            margin: 0 6px;
+        }
+        .resumo {
+            margin: 0 0 14px 0;
+            font-size: 14px;
+            line-height: 1.68;
+            color: #575756;
+        }
+        .card-rodape {
+            padding-top: 10px;
+            border-top: 1px solid #dfe6e2;
+        }
+        .link-materia {
+            font-size: 13px;
+            font-weight: 700;
+            color: #047c46;
+            text-decoration: none;
+        }
+        .vazio {
+            background-color: #ffffff;
+            border: 1px solid #dfe6e2;
+            border-radius: 8px;
+            padding: 28px;
+            text-align: center;
+            color: #575756;
+        }
+        .rodape-pagina {
+            margin-top: 28px;
+            padding-top: 14px;
+            border-top: 1px solid #dfe6e2;
+            text-align: center;
+            font-size: 12px;
+            color: #575756;
+        }
+        @media (max-width: 900px) {
+            .layout-geral {
+                flex-direction: column;
+            }
+            .sidebar {
+                position: static;
+                max-height: none;
+                overflow-y: visible;
+                width: 100%;
+                box-sizing: border-box;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="layout-geral">
+        <aside class="sidebar">
+            <h2 class="sidebar-titulo">Histórico de Edições</h2>
+            
+        <details class="grupo-ano" open>
+            <summary class="rotulo-ano">2026</summary>
+            <div class="conteudo-ano">
+                
+            <details class="grupo-mes" open>
+                <summary class="rotulo-mes">12 - Dezembro</summary>
+                <div class="conteudo-mes">
+                    
+                <details class="grupo-dia" open>
+                    <summary class="rotulo-dia">29/12/2026</summary>
+                    <div class="lista-edicoes">
+                        <a class="link-edicao" href="index.html">Atual 20:54 <span class="qtd-mini">(34)</span></a><a class="link-edicao ativo" href="clipping_2026-12-29_20-54.html">Edição 20:54 <span class="qtd-mini">(34)</span></a><a class="link-edicao" href="clipping_2026-12-29_14-14.html">Edição 14:14 <span class="qtd-mini">(55)</span></a><a class="link-edicao" href="clipping_2026-12-29_09-02.html">Edição 09:02 <span class="qtd-mini">(69)</span></a>
+                    </div>
+                </details>
+                
+                <details class="grupo-dia" open>
+                    <summary class="rotulo-dia">28/12/2026</summary>
+                    <div class="lista-edicoes">
+                        <a class="link-edicao" href="clipping_2026-12-28_13-05.html">Edição 13:05 <span class="qtd-mini">(33)</span></a>
+                    </div>
+                </details>
+                
+                <details class="grupo-dia" open>
+                    <summary class="rotulo-dia">22/12/2026</summary>
+                    <div class="lista-edicoes">
+                        <a class="link-edicao" href="clipping_2026-12-22_13-31.html">Edição 13:31 <span class="qtd-mini">(53)</span></a>
+                    </div>
+                </details>
+                
+                <details class="grupo-dia" open>
+                    <summary class="rotulo-dia">21/12/2026</summary>
+                    <div class="lista-edicoes">
+                        <a class="link-edicao" href="clipping_2026-12-21_14-49.html">Edição 14:49 <span class="qtd-mini">(0)</span></a><a class="link-edicao" href="clipping_2026-12-21_07-55.html">Edição 07:55 <span class="qtd-mini">(0)</span></a>
+                    </div>
+                </details>
+                
+                <details class="grupo-dia" open>
+                    <summary class="rotulo-dia">19/12/2026</summary>
+                    <div class="lista-edicoes">
+                        <a class="link-edicao" href="clipping_2026-12-19_21-26.html">Edição 21:26 <span class="qtd-mini">(27)</span></a>
+                    </div>
+                </details>
+                
+                <details class="grupo-dia" open>
+                    <summary class="rotulo-dia">18/12/2026</summary>
+                    <div class="lista-edicoes">
+                        <a class="link-edicao" href="clipping_2026-12-18_19-02.html">Edição 19:02 <span class="qtd-mini">(42)</span></a><a class="link-edicao" href="clipping_2026-12-18_13-38.html">Edição 13:38 <span class="qtd-mini">(54)</span></a>
+                    </div>
+                </details>
+                
+                <details class="grupo-dia" open>
+                    <summary class="rotulo-dia">17/12/2026</summary>
+                    <div class="lista-edicoes">
+                        <a class="link-edicao" href="clipping_2026-12-17_19-04.html">Edição 19:04 <span class="qtd-mini">(64)</span></a>
+                    </div>
+                </details>
+                
+                <details class="grupo-dia" open>
+                    <summary class="rotulo-dia">14/12/2026</summary>
+                    <div class="lista-edicoes">
+                        <a class="link-edicao" href="clipping_2026-12-14_13-13.html">Edição 13:13 <span class="qtd-mini">(47)</span></a>
+                    </div>
+                </details>
+                
+                <details class="grupo-dia" open>
+                    <summary class="rotulo-dia">11/12/2026</summary>
+                    <div class="lista-edicoes">
+                        <a class="link-edicao" href="clipping_2026-12-11_19-01.html">Edição 19:01 <span class="qtd-mini">(22)</span></a><a class="link-edicao" href="clipping_2026-12-11_16-34.html">Edição 16:34 <span class="qtd-mini">(26)</span></a><a class="link-edicao" href="clipping_2026-12-11_01-20.html">Edição 01:20 <span class="qtd-mini">(20)</span></a>
+                    </div>
+                </details>
+                
+                <details class="grupo-dia" open>
+                    <summary class="rotulo-dia">10/12/2026</summary>
+                    <div class="lista-edicoes">
+                        <a class="link-edicao" href="clipping_2026-12-10_13-08.html">Edição 13:08 <span class="qtd-mini">(34)</span></a>
+                    </div>
+                </details>
+                
+                <details class="grupo-dia" open>
+                    <summary class="rotulo-dia">08/12/2026</summary>
+                    <div class="lista-edicoes">
+                        <a class="link-edicao" href="clipping_2026-12-08_19-01.html">Edição 19:01 <span class="qtd-mini">(14)</span></a><a class="link-edicao" href="clipping_2026-12-08_15-08.html">Edição 15:08 <span class="qtd-mini">(12)</span></a><a class="link-edicao" href="clipping_2026-12-08_14-52.html">Edição 14:52 <span class="qtd-mini">(21)</span></a><a class="link-edicao" href="clipping_2026-12-08_13-08.html">Edição 13:08 <span class="qtd-mini">(32)</span></a>
+                    </div>
+                </details>
+                
+                <details class="grupo-dia" open>
+                    <summary class="rotulo-dia">07/12/2026</summary>
+                    <div class="lista-edicoes">
+                        <a class="link-edicao" href="clipping_2026-12-07_19-03.html">Edição 19:03 <span class="qtd-mini">(37)</span></a><a class="link-edicao" href="clipping_2026-12-07_13-13.html">Edição 13:13 <span class="qtd-mini">(38)</span></a>
+                    </div>
+                </details>
+                
+                <details class="grupo-dia" open>
+                    <summary class="rotulo-dia">04/12/2026</summary>
+                    <div class="lista-edicoes">
+                        <a class="link-edicao" href="clipping_2026-12-04_19-02.html">Edição 19:02 <span class="qtd-mini">(2)</span></a><a class="link-edicao" href="clipping_2026-12-04_17-17.html">Edição 17:17 <span class="qtd-mini">(37)</span></a><a class="link-edicao" href="clipping_2026-12-04_17-14.html">Edição 17:14 <span class="qtd-mini">(33)</span></a>
+                    </div>
+                </details>
+                
+                <details class="grupo-dia" open>
+                    <summary class="rotulo-dia">02/12/2026</summary>
+                    <div class="lista-edicoes">
+                        <a class="link-edicao" href="clipping_2026-12-02_17-07.html">Edição 17:07 <span class="qtd-mini">(4)</span></a><a class="link-edicao" href="clipping_2026-12-02_15-25.html">Edição 15:25 <span class="qtd-mini">(63)</span></a>
+                    </div>
+                </details>
+                
+                <details class="grupo-dia" open>
+                    <summary class="rotulo-dia">01/12/2026</summary>
+                    <div class="lista-edicoes">
+                        <a class="link-edicao" href="clipping_2026-12-01_09-11.html">Edição 09:11 <span class="qtd-mini">(26)</span></a>
+                    </div>
+                </details>
+                
+                </div>
+            </details>
+            
+            <details class="grupo-mes" open>
+                <summary class="rotulo-mes">11 - Novembro</summary>
+                <div class="conteudo-mes">
+                    
+                <details class="grupo-dia" open>
+                    <summary class="rotulo-dia">30/11/2026</summary>
+                    <div class="lista-edicoes">
+                        <a class="link-edicao" href="clipping_2026-11-30_16-59.html">Edição 16:59 <span class="qtd-mini">(7)</span></a><a class="link-edicao" href="clipping_2026-11-30_16-16.html">Edição 16:16 <span class="qtd-mini">(6)</span></a><a class="link-edicao" href="clipping_2026-11-30_15-44.html">Edição 15:44 <span class="qtd-mini">(7)</span></a><a class="link-edicao" href="clipping_2026-11-30_15-28.html">Edição 15:28 <span class="qtd-mini">(21)</span></a><a class="link-edicao" href="clipping_2026-11-30_15-05.html">Edição 15:05 <span class="qtd-mini">(80)</span></a><a class="link-edicao" href="clipping_2026-11-30_14-40.html">Edição 14:40 <span class="qtd-mini">(2)</span></a><a class="link-edicao" href="clipping_2026-11-30_13-15.html">Edição 13:15 <span class="qtd-mini">(10)</span></a><a class="link-edicao" href="clipping_2026-11-30_11-13.html">Edição 11:13 <span class="qtd-mini">(40)</span></a>
+                    </div>
+                </details>
+                
+                </div>
+            </details>
+            
+            </div>
+        </details>
+        
+        </aside>
+
+        <div class="conteudo-principal">
+            <header class="cabecalho">
+                <div class="barra-logo"><img src="assets/logo_abecs.png" alt="Logo Abecs" style="height: 42px; width: auto; display: block;" /></div>
+                <h1>Clipping Abecs</h1>
+                <p class="subtitulo">Gerado em 29/12/2026 às 20:54</p>
+            </header>
+
+            <div class="aviso-topo"><a href="index.html">Ir para a edição mais recente</a></div>
+
+            <main>
+        <section class="bloco-tema">
+            <div class="bloco-cabecalho">
+                <h2>Meios de pagamento</h2>
+            </div>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMiyAFBVV95cUxNNmtEWDB0RzRNYWRBZ05uLWxLVkVhUDB4cDZZYW9hN0JWTldGaThQQzZocDBUU2Z3MzZDU2dJLV9qeElKUDJ3NGU3SEVvVThxSllQbTNqOE5HZzI2eGloc2lQcjZXQy1fX3VFc05kSW4wbUlpenNtT2VDdXhXYmR0UDZTaTNSY3k5R2NsWk1kZG5fa21OOXBQSzB5OXF0QlRkS2MtZWE2WkRrVDJiQ1p6cTBrcnFDRjF5TjJTSEVDRWxCNnVGcWlKYg?oc=5" target="_blank" rel="noopener noreferrer">Oferta de empréstimo no Pix terá espera de 24 horas após autorização</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">UOL Economia</span>
+                    <span class="separador">•</span>
+                    <span class="data">Seg, 28 Dec 2026 23:56:03 GMT</span>
+                </div>
+                <p class="resumo">O Banco Central determinou um período de carência de 24 horas após a autorização para a contratação de empréstimos vinculados ao Pix. A medida visa coibir fraudes e garantir maior segurança financeira.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMiyAFBVV95cUxNNmtEWDB0RzRNYWRBZ05uLWxLVkVhUDB4cDZZYW9hN0JWTldGaThQQzZocDBUU2Z3MzZDU2dJLV9qeElKUDJ3NGU3SEVvVThxSllQbTNqOE5HZzI2eGloc2lQcjZXQy1fX3VFc05kSW4wbUlpenNtT2VDdXhXYmR0UDZTaTNSY3k5R2NsWk1kZG5fa21OOXBQSzB5OXF0QlRkS2MtZWE2WkRrVDJiQ1p6cTBrcnFDRjF5TjJTSEVDRWxCNnVGcWlKYg?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMijAFBVV95cUxQX0pUR1ktMVBGWHNrajJQTF9tbktHbTRiMlQ2Z2JMX3NJSGdaLVV1dUFOLUZTazFwSW9GMnhGeVdlTDA1YUF0SmF0ek4tUDc0OHZJX1RfUkdNeTNycmIzVmY3cHF0d0MtdE5GX0szeXlSRzF4OXExZ1ptX1NoOER0NU9HSy1yYmF6dXpmcQ?oc=5" target="_blank" rel="noopener noreferrer">Pix terá novas regras em 2027 para empréstimos, boletos e contas-salário</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">ISTOÉ DINHEIRO</span>
+                    <span class="separador">•</span>
+                    <span class="data">Ter, 29 Dec 2026 11:50:01 GMT</span>
+                </div>
+                <p class="resumo">O Banco Central anunciou atualizações nas normativas do Pix com novas diretrizes para operações de crédito, boletos e contas-salário, com vigência prevista para 2027.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMijAFBVV95cUxQX0pUR1ktMVBGWHNrajJQTF9tbktHbTRiMlQ2Z2JMX3NJSGdaLVV1dUFOLUZTazFwSW9GMnhGeVdlTDA1YUF0SmF0ek4tUDc0OHZJX1RfUkdNeTNycmIzVmY3cHF0d0MtdE5GX0szeXlSRzF4OXExZ1ptX1NoOER0NU9HSy1yYmF6dXpmcQ?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMiqgFBVV95cUxOZ0tfNFhvTExrV1pqU0YyN1J1UklXeDlrcEFmN0hSTU1uTjZPb184ZE4xVllWSDdOZkl4b0trM1pHUzNXVmlfWm5TcnpUcXNqRWlmX3czdXc3WHdHY1VjS1BIOUZoWWJSdG1nOWdFWTZLOVE2OG1FY1Rqa0M3VFVUeG92aF9DcXphYUpyZ1Izc3JqOC1IQW5nT0VaWEQxTGNQM2FQd1Nfd0oyUQ?oc=5" target="_blank" rel="noopener noreferrer">Rotativo do cartão sobe a 452,4% ao ano em novembro, aponta BC</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">ativovirtual.com.br</span>
+                    <span class="separador">•</span>
+                    <span class="data">Ter, 29 Dec 2026 16:16:20 GMT</span>
+                </div>
+                <p class="resumo">Dados divulgados pelo Banco Central indicam alta na taxa de juros do rotativo do cartão de crédito em novembro. O patamar médio atingiu 452,4% ao ano.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMiqgFBVV95cUxOZ0tfNFhvTExrV1pqU0YyN1J1UklXeDlrcEFmN0hSTU1uTjZPb184ZE4xVllWSDdOZkl4b0trM1pHUzNXVmlfWm5TcnpUcXNqRWlmX3czdXc3WHdHY1VjS1BIOUZoWWJSdG1nOWdFWTZLOVE2OG1FY1Rqa0M3VFVUeG92aF9DcXphYUpyZ1Izc3JqOC1IQW5nT0VaWEQxTGNQM2FQd1Nfd0oyUQ?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMiuwFBVV95cUxQX290SjVoNFZMcHJDc2JlMnhQSUZ4YzVrVmNzOGdWdzl0RERFVFI1bHpDSnFuTlE4NVFxeUVEOU93bUJPdmN2bjlHMk5WS3Uwb0lSeTA4dGNWUm5IR3NEYW9zTlBjamwyWHNJWU92OTByTFdrY2RUbDZtNmE2SmVDdmpNNFZvQzBwdndYcmZla0NycWRnazA0akI4RENZU2FhRWlhb2JfUDVRZ1JvU3dkOU00d21xY1lwbGR3?oc=5" target="_blank" rel="noopener noreferrer">Vem aí! iFood começa a testar cartão de crédito Visa com cashback, clube e entregas grátis</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Melhores Cartões</span>
+                    <span class="separador">•</span>
+                    <span class="data">Ter, 29 Dec 2026 20:59:33 GMT</span>
+                </div>
+                <p class="resumo">O iFood iniciou os testes para o lançamento de seu próprio cartão de crédito em parceria com a bandeira Visa, oferecendo benefícios como cashback e vantagens em entregas.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMiuwFBVV95cUxQX290SjVoNFZMcHJDc2JlMnhQSUZ4YzVrVmNzOGdWdzl0RERFVFI1bHpDSnFuTlE4NVFxeUVEOU93bUJPdmN2bjlHMk5WS3Uwb0lSeTA4dGNWUm5IR3NEYW9zTlBjamwyWHNJWU92OTByTFdrY2RUbDZtNmE2SmVDdmpNNFZvQzBwdndYcmZla0NycWRnazA0akI4RENZU2FhRWlhb2JfUDVRZ1JvU3dkOU00d21xY1lwbGR3?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMiowFBVV95cUxOMkprbFY3RlVvWmVWT1JnQjhiWllXbzVmNEZ0SXJTYUhjRFdYQnFUZElxcnN1Zi1MODI0UnFUTHQwM1BHNkRjd0xmVXVzZW9Jb3M5ZzFoWXJSYjFzckU4UkRMVW9EaGNhQ3d3Z3F0Nmw2aTVaRFI2bGMwWHhrbkxJajV3T1BaLU02a1h1bEFJMUpMMTRSdkNaUWJvckZmaGUxWWVv?oc=5" target="_blank" rel="noopener noreferrer">Uso do rotativo do cartão bate recorde de R$ 425 bilhões; veja o que muda em julho de 2027</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">www.diariodenoticias.com.br</span>
+                    <span class="separador">•</span>
+                    <span class="data">Ter, 29 Dec 2026 04:14:38 GMT</span>
+                </div>
+                <p class="resumo">O volume de utilização do crédito rotativo do cartão atingiu patamar recorde. A matéria aborda projeções e mudanças previstas para o setor de cartões.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMiowFBVV95cUxOMkprbFY3RlVvWmVWT1JnQjhiWllXbzVmNEZ0SXJTYUhjRFdYQnFUZElxcnN1Zi1MODI0UnFUTHQwM1BHNkRjd0xmVXVzZW9Jb3M5ZzFoWXJSYjFzckU4UkRMVW9EaGNhQ3d3Z3F0Nmw2aTVaRFI2bGMwWHhrbkxJajV3T1BaLU02a1h1bEFJMUpMMTRSdkNaUWJvckZmaGUxWWVv?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMiuAFBVV95cUxNOHRYMTNVc215Q1lxNjVrME9aMmhON3F1MG9BQmpObGFKMXVFRzNmb2ZZYnRBaG9IeThsaFhlaDNSUWRZVUZlVVY0YU9VYlRCdUFXTTNqajNVTlMyOXFsNU1rX2NHaEV6TWcwMzQ3blpFRGZyXzZjNHZYNmdXZHJ6T0ljWDBNeTAxMEJteWhFQTQ5ZnhDUTJJUGZCUkVBMi1WMWR3Yk5lUUhmRU1wRUN3YVY4SV9oODNL?oc=5" target="_blank" rel="noopener noreferrer">Juro médio do rotativo do cartão de crédito subiu a 452,4% ao ano, em novembro, mostra BC</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">PE Notícias</span>
+                    <span class="separador">•</span>
+                    <span class="data">Ter, 29 Dec 2026 03:02:30 GMT</span>
+                </div>
+                <p class="resumo">Dados divulgados pelo Banco Central mostram a alta na taxa de juros do crédito rotativo do cartão de crédito em novembro.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMiuAFBVV95cUxNOHRYMTNVc215Q1lxNjVrME9aMmhON3F1MG9BQmpObGFKMXVFRzNmb2ZZYnRBaG9IeThsaFhlaDNSUWRZVUZlVVY0YU9VYlRCdUFXTTNqajNVTlMyOXFsNU1rX2NHaEV6TWcwMzQ3blpFRGZyXzZjNHZYNmdXZHJ6T0ljWDBNeTAxMEJteWhFQTQ5ZnhDUTJJUGZCUkVBMi1WMWR3Yk5lUUhmRU1wRUN3YVY4SV9oODNL?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMiqgFBVV95cUxPRzY1MVVsYWF2ejRQRWxKaEFrSmFkS01CZWlQejRrMjZsOGtoWW5TX2pqU1pJa2tzbG5OajE0b202enExX1c3bEo4R0QwMHlJY3JkWkRER1hYTDg1VEdJM3plWkk3RXdKSC1YRHlva3ZqUVRlTEQxeXY4Tmtvdk5fekZJX0plVER0dHdnNFAyZnhKSjUtMkt3bmtXYnZRUDg1X056M18yNExHUQ?oc=5" target="_blank" rel="noopener noreferrer">Banco Central anuncia mudanças no Pix em 2027; entenda as novas regras</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">ICL Notícias</span>
+                    <span class="separador">•</span>
+                    <span class="data">Ter, 29 Dec 2026 12:23:04 GMT</span>
+                </div>
+                <p class="resumo">O Banco Central anunciou novas diretrizes e regras para o funcionamento do Pix com previsão de implementação para os próximos anos. As medidas visam aumentar a segurança e a transparência nas transações.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMiqgFBVV95cUxPRzY1MVVsYWF2ejRQRWxKaEFrSmFkS01CZWlQejRrMjZsOGtoWW5TX2pqU1pJa2tzbG5OajE0b202enExX1c3bEo4R0QwMHlJY3JkWkRER1hYTDg1VEdJM3plWkk3RXdKSC1YRHlva3ZqUVRlTEQxeXY4Tmtvdk5fekZJX0plVER0dHdnNFAyZnhKSjUtMkt3bmtXYnZRUDg1X056M18yNExHUQ?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMivgFBVV95cUxNUFA3ZnBLaEJlbnRDZU5lX084cWc5a08wanNja1FSVDEyVkdmVXRhTDJXbURqaEJSSVRwZ29Eczl6SzNBbDB0T2RlMWQ4bEZnRFlWR3ptU1FZbFhSV1ZpUTdBYldZOE9sUnlwaTJndHA4OG1tdzFWMzZYLTZlSHZwTTVCbjdzdlg1REN1TzFfS05NejVadjlJa1RESnBreUdOcmZZUWNVejdCQmlEN01IN1lLcFpoNmNSMlllTXln?oc=5" target="_blank" rel="noopener noreferrer">BC anuncia novas regras de proteção e transparência para usuários do Pix; veja o que muda</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">meutudo</span>
+                    <span class="separador">•</span>
+                    <span class="data">Ter, 29 Dec 2026 18:24:47 GMT</span>
+                </div>
+                <p class="resumo">Novas determinações do Banco Central buscam reforçar a proteção dos usuários do Pix. As alterações incluem novas exigências de transparência e salvaguardas em operações.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMivgFBVV95cUxNUFA3ZnBLaEJlbnRDZU5lX084cWc5a08wanNja1FSVDEyVkdmVXRhTDJXbURqaEJSSVRwZ29Eczl6SzNBbDB0T2RlMWQ4bEZnRFlWR3ptU1FZbFhSV1ZpUTdBYldZOE9sUnlwaTJndHA4OG1tdzFWMzZYLTZlSHZwTTVCbjdzdlg1REN1TzFfS05NejVadjlJa1RESnBreUdOcmZZUWNVejdCQmlEN01IN1lLcFpoNmNSMlllTXln?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMiswFBVV95cUxNVTc4Qm9ldHdWMk4yQ3lmYnZEQWt3WENGdTRmaVNwVld0TWl0N2h5bWZJMkFyaWtPd3RVRGp5TE5KaDgwaU5ab3pPcy1QbVVDTmxsRFhrdzRfTWdZQnIxdE1KTjdwVUpMcTNLSjR0ZDd1ZU93RWJOV3hEN1Vla2hIZkw5OG1xeDBpd1lGR2VuSGl1dUhaRkFMc1dNNWRUazA2dmp3eUd5eTdEb1I4cUI1MG9qbw?oc=5" target="_blank" rel="noopener noreferrer">Banestes recebe prazo de 48 horas para explicar apagão do Pix ao MPES</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">A Gazeta</span>
+                    <span class="separador">•</span>
+                    <span class="data">Ter, 29 Dec 2026 20:43:00 GMT</span>
+                </div>
+                <p class="resumo">O Ministério Público do Espírito Santo notificou a instituição financeira para prestar esclarecimentos oficiais sobre a instabilidade sistêmica registrada recentemente no sistema de pagamentos.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMiswFBVV95cUxNVTc4Qm9ldHdWMk4yQ3lmYnZEQWt3WENGdTRmaVNwVld0TWl0N2h5bWZJMkFyaWtPd3RVRGp5TE5KaDgwaU5ab3pPcy1QbVVDTmxsRFhrdzRfTWdZQnIxdE1KTjdwVUpMcTNLSjR0ZDd1ZU93RWJOV3hEN1Vla2hIZkw5OG1xeDBpd1lGR2VuSGl1dUhaRkFMc1dNNWRUazA2dmp3eUd5eTdEb1I4cUI1MG9qbw?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMipwFBVV95cUxNa0xpY2M5WEVLenFKWm9rd3RqYzFlMnowYXBnTHNVVTVqM0lGNFVJeEk3QmZ4LXJuUWRnVHUxcmpuTDJ5TkpwSkhQZkpfLVRIdEhIY1kwN19GNThzVExsNkRXSnVFRWN6VmdLRERDWG5TdjcySklfR3ZQT0pmZlRIdUxFTXlYVlpIVEpxdEVmaEcwQVFWb2xCZHJLa051d2U4S1Nod0tQcw?oc=5" target="_blank" rel="noopener noreferrer">PIX: empréstimo usando a modalidade terá novas regras; conheça</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Administradores</span>
+                    <span class="separador">•</span>
+                    <span class="data">Ter, 29 Dec 2026 13:45:03 GMT</span>
+                </div>
+                <p class="resumo">O Banco Central anunciou novas regras para ofertas de empréstimos utilizando o Pix, que entram em vigor a partir de 2027. A medida impacta a dinâmica entre bancos tradicionais e fintechs no ecossistema de pagamentos.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMipwFBVV95cUxNa0xpY2M5WEVLenFKWm9rd3RqYzFlMnowYXBnTHNVVTVqM0lGNFVJeEk3QmZ4LXJuUWRnVHUxcmpuTDJ5TkpwSkhQZkpfLVRIdEhIY1kwN19GNThzVExsNkRXSnVFRWN6VmdLRERDWG5TdjcySklfR3ZQT0pmZlRIdUxFTXlYVlpIVEpxdEVmaEcwQVFWb2xCZHJLa051d2U4S1Nod0tQcw?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMirAFBVV95cUxOeTYzR3ZndW1wY2RnNDNkbDhSOUloa2ZkNGl3eUdpZW5pNjBoZUloNXZpcEZzMmJWQTZ1R2txeXhSQVIyVkRhV1VzaHBqVG1EV0pxcU9qdHJGV2JhOUFVOGpYb3Q1Y0xJcUQyR2dQVGxjRE9lcHJ5NmsyNDJjcEd1dVhNeEFkOG05X3lBNXZ2UWhzRGx4Zms5NTFrQ1c5dVlmVGJwMjlGNFpwQnpW?oc=5" target="_blank" rel="noopener noreferrer">Banco Central vai exigir autorização prévia para oferecer empréstimo no PIX</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Fan F1</span>
+                    <span class="separador">•</span>
+                    <span class="data">Ter, 29 Dec 2026 17:31:00 GMT</span>
+                </div>
+                <p class="resumo">O Banco Central determinou novas exigências e autorização prévia para a oferta de modalidades de crédito utilizando o Pix. A medida visa aumentar a segurança e a transparência nas transações de pagamento.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMirAFBVV95cUxOeTYzR3ZndW1wY2RnNDNkbDhSOUloa2ZkNGl3eUdpZW5pNjBoZUloNXZpcEZzMmJWQTZ1R2txeXhSQVIyVkRhV1VzaHBqVG1EV0pxcU9qdHJGV2JhOUFVOGpYb3Q1Y0xJcUQyR2dQVGxjRE9lcHJ5NmsyNDJjcEd1dVhNeEFkOG05X3lBNXZ2UWhzRGx4Zms5NTFrQ1c5dVlmVGJwMjlGNFpwQnpW?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMivgFBVV95cUxPTjNvcENzbG5CN01nQ2daeFRWbjUxbVFGLVZ6UjVPeHhDb0xOVHB6dFE5VE9oMDk4cFpsNGdrOUp0MzVDZUVxSXZmNUlKN2VfYkg1c25Gb3o3YWZnSVBTU3Ayd25wZ2F5ZkR3c0F3SFpRS0JfUU53Vm11RGxnMVlQX05BV2JuZ3NXM25La0FwOFRDR0xkakVmUlc5MWtJMnYyNVl1Z0U1al9yVG4tbzd0Sm54R2Jaa0FuZnJBLVl30gHMAUFVX3lxTFA5UjlSWE5rMjNIMFlERXZwWVRZMV84VXJBSFYxVlZTdUxHM05DaTFHZUgySmhXbTI5YkNFWWZxRmgyU0liNC1RazlSai1BQ2hUZzNlODBVUVdFc0xzenlTb2VfQndibHc4YV9xYmJfWW82Si01UE5NMnA3S1IyWkxBbmkxODZKa1d3aGJxSVJtYjhjOWxBUmdRR2FqTGV6OFdySXdGcmt6eTJlbHFsMTNPa2lFa1FxOVkxZUtXYXk4SWlDY2Z5aXFHMnRQaA?oc=5" target="_blank" rel="noopener noreferrer">Pix não terá taxação em 2027, mas passa por três rodadas de mudanças</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Economia Real</span>
+                    <span class="separador">•</span>
+                    <span class="data">Ter, 29 Dec 2026 08:00:00 GMT</span>
+                </div>
+                <p class="resumo">O meio de pagamento instantâneo Pix não será taxado para pessoas físicas em 2027, mas o Banco Central programou novas rodadas de atualizações regulatórias e funcionais ao longo do ano.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMivgFBVV95cUxPTjNvcENzbG5CN01nQ2daeFRWbjUxbVFGLVZ6UjVPeHhDb0xOVHB6dFE5VE9oMDk4cFpsNGdrOUp0MzVDZUVxSXZmNUlKN2VfYkg1c25Gb3o3YWZnSVBTU3Ayd25wZ2F5ZkR3c0F3SFpRS0JfUU53Vm11RGxnMVlQX05BV2JuZ3NXM25La0FwOFRDR0xkakVmUlc5MWtJMnYyNVl1Z0U1al9yVG4tbzd0Sm54R2Jaa0FuZnJBLVl30gHMAUFVX3lxTFA5UjlSWE5rMjNIMFlERXZwWVRZMV84VXJBSFYxVlZTdUxHM05DaTFHZUgySmhXbTI5YkNFWWZxRmgyU0liNC1RazlSai1BQ2hUZzNlODBVUVdFc0xzenlTb2VfQndibHc4YV9xYmJfWW82Si01UE5NMnA3S1IyWkxBbmkxODZKa1d3aGJxSVJtYjhjOWxBUmdRR2FqTGV6OFdySXdGcmt6eTJlbHFsMTNPa2lFa1FxOVkxZUtXYXk4SWlDY2Z5aXFHMnRQaA?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMigAFBVV95cUxQbmJCSEtxa0x5a19qU3hPeFhOelYzVUdvZ3ZicnJmWnlTV1kzUUhCcm1ubjdscm9XSXk0WVAtQThqY05zSXk0V1FNRmNhUXJ6c1hIel9MTU5KRUhnZTdSRXlBalZLaG1FMmlzUUFzYzVHQXlsakk1bjlrWUVfRmhoVg?oc=5" target="_blank" rel="noopener noreferrer">Banco Central muda regras para o Pix em 2027; veja o que muda para clientes</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">SCC10</span>
+                    <span class="separador">•</span>
+                    <span class="data">Ter, 29 Dec 2026 18:13:13 GMT</span>
+                </div>
+                <p class="resumo">O Banco Central anunciou atualizações nas normativas do Pix para o próximo ano, impactando a experiência de usuários e instituições financeiras. As mudanças abordam critérios de segurança e novas funcionalidades.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMigAFBVV95cUxQbmJCSEtxa0x5a19qU3hPeFhOelYzVUdvZ3ZicnJmWnlTV1kzUUhCcm1ubjdscm9XSXk0WVAtQThqY05zSXk0V1FNRmNhUXJ6c1hIel9MTU5KRUhnZTdSRXlBalZLaG1FMmlzUUFzYzVHQXlsakk1bjlrWUVfRmhoVg?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMiwwFBVV95cUxNMGlWdUZnaC1BRElJZFR4b0tzSEpwcmFONjFha3dQeVFSaDhLUDljZG9Nd2tXR1UwUWZURGt6OFNQVF8tanBUYTBaYjVCd1JnUUpncGg0MEdjanRVN05sdkdLdElFWFMybUo1aW9RWFRyMjNNRkZGQ2RaX21XOGZjOVdBZVFlNmo0cEdGeWdlUEhPRGtnWS1sM0FBV1RoaXJNRG9mVC13WHAxY2NReG1FeFNoRnVQZmEzdDcwdC16M1RqVWs?oc=5" target="_blank" rel="noopener noreferrer">BC amplia regras de transparência para oferta de empréstimos pelo Pix</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Rádio Alvorada FM</span>
+                    <span class="separador">•</span>
+                    <span class="data">Ter, 29 Dec 2026 13:49:46 GMT</span>
+                </div>
+                <p class="resumo">Novas diretrizes do Banco Central estabelecem exigências adicionais de transparência para as instituições que oferecem linhas de crédito atreladas ao sistema de pagamentos instantâneos. O objetivo é proteger os consumidores de endividamento excessivo.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMiwwFBVV95cUxNMGlWdUZnaC1BRElJZFR4b0tzSEpwcmFONjFha3dQeVFSaDhLUDljZG9Nd2tXR1UwUWZURGt6OFNQVF8tanBUYTBaYjVCd1JnUUpncGg0MEdjanRVN05sdkdLdElFWFMybUo1aW9RWFRyMjNNRkZGQ2RaX21XOGZjOVdBZVFlNmo0cEdGeWdlUEhPRGtnWS1sM0FBV1RoaXJNRG9mVC13WHAxY2NReG1FeFNoRnVQZmEzdDcwdC16M1RqVWs?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMitAFBVV95cUxQbVI5Y0hmUjFPems2a3pFckg1SEgxRmJMX2UyVjZBdkNxWTk2ZlBHblQ0NXlHTENSbDd6ZkhuT0lRR09Hd1BIc0tZQ1RWYUlDMEltTnE4YTdBdkhqQWN1dHRUcElfUDdIaVdKZjlvM2ZGakN0V2ZYUHUyOVVyUnVQNll2VFZHMGN1Y0NvbVZMOGY4bmJKNFI2U0hhb3hIbTdRWG1UOGgzczE3ZS1OSHJZU0poTlo?oc=5" target="_blank" rel="noopener noreferrer">Banco Central exigirá autorização prévia para oferta de empréstimos pelo Pix</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">RO Acontece</span>
+                    <span class="separador">•</span>
+                    <span class="data">Ter, 29 Dec 2026 18:04:50 GMT</span>
+                </div>
+                <p class="resumo">O Banco Central determinou novas regras que exigem autorização prévia para a oferta de operações de crédito vinculadas ao Pix. A medida visa proteger os usuários e regular o ecossistema de pagamentos instantâneos.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMitAFBVV95cUxQbVI5Y0hmUjFPems2a3pFckg1SEgxRmJMX2UyVjZBdkNxWTk2ZlBHblQ0NXlHTENSbDd6ZkhuT0lRR09Hd1BIc0tZQ1RWYUlDMEltTnE4YTdBdkhqQWN1dHRUcElfUDdIaVdKZjlvM2ZGakN0V2ZYUHUyOVVyUnVQNll2VFZHMGN1Y0NvbVZMOGY4bmJKNFI2U0hhb3hIbTdRWG1UOGgzczE3ZS1OSHJZU0poTlo?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMiigFBVV95cUxPTHI5RFV4THhYVVlyTDkyVzBjaHhjWmducXRVSWJuZVk4cmVFMm5zdno2TkhYbkNDM2RMVHAtaTZ6OERjXzQzLXJocWR5LVpDU0lyOUxOS2lCUThPUmxZdWZXTkZGRlc5YmdfaGcyQWJxX1JqUUNkclVXclo0cWdhZEhSYXJGWjNIb3c?oc=5" target="_blank" rel="noopener noreferrer">Banco Central endurece normas para empréstimos via Pix e define prazo de adaptação</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">primeira página sc</span>
+                    <span class="separador">•</span>
+                    <span class="data">Ter, 29 Dec 2026 23:29:02 GMT</span>
+                </div>
+                <p class="resumo">O Banco Central anunciou novas regras e prazos de adaptação para a modalidade de empréstimos utilizando o Pix. A medida visa trazer mais segurança e controle para as operações de crédito instantâneo.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMiigFBVV95cUxPTHI5RFV4THhYVVlyTDkyVzBjaHhjWmducXRVSWJuZVk4cmVFMm5zdno2TkhYbkNDM2RMVHAtaTZ6OERjXzQzLXJocWR5LVpDU0lyOUxOS2lCUThPUmxZdWZXTkZGRlc5YmdfaGcyQWJxX1JqUUNkclVXclo0cWdhZEhSYXJGWjNIb3c?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMigwFBVV95cUxNUnB4cWJmNTVSM2FEc0l2Mk5ZYm14dnctU2tuTDV2Q2ZtUlVMQTJ3d3ctTnZQWTJnclpyeGx2dzFCd2ZtaXdub3JyZVRPWXVtOUVKcldkM1lTVlU5TGZLTnUyZF90SU9TTC1zN3MtZTk5NVgxVzMxR24zNmEwVWdZSWZBVQ?oc=5" target="_blank" rel="noopener noreferrer">BC atualiza regras sobre empréstimo no Pix</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Revista Oeste</span>
+                    <span class="separador">•</span>
+                    <span class="data">Ter, 29 Dec 2026 21:05:49 GMT</span>
+                </div>
+                <p class="resumo">O Banco Central atualizou as normativas que regem as operações de crédito e empréstimo utilizando o Pix, estabelecendo novas diretrizes para o setor. A medida busca trazer maior clareza e controle para as transações de pagamento instantâneo com finalidade de crédito.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMigwFBVV95cUxNUnB4cWJmNTVSM2FEc0l2Mk5ZYm14dnctU2tuTDV2Q2ZtUlVMQTJ3d3ctTnZQWTJnclpyeGx2dzFCd2ZtaXdub3JyZVRPWXVtOUVKcldkM1lTVlU5TGZLTnUyZF90SU9TTC1zN3MtZTk5NVgxVzMxR24zNmEwVWdZSWZBVQ?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMixwFBVV95cUxPa2g3NGJ0cXFkX1ZsSFd6QkhfdmlKZEJlb2RBdnpIa3Q2Vmd5cGdwMGNiNl9VbktTbldoUGlFel9QWlZGRkh3WWNTZFhJZmQxWUVQQnphZ293Z1lxS2JxOVBsVnNqTXVrdjktSUpoYjZXVjFEcGlDXzBkbFFjWGlKbmRkenJhblU2VnhuRUhYMkpsSUdBdkpPNmdQaFZsakhMb0tnZ01XQmxDc3R1Q251VFZ3NXZxRnNfbFdFUkMtNVRYT0ZSemhZ?oc=5" target="_blank" rel="noopener noreferrer">Banco Central Anuncia Novas Regras para Empréstimos via Pix com Foco na Transparência</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Jornal Digital da Região Oeste</span>
+                    <span class="separador">•</span>
+                    <span class="data">Ter, 29 Dec 2026 15:15:14 GMT</span>
+                </div>
+                <p class="resumo">O Banco Central divulgou novas exigências regulatórias para a modalidade de crédito via Pix. As mudanças visam ampliar a transparência nas operações e proteger os usuários de pagamentos instantâneos.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMixwFBVV95cUxPa2g3NGJ0cXFkX1ZsSFd6QkhfdmlKZEJlb2RBdnpIa3Q2Vmd5cGdwMGNiNl9VbktTbldoUGlFel9QWlZGRkh3WWNTZFhJZmQxWUVQQnphZ293Z1lxS2JxOVBsVnNqTXVrdjktSUpoYjZXVjFEcGlDXzBkbFFjWGlKbmRkenJhblU2VnhuRUhYMkpsSUdBdkpPNmdQaFZsakhMb0tnZ01XQmxDc3R1Q251VFZ3NXZxRnNfbFdFUkMtNVRYT0ZSemhZ?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMi_wFBVV95cUxPWkVkUFlRWElLcTQ3T1dILTdyc3ZEX2EtZzNJUEQ4UXljSFhvTzNqOXJTS3AyMkpJWW1Dc3FFNkhQZGdnbFhKdmpGdWNNUDNzQTBxTFB6WGl3b012aHJfY0RuOXJlM1FTMVVRcER6WUJocGp0a0QtX1A5WklTaHRmbmEya0p2RmdpcGR2WFlzTnVoSy1neDRkSzEwUmRDd0x6TDBwU2RqMDlVb2tHNmRXSjI0bnlMdHhsRmdmdWZ1akhUYWtBNm5tRnM5dEdnSFo3c205VTJhM19EeTlDT1dTWkpZRTVxUGV6Q1dUbHhaM0VSTzNVeGlfdmNOb3VJZjQ?oc=5" target="_blank" rel="noopener noreferrer">Banco Central endurece regras para crédito no Pix e exige transparência sobre custo total da operação</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Termômetro da Política</span>
+                    <span class="separador">•</span>
+                    <span class="data">Ter, 29 Dec 2026 13:20:00 GMT</span>
+                </div>
+                <p class="resumo">O Banco Central implementou normas mais rígidas para o crédito oferecido através do Pix, determinando que as instituições financeiras detalhem claramente o custo total da operação para os clientes. A regulamentação impacta diretamente o arranjo de pagamentos instantâneos.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMi_wFBVV95cUxPWkVkUFlRWElLcTQ3T1dILTdyc3ZEX2EtZzNJUEQ4UXljSFhvTzNqOXJTS3AyMkpJWW1Dc3FFNkhQZGdnbFhKdmpGdWNNUDNzQTBxTFB6WGl3b012aHJfY0RuOXJlM1FTMVVRcER6WUJocGp0a0QtX1A5WklTaHRmbmEya0p2RmdpcGR2WFlzTnVoSy1neDRkSzEwUmRDd0x6TDBwU2RqMDlVb2tHNmRXSjI0bnlMdHhsRmdmdWZ1akhUYWtBNm5tRnM5dEdnSFo3c205VTJhM19EeTlDT1dTWkpZRTVxUGV6Q1dUbHhaM0VSTzNVeGlfdmNOb3VJZjQ?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMirAFBVV95cUxQYmdLRGczb21mU1dtT08ydWhoMHVwdmw5NUxXV3R6OVc2c2xnTk5KTHdKckhreEE0ekRPc3lSQXA3MU5qUVlPOWJEVnp4S3FZQUtOU1hyYlhQVkdjYWtsNHJyWGJwZTdyUEh1Q3pxNWhLRE1HWXNRNTdpR3k4dTIzaGZ2Qk1MZVJrandNTG1velpvSmVSVnNicy1iZENpSWhFWUxualJmUHB3cHNJ?oc=5" target="_blank" rel="noopener noreferrer">Banco Central muda regras do Pix para crédito, cobranças e contas-salário</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">EG NEWS</span>
+                    <span class="separador">•</span>
+                    <span class="data">Ter, 29 Dec 2026 13:19:18 GMT</span>
+                </div>
+                <p class="resumo">Novas diretrizes do Banco Central alteram o funcionamento de serviços atrelados ao Pix, incluindo modalidades de crédito e rotinas de cobrança. As mudanças buscam aprimorar a segurança jurídica e a eficiência do ecossistema de pagamentos.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMirAFBVV95cUxQYmdLRGczb21mU1dtT08ydWhoMHVwdmw5NUxXV3R6OVc2c2xnTk5KTHdKckhreEE0ekRPc3lSQXA3MU5qUVlPOWJEVnp4S3FZQUtOU1hyYlhQVkdjYWtsNHJyWGJwZTdyUEh1Q3pxNWhLRE1HWXNRNTdpR3k4dTIzaGZ2Qk1MZVJrandNTG1velpvSmVSVnNicy1iZENpSWhFWUxualJmUHB3cHNJ?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMizAFBVV95cUxPMHdxaXJDVFlvUTl4VnlLaml6eEZ6YU9LQUtxZmdQTXlqdDZJSlMycDBuaEhFb3dNaDhvVWxPbThaeHNfNndGeXUwTGZWMVNjbEdSZUJYaDJrbkthR2RlWktlTUY1cHJRZk9TeHVCZmZPRFROREJaLU1XOWdsZkM0cHhVR2o0RFc0TXZVVXd3ajJlSzZ0ZmliaWVmQ25VbENyejBvSVNuYWFEUHhCYmtEUXhSUXNOeWlicHdfa1p6dXJyWlFmVGgxbnF6SVE?oc=5" target="_blank" rel="noopener noreferrer">Banco Central estabelece novas regras para empréstimos durante pagamentos por Pix a partir de julho de 2027</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">AcreNews</span>
+                    <span class="separador">•</span>
+                    <span class="data">Ter, 29 Dec 2026 19:47:50 GMT</span>
+                </div>
+                <p class="resumo">O Banco Central definiu novas normativas para a oferta de crédito e empréstimos durante transações via Pix, exigindo autorização prévia e prazo de 24 horas para visualização.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMizAFBVV95cUxPMHdxaXJDVFlvUTl4VnlLaml6eEZ6YU9LQUtxZmdQTXlqdDZJSlMycDBuaEhFb3dNaDhvVWxPbThaeHNfNndGeXUwTGZWMVNjbEdSZUJYaDJrbkthR2RlWktlTUY1cHJRZk9TeHVCZmZPRFROREJaLU1XOWdsZkM0cHhVR2o0RFc0TXZVVXd3ajJlSzZ0ZmliaWVmQ25VbENyejBvSVNuYWFEUHhCYmtEUXhSUXNOeWlicHdfa1p6dXJyWlFmVGgxbnF6SVE?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMiqgFBVV95cUxPWlQwN2FoX2wtRnJ0ZHVtVUloeFFNYnNBYUhLQ3VjWG1mOTFBZkdxZlNqLTdaMjJPV0FmcVlMUEFJV24yYVh6ZkIwdDFKTm8wZ0VrM0xFZWIzZ0tVc3puSVZFR1Awc2ZjU2RxLVFiSzFoRGJKcWpPamhLdjNETEFhNHhXdkJlOWxwSzZXOC1sdy1Dd25Ba1BCNFkxdTRlVUN2ZzZEQUdURmt0Zw?oc=5" target="_blank" rel="noopener noreferrer">Pix com empréstimo terá novas regras a partir de 2027; veja o que muda</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">BHAZ</span>
+                    <span class="separador">•</span>
+                    <span class="data">Ter, 29 Dec 2026 15:03:39 GMT</span>
+                </div>
+                <p class="resumo">O Banco Central anunciou novas diretrizes e regras para a modalidade de empréstimo via Pix, com foco em ampliar a proteção ao consumidor. As mudanças entram em vigor a partir de 2027.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMiqgFBVV95cUxPWlQwN2FoX2wtRnJ0ZHVtVUloeFFNYnNBYUhLQ3VjWG1mOTFBZkdxZlNqLTdaMjJPV0FmcVlMUEFJV24yYVh6ZkIwdDFKTm8wZ0VrM0xFZWIzZ0tVc3puSVZFR1Awc2ZjU2RxLVFiSzFoRGJKcWpPamhLdjNETEFhNHhXdkJlOWxwSzZXOC1sdy1Dd25Ba1BCNFkxdTRlVUN2ZzZEQUdURmt0Zw?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMiogFBVV95cUxONG85UU1scFNvSFFFRFRiWGE4dkVSelk0amlsTHVHNF8zc0VHTXExY0R3ZWppLVQ5ZTNUM1N0SFdwd2dxV21KemZibXVEaThnUnlpSmlsdGQ3cU5GVGYwb1djdDJ4ajdLcFB4TnBDZTlPSmxFNFFWTjJxb2dlYWxOUHdwZUhLSnA3dFZYczI3ZVVlNk83bW0yY0JpNTZBb1hxNnc?oc=5" target="_blank" rel="noopener noreferrer">Banco Central amplia proteção ao consumidor em empréstimos pelo Pix</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Blog do Doc.com</span>
+                    <span class="separador">•</span>
+                    <span class="data">Ter, 29 Dec 2026 14:03:06 GMT</span>
+                </div>
+                <p class="resumo">Novas normativas do Banco Central buscam reforçar a segurança e a transparência nas operações de crédito associadas ao Pix. A medida visa mitigar riscos de endividamento e fraudes.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMiogFBVV95cUxONG85UU1scFNvSFFFRFRiWGE4dkVSelk0amlsTHVHNF8zc0VHTXExY0R3ZWppLVQ5ZTNUM1N0SFdwd2dxV21KemZibXVEaThnUnlpSmlsdGQ3cU5GVGYwb1djdDJ4ajdLcFB4TnBDZTlPSmxFNFFWTjJxb2dlYWxOUHdwZUhLSnA3dFZYczI3ZVVlNk83bW0yY0JpNTZBb1hxNnc?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMikgFBVV95cUxOMndvTF9SRlplU0FnQm5nXzkwRzZlbnRwMGh3akEwdTZGTUdZZDZwS2FLRkJkZ0RuRjR4cW9fcjVrbnp6ODk2Z0JrcnIza3F5d0lIcGg5QnY0bzBKTUtsNkJ3RVlXdUM5Y2ZKSVdkUU5qZzhBUFhQMHY1MDRnVGdDQVJ1VTl6ZTROM0JkZlFCVWstQQ?oc=5" target="_blank" rel="noopener noreferrer">Limite de R$ 7 mil para Pix noturno começa nesta sexta</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">O Estado CE</span>
+                    <span class="separador">•</span>
+                    <span class="data">Ter, 29 Dec 2026 11:04:23 GMT</span>
+                </div>
+                <p class="resumo">Passa a valer o novo limite estabelecido para transações via Pix realizadas no período noturno. A medida de segurança visa coibir crimes e fraudes em transferências e pagamentos instantâneos.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMikgFBVV95cUxOMndvTF9SRlplU0FnQm5nXzkwRzZlbnRwMGh3akEwdTZGTUdZZDZwS2FLRkJkZ0RuRjR4cW9fcjVrbnp6ODk2Z0JrcnIza3F5d0lIcGg5QnY0bzBKTUtsNkJ3RVlXdUM5Y2ZKSVdkUU5qZzhBUFhQMHY1MDRnVGdDQVJ1VTl6ZTROM0JkZlFCVWstQQ?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMirwFBVV95cUxPdWw0LWdJWVZka1NYWWpudkt2LXN4S1R6aXBqTElSaVhTVjF0emVuX2pDQlJHZ2JIUUU3NEozMlY5eVpuOEplcWt6bmwwVzltYkZ1aGtPZGw3VFBJekw0Rkd3cGFOclFWYkVrMkpuMlZXbmluQ29kdTAwZGxieUZ4SVpQMEl0TkFPTElvYVBmUjV2d3NiS2JLMEFCaG1GR2pJWTBJMEpUQWdqYkN1WVJn?oc=5" target="_blank" rel="noopener noreferrer">Banco Central muda regras para empréstimos no Pix; veja o que muda</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Alô Alô Bahia</span>
+                    <span class="separador">•</span>
+                    <span class="data">Ter, 29 Dec 2026 11:36:41 GMT</span>
+                </div>
+                <p class="resumo">O Banco Central implementou alterações nas normativas que regem a concessão de crédito atrelado ao Pix. As mudanças impactam diretamente as instituições financeiras e os usuários do sistema.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMirwFBVV95cUxPdWw0LWdJWVZka1NYWWpudkt2LXN4S1R6aXBqTElSaVhTVjF0emVuX2pDQlJHZ2JIUUU3NEozMlY5eVpuOEplcWt6bmwwVzltYkZ1aGtPZGw3VFBJekw0Rkd3cGFOclFWYkVrMkpuMlZXbmluQ29kdTAwZGxieUZ4SVpQMEl0TkFPTElvYVBmUjV2d3NiS2JLMEFCaG1GR2pJWTBJMEpUQWdqYkN1WVJn?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMiowFBVV95cUxObGpGOElMdGYwOWxILVVMdTlDRzgxMm15OXRxZC1xRTcwZkFhMGtZajdjV2p5SnMzYTFESXdWUzZDOVdDMU0tN2I1cTlEN3BxeUVKc05jRDIzN1luS3pMeEwwUnN1WkhTbVFqeWJjNUYzU1JSM0Yzbjh2SmQ2OG5OYXk0SWQyX1FUeGF1WlBxeDZaLWVBVkV1TldKS29LMUZxODlN0gGrAUFVX3lxTE9nQUZmVnpiaVlib2xtakRjVE5qOS0wdF9WSWp4YVA1VnB0Q1pIajBoVk05QUJTMWRUUGNNVlNZaXVDeXBiek0wMHZURzFuSzg0Tmlpa2RiVUVfcWhvMkRGWHhJUVVScFdiWkZOMTd0S29MSHFFOTZ1ZVJsYm5lS3lOelc1MFpWaGFBcGFyaVd0M2lZUElYVGpzYU9kc1VuWmdEejdib2lubjVDVQ?oc=5" target="_blank" rel="noopener noreferrer">Novas regras do Pix: veja o que muda e quando entra em vigor</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">DOL</span>
+                    <span class="separador">•</span>
+                    <span class="data">Ter, 29 Dec 2026 14:57:17 GMT</span>
+                </div>
+                <p class="resumo">Novas normativas do Banco Central entram em vigor para alterar o funcionamento e as exigências do arranjo de pagamento instantâneo Pix.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMiowFBVV95cUxObGpGOElMdGYwOWxILVVMdTlDRzgxMm15OXRxZC1xRTcwZkFhMGtZajdjV2p5SnMzYTFESXdWUzZDOVdDMU0tN2I1cTlEN3BxeUVKc05jRDIzN1luS3pMeEwwUnN1WkhTbVFqeWJjNUYzU1JSM0Yzbjh2SmQ2OG5OYXk0SWQyX1FUeGF1WlBxeDZaLWVBVkV1TldKS29LMUZxODlN0gGrAUFVX3lxTE9nQUZmVnpiaVlib2xtakRjVE5qOS0wdF9WSWp4YVA1VnB0Q1pIajBoVk05QUJTMWRUUGNNVlNZaXVDeXBiek0wMHZURzFuSzg0Tmlpa2RiVUVfcWhvMkRGWHhJUVVScFdiWkZOMTd0S29MSHFFOTZ1ZVJsYm5lS3lOelc1MFpWaGFBcGFyaVd0M2lZUElYVGpzYU9kc1VuWmdEejdib2lubjVDVQ?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMiqgFBVV95cUxNSlZsUVZSUFkyLXExNFE5YUd0akFlYnFRSnMxa2J1YWpLX2VndS16VWlYdWFQTUpERHltZ0xESk5nb0NDVnY4Y3AzeGhFR3RBZDJESmdVY3M5R2tYeFlkajhzX1ZuckFqekdmaHhxaGZONElyekJoRnZlVS1zMWdRNWRWZWlSRmk1ZmNtY1JCOV9lZDBDRTd3UVA0YVJYUVI1ZkVRbnd3TEFhQQ?oc=5" target="_blank" rel="noopener noreferrer">Banco Central estabelece novas regras para empréstimos pelo Pix; entenda</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">O Estado CE</span>
+                    <span class="separador">•</span>
+                    <span class="data">Ter, 29 Dec 2026 12:00:00 GMT</span>
+                </div>
+                <p class="resumo">O Banco Central determinou diretrizes adicionais voltadas para operações de crédito e empréstimos atrelados ao ecossistema do Pix.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMiqgFBVV95cUxNSlZsUVZSUFkyLXExNFE5YUd0akFlYnFRSnMxa2J1YWpLX2VndS16VWlYdWFQTUpERHltZ0xESk5nb0NDVnY4Y3AzeGhFR3RBZDJESmdVY3M5R2tYeFlkajhzX1ZuckFqekdmaHhxaGZONElyekJoRnZlVS1zMWdRNWRWZWlSRmk1ZmNtY1JCOV9lZDBDRTd3UVA0YVJYUVI1ZkVRbnd3TEFhQQ?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMisAFBVV95cUxQc0xManFROTlpMzBTdUY5bUpkRWh6SS1hRW1JaDFRZkxHdlVtQ1lRU2RUQ09sRFV2LTZUUTlBS1NrSTUwY3hHYkItd3NzYmxOR0FtYUpQMy1ZWWZ0ZkNFYmUyOU5hM1ZiYnhaMjB0c2FyLTFpRTh4YzJpZzlxWkZOMGhYbnEzQ1NMWkxWVHBlUDVzWUZYS2FvY1lSMGxPbnVEcmlTUWFsWGI0ZlB2cWUxSQ?oc=5" target="_blank" rel="noopener noreferrer">Pix terá novas regras para empréstimos, boletos e contas-salário em 2027; veja o que muda</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">TV Prefeito</span>
+                    <span class="separador">•</span>
+                    <span class="data">Ter, 29 Dec 2026 14:31:03 GMT</span>
+                </div>
+                <p class="resumo">O Banco Central anunciou atualizações nas regulamentações do Pix aplicáveis a empréstimos, boletos e contas-salário com vigência prevista para 2027. A medida visa aprimorar a segurança e a usabilidade do sistema de pagamentos instantâneos.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMisAFBVV95cUxQc0xManFROTlpMzBTdUY5bUpkRWh6SS1hRW1JaDFRZkxHdlVtQ1lRU2RUQ09sRFV2LTZUUTlBS1NrSTUwY3hHYkItd3NzYmxOR0FtYUpQMy1ZWWZ0ZkNFYmUyOU5hM1ZiYnhaMjB0c2FyLTFpRTh4YzJpZzlxWkZOMGhYbnEzQ1NMWkxWVHBlUDVzWUZYS2FvY1lSMGxPbnVEcmlTUWFsWGI0ZlB2cWUxSQ?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMi6wFBVV95cUxQUEVjR3VQdExUM094bng2N1VsNS1TQUNEMU1nTlZlX2ctUVE1NlpXcWJsYXFsb1ZISkhMc29mREdORjlTb2x3dTFGQXJZQjFTbHVjWkdaOEJSRzYtYkZqeXdJWmwtaFRvQ1dDY1VmajZNMXNxZ2tWaFV5OVgyRGw4eW91aU1EdUh4dkY0M0JQa3Zvd2xTV2FRSE9QQUpLcmt0X0VBaEdmR1NPX040Tk83QjlqUFZFaXNTT3ByeHdJeG1hUUhxMWxPcEFUZWFha0c0VDVUR3BmMm4zOGhEWmxBdnlTTVM4WHlXZFZn0gHrAUFVX3lxTE5ta2JqeHJkd2g3eG5zczNkeHBrTnpaeFd4M1ZuQ1N5elJrUFRNUTUtOTRQZk9uV2lNWkJDU2VHOWhDcFNZQUtqc3J5WnFrN2dkZlctMWFyX295cU1jWWJPQ21yRTRscDR0SjdyM2xtSm9MMzd6TlJ0YzQtRnBSVFMxSzVUWXd2Y2M1SHJYTlZ3X0w4cV9SbUREcEtndDZXZW1mazBWZ2huaEhxTlV1VFhUQjRkWUt2d3pzbmtqWHlzOTI0aHRTelo5UTFCVV9FQWo0ZUxRSVhVUlBodENmRGhpYjVfTk9mUVRDYzQ?oc=5" target="_blank" rel="noopener noreferrer">Preço diferente no Pix, dinheiro e cartão é ilegal? Entenda o que diz a lei e quando há abuso</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Rondoniagora.com</span>
+                    <span class="separador">•</span>
+                    <span class="data">Ter, 29 Dec 2026 18:59:00 GMT</span>
+                </div>
+                <p class="resumo">Especialistas esclarecem a legislação vigente sobre a diferenciação de preços aplicada por estabelecimentos comerciais dependendo do meio de pagamento escolhido, como Pix, dinheiro ou cartões. A discussão envolve os limites legais para taxas e descontos no varejo.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMi6wFBVV95cUxQUEVjR3VQdExUM094bng2N1VsNS1TQUNEMU1nTlZlX2ctUVE1NlpXcWJsYXFsb1ZISkhMc29mREdORjlTb2x3dTFGQXJZQjFTbHVjWkdaOEJSRzYtYkZqeXdJWmwtaFRvQ1dDY1VmajZNMXNxZ2tWaFV5OVgyRGw4eW91aU1EdUh4dkY0M0JQa3Zvd2xTV2FRSE9QQUpLcmt0X0VBaEdmR1NPX040Tk83QjlqUFZFaXNTT3ByeHdJeG1hUUhxMWxPcEFUZWFha0c0VDVUR3BmMm4zOGhEWmxBdnlTTVM4WHlXZFZn0gHrAUFVX3lxTE5ta2JqeHJkd2g3eG5zczNkeHBrTnpaeFd4M1ZuQ1N5elJrUFRNUTUtOTRQZk9uV2lNWkJDU2VHOWhDcFNZQUtqc3J5WnFrN2dkZlctMWFyX295cU1jWWJPQ21yRTRscDR0SjdyM2xtSm9MMzd6TlJ0YzQtRnBSVFMxSzVUWXd2Y2M1SHJYTlZ3X0w4cV9SbUREcEtndDZXZW1mazBWZ2huaEhxTlV1VFhUQjRkWUt2d3pzbmtqWHlzOTI0aHRTelo5UTFCVV9FQWo0ZUxRSVhVUlBodENmRGhpYjVfTk9mUVRDYzQ?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMi0AFBVV95cUxQN2ZnTElWeU5aMWtGTFcwWUhuR3gtVndkNTVVOFRGaU0wWllNbjB1LTVUdXpLZE03YjRoVWlDQU5sWV9jeGxGNGc4SlJNdmpIZnpna0lybUxPZ3laQm9XQkRtMldOWGIzVDVrdXVQVlpBU1RGUFhGWTBmLWFYWEpMWTF0aUcxNnBXRks4RUY1eUFWdDhkb0tzZ01qQnFNcG94REtVS25HTE9iclBvVERXNnhuaGVoOW9HU0NOYWx2YmxTcHhOTUpxUUh5VmlEeWZQ?oc=5" target="_blank" rel="noopener noreferrer">Pix terá novas regras para empréstimos, boletos e contas-salário em 2027; confira</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Portal O Dia</span>
+                    <span class="separador">•</span>
+                    <span class="data">Ter, 29 Dec 2026 12:45:00 GMT</span>
+                </div>
+                <p class="resumo">Novas diretrizes para operações envolvendo o Pix foram detalhadas, com foco em transações de crédito, boletos e recebimentos de salário. As mudanças normativas entram em vigor nos próximos anos.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMi0AFBVV95cUxQN2ZnTElWeU5aMWtGTFcwWUhuR3gtVndkNTVVOFRGaU0wWllNbjB1LTVUdXpLZE03YjRoVWlDQU5sWV9jeGxGNGc4SlJNdmpIZnpna0lybUxPZ3laQm9XQkRtMldOWGIzVDVrdXVQVlpBU1RGUFhGWTBmLWFYWEpMWTF0aUcxNnBXRks4RUY1eUFWdDhkb0tzZ01qQnFNcG94REtVS25HTE9iclBvVERXNnhuaGVoOW9HU0NOYWx2YmxTcHhOTUpxUUh5VmlEeWZQ?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMixAFBVV95cUxOVlhFZTlHcS1WOEY1b2k4bi1zbFdrYzlKSm8yamo4SDAzcTBaYzdMc2JDYWZ3UGdCY0s1ZVAtSWYwUy1Sci1JTVpEejZaRGo1cktOdWh1Yk9fZHJHVnFaSEVwTU4weFAxa3FFQ3ZYaDhpZXgxTmpYZWV2LWNVaUk4dlJpT2VzRHJqdFpwTWZoTENORmFXRUp5M0tvdlBtQnlrcll0RnRKbnI0dEhBUjRUOTRnSm15RGZwTUhmanBfQ2tYLVk3?oc=5" target="_blank" rel="noopener noreferrer">Pix completa seis anos com 76 bilhões de transações e vira alvo de investigação dos Estados Unidos</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">www.radio96fmns.com.br</span>
+                    <span class="separador">•</span>
+                    <span class="data">Ter, 29 Dec 2026 13:14:08 GMT</span>
+                </div>
+                <p class="resumo">O sistema de pagamentos instantâneos brasileiro acumula expressivos volumes operacionais após seis anos de funcionamento, enquanto ganha repercussão internacional e atenção regulatória externa.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMixAFBVV95cUxOVlhFZTlHcS1WOEY1b2k4bi1zbFdrYzlKSm8yamo4SDAzcTBaYzdMc2JDYWZ3UGdCY0s1ZVAtSWYwUy1Sci1JTVpEejZaRGo1cktOdWh1Yk9fZHJHVnFaSEVwTU4weFAxa3FFQ3ZYaDhpZXgxTmpYZWV2LWNVaUk4dlJpT2VzRHJqdFpwTWZoTENORmFXRUp5M0tvdlBtQnlrcll0RnRKbnI0dEhBUjRUOTRnSm15RGZwTUhmanBfQ2tYLVk3?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+        </section>
+        
+
+        <section class="bloco-tema">
+            <div class="bloco-cabecalho">
+                <h2>Segurança</h2>
+            </div>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMivwFBVV95cUxQTlJqTlRrYlRSU2c1LW0yVTdJWldpcm42dzMzU0xkd1RoeDFJZk1kQ0JsdDlNTGlKWEVlTWlTUHl3dmFaY2c4Ul9rbTF6cmlvRHFLYURCY2ZSQmRJTnRpSHBUOW5aMmpkZVNJRTlwQ2NCVzlWTDk2bjJYLTRJSE5pRlZjeXlxNnRsb0tTVklMQ0FsNlZVQTZfVU9WYjZCdVFGVkJqSjJpQkZKQ1pTMHN6ZFZQME1VdHcwSmhMT0pEMNIBzgFBVV95cUxOczhwRVFia3BTR0dvVDE2N0JIU3Z5Z24zYnd0cl9zMDlUajNrVHlWclFxWTYzQ28yaEdWRGxhSG5NM3RuYWgwQzE1eFBla2loRFNkcnJGWjJLbU5adVdTZFFMNzVvNTh6T0tMbWxwUU9qdEpRNWVOcU5pU1NBYktVY1hwRGwwdDEtSEd4RnFqbnpoMmZCNi04T2NxLUNDNDZ3cGZXMXF5WVRWUnFMLW5BNW1ZbzIwazVVOE81MlNvenJnaUd2UlVVZTV6ejVpdw?oc=5" target="_blank" rel="noopener noreferrer">Golpe do Pix MEI de R$ 5 mil: veja alerta do Sebrae e como se proteger</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">TechTudo</span>
+                    <span class="separador">•</span>
+                    <span class="data">Ter, 29 Dec 2026 19:59:40 GMT</span>
+                </div>
+                <p class="resumo">Sebrae emite alerta sobre fraudes direcionadas a microempreendedores individuais focadas em transações instantâneas. A publicação detalha as principais abordagens dos golpistas e medidas de prevenção.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMivwFBVV95cUxQTlJqTlRrYlRSU2c1LW0yVTdJWldpcm42dzMzU0xkd1RoeDFJZk1kQ0JsdDlNTGlKWEVlTWlTUHl3dmFaY2c4Ul9rbTF6cmlvRHFLYURCY2ZSQmRJTnRpSHBUOW5aMmpkZVNJRTlwQ2NCVzlWTDk2bjJYLTRJSE5pRlZjeXlxNnRsb0tTVklMQ0FsNlZVQTZfVU9WYjZCdVFGVkJqSjJpQkZKQ1pTMHN6ZFZQME1VdHcwSmhMT0pEMNIBzgFBVV95cUxOczhwRVFia3BTR0dvVDE2N0JIU3Z5Z24zYnd0cl9zMDlUajNrVHlWclFxWTYzQ28yaEdWRGxhSG5NM3RuYWgwQzE1eFBla2loRFNkcnJGWjJLbU5adVdTZFFMNzVvNTh6T0tMbWxwUU9qdEpRNWVOcU5pU1NBYktVY1hwRGwwdDEtSEd4RnFqbnpoMmZCNi04T2NxLUNDNDZ3cGZXMXF5WVRWUnFMLW5BNW1ZbzIwazVVOE81MlNvenJnaUd2UlVVZTV6ejVpdw?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMiqAFBVV95cUxNMUU0Qk9wZGFrb1VMUWpZQXhkUGhiR2tkMi1fSXBySXFzQUdxNGdsYjFhcVV1QUpOUWVSQ0lLRlNCTmxhR3d1VkNsSmR1Vlg5TnpOZXJSOWxMTWxOOHZBUGVEaTMzTzZOUXZEUlNxckdaQ2dwWDVjS2FObXBJWlo2RGFLU2NwNUY3MVVkNzdpY3dTOEtGdHllUW5EMUROMVRZQzRqYjFSVS0?oc=5" target="_blank" rel="noopener noreferrer">Roubo de criptomoedas passa de US$ 10 bilhões, e golpes no Pix também sobem</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">Paraíba Business</span>
+                    <span class="separador">•</span>
+                    <span class="data">Ter, 29 Dec 2026 18:40:00 GMT</span>
+                </div>
+                <p class="resumo">O volume de fraudes envolvendo o Pix apresentou alta, acompanhando o crescimento global de crimes cibernéticos no setor financeiro. O cenário reforça a necessidade de novas barreiras de segurança e prevenção a fraudes em meios de pagamento.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMiqAFBVV95cUxNMUU0Qk9wZGFrb1VMUWpZQXhkUGhiR2tkMi1fSXBySXFzQUdxNGdsYjFhcVV1QUpOUWVSQ0lLRlNCTmxhR3d1VkNsSmR1Vlg5TnpOZXJSOWxMTWxOOHZBUGVEaTMzTzZOUXZEUlNxckdaQ2dwWDVjS2FObXBJWlo2RGFLU2NwNUY3MVVkNzdpY3dTOEtGdHllUW5EMUROMVRZQzRqYjFSVS0?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+        </section>
+        
+
+        <section class="bloco-tema">
+            <div class="bloco-cabecalho">
+                <h2>Varejo</h2>
+            </div>
+            
+            <article class="card">
+                <h3 class="manchete">
+                    <a href="https://news.google.com/rss/articles/CBMi6AFBVV95cUxNOENXbkRDYkZIbS1tX1NhT1VqV04tUGEtbkZOUDdMNnNsZzl3WDZzYUItS2xDSHlEYksxNVdPcEtsc2lUX0JzTkpiY1NaX2VwYnNnem5keWNjMDJwRDRfck1fd084X0pjTDdRMmVIcXdIWVJvRVA4YmN4NURJNGhzU0pndW41cVhiY0w5cThYQzhORG00LUttd09xekZHcF9hY2NsYzhjUDlCemVCdFA2STFEMWdGdzJZekNsNS16MnlpckhmZUxDRGpCWDYybzlGeHA2czFtcjdlSVRYTk5IcU9ndVYxNHg50gH3AUFVX3lxTE43ZTAzSFJzOEMxcG1fNGM3ZEtUUlhPQTlVMFQzOVRrVTd5b28wbG54UzRwS25YM1FBaVZTRVlhWWN0ZU5Pd3dvc1JDdG5fdDBfUXVCMDM4UVBaclBHaXJEa2o4LV95VWdKRmdmZmlqbEdiWnAtOTgxS1hSWmNlWVBMbzZCWXJjekdKazZETEJwTmdDM1p5YXBEeWFqcVVtOEhOcEM0NS1zRS14ZGJZMUNtT1hTdDBsaVhmcHFob0s3enVCQi1qNzVEeS1Gbm8ySHBhUUJrYVdZTjZpVnVyb2oxSGt1RVJRSWdxZ3NJNzNROXRRWThKSlk?oc=5" target="_blank" rel="noopener noreferrer">Vendas na semana do Natal crescem 7%, com avanço de 26% nas transações via Pix</a>
+                </h3>
+                <div class="meta-linha">
+                    <span class="veiculo">O GLOBO</span>
+                    <span class="separador">•</span>
+                    <span class="data">Ter, 29 Dec 2026 19:02:01 GMT</span>
+                </div>
+                <p class="resumo">Balanço do varejo aponta alta expressiva no faturamento natalino, impulsionado principalmente pelo crescimento expressivo no volume de pagamentos instantâneos.</p>
+                <div class="card-rodape">
+                    <a class="link-materia" href="https://news.google.com/rss/articles/CBMi6AFBVV95cUxNOENXbkRDYkZIbS1tX1NhT1VqV04tUGEtbkZOUDdMNnNsZzl3WDZzYUItS2xDSHlEYksxNVdPcEtsc2lUX0JzTkpiY1NaX2VwYnNnem5keWNjMDJwRDRfck1fd084X0pjTDdRMmVIcXdIWVJvRVA4YmN4NURJNGhzU0pndW41cVhiY0w5cThYQzhORG00LUttd09xekZHcF9hY2NsYzhjUDlCemVCdFA2STFEMWdGdzJZekNsNS16MnlpckhmZUxDRGpCWDYybzlGeHA2czFtcjdlSVRYTk5IcU9ndVYxNHg50gH3AUFVX3lxTE43ZTAzSFJzOEMxcG1fNGM3ZEtUUlhPQTlVMFQzOVRrVTd5b28wbG54UzRwS25YM1FBaVZTRVlhWWN0ZU5Pd3dvc1JDdG5fdDBfUXVCMDM4UVBaclBHaXJEa2o4LV95VWdKRmdmZmlqbEdiWnAtOTgxS1hSWmNlWVBMbzZCWXJjekdKazZETEJwTmdDM1p5YXBEeWFqcVVtOEhOcEM0NS1zRS14ZGJZMUNtT1hTdDBsaVhmcHFob0s3enVCQi1qNzVEeS1Gbm8ySHBhUUJrYVdZTjZpVnVyb2oxSGt1RVJRSWdxZ3NJNzNROXRRWThKSlk?oc=5" target="_blank" rel="noopener noreferrer">Acessar matéria completa →</a>
+                </div>
+            </article>
+            
+        </section>
+        </main>
+
+            <footer class="rodape-pagina">Monitoramento automatizado de imprensa • Abecs</footer>
+        </div>
+    </div>
+</body>
+</html>
